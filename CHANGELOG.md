@@ -1,3 +1,5 @@
+- Refine h3 colors in Modern, Gruvbox, E-ink, and Book themes (light & dark), v0.10.53
+
 - Lossless JSON beautify, mermaid zoom listener leak fix, strict Mermaid default & sanitize hook, balanced blockquote/section/aligned-table transforms, theme token/scaling/layout fixes, mount/editor race guards, CJS exports & index.d.ts, v0.10.52
 
 - rem units across stylesheets, themegen split, heading inks from theme tokens, v0.10.51

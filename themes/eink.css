@@ -546,8 +546,8 @@ html.dark .md-editor pre {
 .md-editor hr { border-top: 1px solid var(--text); }
 .md-editor .md-code-copy-btn, .md-editor .md-code-full-btn, .md-editor .md-code-wrap-btn, .md-editor .md-code-beautify-btn,
 .md-editor .mermaid-zoom-btn, .md-editor .mermaid-zoom-label, .md-editor select { border-radius: 0; }
-.md-editor { --h1-ink: #000000; --h2-ink: #1a1a1a; --h3-ink: #333333; --strong-ink: #000000; }
-html.dark .md-editor { --h1-ink: #ffffff; --h2-ink: #f0f0f0; --h3-ink: #d6d6d6; --strong-ink: #ffffff; }
+.md-editor { --h1-ink: #000000; --h2-ink: #0a0a0a; --h3-ink: #111111; --strong-ink: #000000; }
+html.dark .md-editor { --h1-ink: #ffffff; --h2-ink: #f2f2f2; --h3-ink: #e8e8e8; --strong-ink: #ffffff; }
 
 /* ── Section rhythm ───────────────────────────
    md-editor's postprocess cuts the document into .md-section wrappers at each h2,

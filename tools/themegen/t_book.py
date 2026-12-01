@@ -24,8 +24,8 @@ emit('book', 'Book — warm cream paper, soft sepia ink',
      '''
 .md-editor h1 { border-bottom: 2px solid var(--border); color: #6B21A8; }
 html.dark .md-editor h1 { color: var(--heading-ink); }
-.md-editor { --h1-ink: #003c97; --h2-ink: #0d4aa8; --h3-ink: #2e4a7d; --strong-ink: #094299; }
-html.dark .md-editor { --h1-ink: #f3dfbd; --h2-ink: #f0b868; --h3-ink: #c9dc9c; --strong-ink: #ffc2ab; }
+.md-editor { --h1-ink: #003c97; --h2-ink: #0d4aa8; --h3-ink: #245294; --strong-ink: #094299; }
+html.dark .md-editor { --h1-ink: #f3dfbd; --h2-ink: #f0b868; --h3-ink: #d99b52; --strong-ink: #ffc2ab; }
 .md-editor h2 { border-bottom: 1px solid var(--border); }
 .md-editor .md-eyebrow { background: #7A3E1D; color: #F6F1E7; }
 html.dark .md-editor .md-eyebrow { background: #D9A066; color: #1F1B16; }

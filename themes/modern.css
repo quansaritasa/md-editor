@@ -533,13 +533,13 @@ html.dark .md-editor pre {
 .md-editor {
     --h1-ink: #0a4db3;
     --h2-ink: #0969da;
-    --h3-ink: #6639ba;
+    --h3-ink: #2b5b84;
     --link-ink: #0860ca;
 }
 html.dark .md-editor {
     --h1-ink: #a5d0ff;
     --h2-ink: #58a6ff;
-    --h3-ink: #d2a8ff;
+    --h3-ink: #7aa6d6;
     --link-ink: #6cb2ff;
 }
 .md-editor h1, html.dark .md-editor h1 { color: var(--h1-ink); }
