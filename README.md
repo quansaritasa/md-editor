@@ -181,7 +181,7 @@ the library asks for a mount element and a scroller, and nothing else.
 
 ## Themes
 
-Thirteen document themes ship with the library. Every rule is scoped to the
+Fourteen document themes ship with the library. Every rule is scoped to the
 mount element, so a theme cannot reach out and restyle the host application.
 
 | Theme | Look |
@@ -233,14 +233,14 @@ Themes are copied into `dist/themes/` rather than bundled, because a host
 switches them at runtime by rewriting a `<link href>`.
 
 `tools/scope_theme.py` is the script that scopes upstream md-to-html theme CSS
-to the mount element. Run it when importing a new theme. `tools/gen_themes.py` regenerates the eight
+to the mount element. Run it when importing a new theme. `tools/gen_themes.py` regenerates the ten
 palette and reading-mode themes from their token tables; edit the table, rerun,
 commit the output.
 
 ## Theme editor
 
 `demo/theme-editor.html` is a working page for tuning a theme without editing
-its CSS by hand. Thirteen themes on the left; the document on the stage — Qview's
+its CSS by hand. Fourteen themes on the left; the document on the stage — Qview's
 README, cloned to `demo/readme/`; and on the right every attribute a theme
 actually has: page and surface colours, column width and padding, each heading's
 size, colour, padding and margins, the prose size and line height, inline and
@@ -286,6 +286,22 @@ output stays predictable:
 ```js
 MdEditor.build(md, { transforms: ['header', 'qa-cards', 'example-boxes'] });
 ```
+
+## Security
+
+`marked` passes raw HTML in markdown through verbatim, and `mount()` writes the
+resulting markup via `innerHTML`. If you render untrusted markdown, pass a
+`sanitize` function (for example `DOMPurify.sanitize`) to `build()` or
+`mount()`:
+
+```js
+await MdEditor.mount(content, untrustedMd, {
+  sanitize: (html) => DOMPurify.sanitize(html),
+});
+```
+
+Mermaid initializes with `securityLevel: 'strict'` by default; hosts that
+explicitly need interactive HTML labels can override it via `mermaidConfig`.
 
 ## Editing the source
 

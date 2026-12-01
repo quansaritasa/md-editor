@@ -13,7 +13,7 @@ const lazy = require('./mermaid-lazy');
 
 const INIT = {
   startOnLoad: false,
-  securityLevel: 'loose',
+  securityLevel: 'strict',
   theme: 'base',
   themeVariables: { background: '#f6f8fa' },
 };
@@ -125,7 +125,10 @@ async function render(root, options) {
 
   ensureInit(m, o.mermaidConfig, root);
   let n = 0;
-  for (const pre of idOf.keys()) if (await draw(pre)) n++;
+  for (const pre of idOf.keys()) {
+    if (!pre.isConnected) return n;
+    if (await draw(pre)) n++;
+  }
   if (o.mermaidZoom !== false) zoom.init(root, o);
   return n;
 }

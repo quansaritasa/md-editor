@@ -223,13 +223,49 @@ test('every advertised theme ships a file that defines the shared tokens in ligh
     return m ? new Set([...m[1].matchAll(/--([a-z-]+)\s*:/g)].map((x) => x[1])) : new Set();
   };
   for (const name of MdEditor.themes) {
-    if (legacy.has(name)) continue;
     const css = fs.readFileSync(path.join(dir, name + '.css'), 'utf8');
+    assert.ok(!/^html\.dark\s+\.hljs-/m.test(css), `${name}: unscoped dark .hljs-* rule`);
     const light = declared(css, '.md-editor');
     const dark = declared(css, 'html.dark .md-editor');
+    // Every theme — including the four hand-maintained ones — must supply the
+    // tokens css/base.css reads for syntax highlighting.
+    assert.ok(light.has('heading-ink'), `${name}: light block lacks --heading-ink`);
+    assert.ok(light.has('text-secondary'), `${name}: light block lacks --text-secondary`);
+    if (legacy.has(name)) continue;
     for (const t of TOKENS) {
       assert.ok(light.has(t), `${name}: light block lacks --${t}`);
       assert.ok(dark.has(t), `${name}: dark block lacks --${t}`);
     }
   }
+});
+
+test('apply() applies layout immediately when the link already points at the persisted theme', () => {
+  const p = makePage();
+  const { t, link } = setup(p);
+  link.setAttribute('href', 'themes/card.css');
+  t.apply();
+  assert.match(layoutCss(p), /font-size: 17px/);
+});
+
+test('setLayout clamps out-of-range values and escapes special characters in root.id', () => {
+  const p = makePage();
+  p.content.id = 'doc.pane:1';
+  const t = MdEditor.createTheme({ root: p.content, storagePrefix: 'clamp-' });
+  const r = t.setLayout({ width: -50, font: 999, code: 1 });
+  assert.deepStrictEqual([r.width, r.font, r.code], [320, 48, 8]);
+  assert.match(layoutCss(p), /#doc\\.pane\\:1 \{/);
+});
+
+test('applyLayout scales h1-h4 proportionally when font differs from the theme base size', () => {
+  const p = makePage();
+  const orig = p.window.getComputedStyle;
+  p.window.getComputedStyle = (el) => {
+    const sizes = { ARTICLE: '16px', H1: '32px', H2: '26px', H3: '16.8px', H4: '15.2px' };
+    return Object.assign({}, orig.call(p.window, el), { fontSize: sizes[el.tagName] || '' });
+  };
+  const t = MdEditor.createTheme({ root: p.content, storagePrefix: 'scale-' });
+  t.setLayout({ font: 24 });
+  const css = layoutCss(p);
+  assert.match(css, /#content h1 \{ font-size: 48px; \}/);
+  assert.match(css, /#content h3 \{ font-size: 25\.2px; \}/);
 });

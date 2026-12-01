@@ -231,3 +231,23 @@ test('kvLabels accepts a function so it can track host state', async () => {
   on = true;
   assert.strictEqual(o.build(), 1, 're-read on the next build, not frozen at construction');
 });
+
+test('jumpTo handles heading ids containing quotes without throwing', async () => {
+  const p = await withDoc('## Quoted\n\nbody\n');
+  const h = p.content.querySelector('h2');
+  h.id = 'foo"bar';
+  const o = makeOutline(p);
+  o.build();
+  assert.doesNotThrow(() => o.jumpTo(h));
+  assert.strictEqual(p.list.querySelector('.outline-active').getAttribute('href'), '#foo"bar');
+});
+
+test('outline destroy unhooks action button listeners', async () => {
+  const p = await withDoc(SECTIONED);
+  const o = makeOutline(p);
+  o.build();
+  collapse.bind(p.content);
+  o.destroy();
+  p.actions.collapse.click();
+  assert.strictEqual(p.content.querySelector('h2').classList.contains('sec-collapsed'), false);
+});

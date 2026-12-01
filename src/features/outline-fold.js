@@ -84,11 +84,17 @@ function updateActions(els) {
 }
 
 // The title row sits above the list, so a click here must not also count as
-// clicking whatever heading is underneath.
+// clicking whatever heading is underneath. Returns a teardown function.
 function bindActions(els) {
   const stop = (fn) => (e) => { e.preventDefault(); e.stopPropagation(); fn(); };
-  if (els.expand) els.expand.addEventListener('click', stop(() => setAllFolds(els, true)));
-  if (els.collapse) els.collapse.addEventListener('click', stop(() => setAllFolds(els, false)));
+  const onExpand = els.expand ? stop(() => setAllFolds(els, true)) : null;
+  const onCollapse = els.collapse ? stop(() => setAllFolds(els, false)) : null;
+  if (onExpand) els.expand.addEventListener('click', onExpand);
+  if (onCollapse) els.collapse.addEventListener('click', onCollapse);
+  return () => {
+    if (onExpand) els.expand.removeEventListener('click', onExpand);
+    if (onCollapse) els.collapse.removeEventListener('click', onCollapse);
+  };
 }
 
 module.exports = { bindFolding, setAllFolds, updateActions, bindActions, clickToggles };

@@ -59,23 +59,23 @@ function normalizeTableCellContent(tdContent) {
 // data-label lets a narrow screen restack a table into cards without losing
 // which column each value came from.
 function addDataLabels(html) {
-  return html.replace(/<table>.*?<\/table>/gs, (table) => {
-    const headers = [...table.matchAll(/<th>(.*?)<\/th>/gs)].map((m) => m[1].replace(/<.*?>/gs, '').trim());
+  return html.replace(/<table(?:\s[^>]*)?>[\s\S]*?<\/table>/gi, (table) => {
+    const headers = [...table.matchAll(/<th(?:\s[^>]*)?>(.*?)<\/th>/gis)].map((m) => m[1].replace(/<.*?>/gs, '').trim());
     if (!headers.length) return table;
     // Rewritten in place, in one pass. Searching the whole table for each row's
     // own text cost O(rows x table size) — a 1600-row table spent a second here
     // — and a replacement STRING lets a cell holding "$&" or "$1" splice the
     // match back into itself, tearing the row apart. A replacer FUNCTION is
     // immune to both.
-    return table.replace(/<tr>(.*?)<\/tr>/gs, (whole, rowHtml) => {
-      if (rowHtml.includes('<th>')) return whole;
+    return table.replace(/<tr(?:\s[^>]*)?>(.*?)<\/tr>/gis, (whole, rowHtml) => {
+      if (/<th[\s>]/i.test(rowHtml)) return whole;
       let col = 0;
-      return '<tr>' + rowHtml.replace(/<td>(.*?)<\/td>/gs, (cell, tdContent) => {
+      return whole.replace(/<td(\s[^>]*)?>(.*?)<\/td>/gis, (cell, attrs, tdContent) => {
         const index = col++;
         if (index >= headers.length) return cell;
-        return '<td data-label="' + escapeHtml(headers[index]) + '">'
+        return '<td' + (attrs || '') + ' data-label="' + escapeHtml(headers[index]) + '">'
           + normalizeTableCellContent(tdContent) + '</td>';
-      }) + '</tr>';
+      });
     });
   });
 }

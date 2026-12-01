@@ -56,24 +56,32 @@ function inlineView(wrap, el, label) {
 function bindInlinePointer(wrap, el, win, view) {
   let panning = false, px = 0, py = 0;
   const batch = panBatcher(win, (dx, dy) => view.pan(dx, dy));
+  const onMove = (e) => {
+    if (!panning) return;
+    batch.add(e.clientX - px, e.clientY - py);
+    px = e.clientX; py = e.clientY;
+  };
+  const onUp = () => {
+    if (!panning) return;
+    panning = false;
+    win.removeEventListener('mousemove', onMove);
+    win.removeEventListener('mouseup', onUp);
+    win.removeEventListener('blur', onUp);
+    batch.flush();
+    setDragLayer(el, false);
+    wrap.style.cursor = 'grab';
+  };
   wrap.addEventListener('mousedown', (e) => {
     if (e.target.tagName === 'BUTTON') return;
     panning = true;
     px = e.clientX; py = e.clientY;
     setDragLayer(el, true);
     wrap.style.cursor = 'grabbing';
-  });
-  win.addEventListener('mousemove', (e) => {
-    if (!panning) return;
-    batch.add(e.clientX - px, e.clientY - py);
-    px = e.clientX; py = e.clientY;
-  });
-  win.addEventListener('mouseup', () => {
-    if (!panning) return;
-    panning = false;
-    batch.flush();
-    setDragLayer(el, false);
-    wrap.style.cursor = 'grab';
+    // Attached only while dragging so replacing root.innerHTML on re-mount
+    // never strands window listeners or detached SVG closures.
+    win.addEventListener('mousemove', onMove);
+    win.addEventListener('mouseup', onUp);
+    win.addEventListener('blur', onUp);
   });
   wrap.addEventListener('wheel', (e) => {
     // Both Ctrl and Cmd: on macOS the reflex is Cmd, and the rest of the app

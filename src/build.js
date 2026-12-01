@@ -20,6 +20,7 @@ const DEFAULTS = {
   extractMeta: false, // read frontmatter / "**Key:** value" into title + meta
   title: '',          // explicit title; only used when extractMeta is off
   transforms: [],     // opt-in extras, see transform.OPTIONAL
+  sanitize: null,     // optional (html) => cleanHtml hook for untrusted markdown
 };
 
 function build(md, options) {
@@ -47,6 +48,7 @@ function build(md, options) {
   const marked = deps.marked();
   callouts.install(marked); // > [!NOTE] and ::: containers, see callouts.js
   let html = marked.parse(source, { breaks: o.breaks });
+  if (typeof o.sanitize === 'function') html = o.sanitize(html);
 
   if (o.postprocess) html = transform.run(html, { transforms: t, title, meta });
   if (t.has('good-view')) html = goodview.goodViewHtml(html);

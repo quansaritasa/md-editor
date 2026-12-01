@@ -70,3 +70,35 @@ test('ER diagrams, and only ER diagrams, get the larger font', () => {
   assert.ok(fm.startsWith('---\ntitle: T\n---\n%%{init:'), 'directive goes after frontmatter');
   assert.ok(withErFont('%% note\nerDiagram\n  A').startsWith('%%{init:'), 'leading comment still ER');
 });
+
+test('mermaid defaults to strict securityLevel', () => {
+  assert.strictEqual(MdEditor.features.mermaid.INIT.securityLevel, 'strict');
+});
+
+test('inline mermaid zoom attaches window listeners only while dragging', () => {
+  const p = makePage();
+  p.content.innerHTML = '<div class="mermaid-wrapper"><div class="mermaid"><svg></svg></div></div>';
+  p.content.querySelectorAll('div'); // warm jsdom's internal selector engine before spying
+  const active = new Map();
+  const origAdd = p.window.addEventListener.bind(p.window);
+  const origRem = p.window.removeEventListener.bind(p.window);
+  p.window.addEventListener = (type, fn, opts) => {
+    active.set(type, (active.get(type) || 0) + 1);
+    return origAdd(type, fn, opts);
+  };
+  p.window.removeEventListener = (type, fn, opts) => {
+    active.set(type, Math.max(0, (active.get(type) || 0) - 1));
+    return origRem(type, fn, opts);
+  };
+  MdEditor.features.mermaidZoom.init(p.content, {});
+  assert.strictEqual(active.get('mousemove') || 0, 0, 'no idle mousemove listener');
+  assert.strictEqual(active.get('mouseup') || 0, 0, 'no idle mouseup listener');
+
+  const wrap = p.content.querySelector('.mermaid-wrapper');
+  wrap.dispatchEvent(new p.window.MouseEvent('mousedown', { clientX: 10, clientY: 10, bubbles: true }));
+  assert.strictEqual(active.get('mousemove'), 1, 'mousemove attached during drag');
+  assert.strictEqual(active.get('mouseup'), 1, 'mouseup attached during drag');
+  p.window.dispatchEvent(new p.window.MouseEvent('mouseup', { bubbles: true }));
+  assert.strictEqual(active.get('mousemove'), 0, 'mousemove removed after drag');
+  assert.strictEqual(active.get('mouseup'), 0, 'mouseup removed after drag');
+});

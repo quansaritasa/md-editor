@@ -76,6 +76,54 @@ function measureInset(root) {
   } catch (e) { return 0; }
 }
 
+const BOUNDS = { width: [320, 4000], font: [10, 48], code: [8, 40] };
+
+function clampLayout(key, raw, fallback) {
+  const n = parseInt(raw, 10);
+  if (!Number.isFinite(n)) return fallback;
+  const [lo, hi] = BOUNDS[key];
+  return Math.min(hi, Math.max(lo, n));
+}
+
+function escapeId(id) {
+  if (typeof CSS !== 'undefined' && typeof CSS.escape === 'function') return CSS.escape(id);
+  return String(id).replace(/([^\w-])/g, '\\$1');
+}
+
+// Themes size h1-h4 in rem (relative to <html>), while layout overrides
+// font-size on the mount element. Measure the theme's natural heading sizes
+// against its natural body size so changing `font` scales headings
+// proportionally without breaking any theme's hierarchy.
+function measureHeadingRules(root, selector, fontPx, styleNode) {
+  const win = root && root.ownerDocument && root.ownerDocument.defaultView;
+  if (!win || !win.getComputedStyle) return '';
+  const doc = root.ownerDocument;
+  const prev = styleNode.textContent;
+  styleNode.textContent = '';
+  try {
+    const basePx = parseFloat(win.getComputedStyle(root).fontSize);
+    if (!Number.isFinite(basePx) || basePx <= 0) return '';
+    const ratio = fontPx / basePx;
+    if (Math.abs(ratio - 1) < 0.01) return '';
+    const rules = [];
+    for (const tag of ['h1', 'h2', 'h3', 'h4']) {
+      const probe = doc.createElement(tag);
+      probe.style.cssText = 'position:absolute;visibility:hidden;pointer-events:none;margin:0;padding:0';
+      root.appendChild(probe);
+      const px = parseFloat(win.getComputedStyle(probe).fontSize);
+      probe.remove();
+      if (Number.isFinite(px) && px > 0) {
+        rules.push(selector + ' ' + tag + ' { font-size: ' + +(px * ratio).toFixed(2) + 'px; }');
+      }
+    }
+    return rules.join('');
+  } catch (e) {
+    return '';
+  } finally {
+    styleNode.textContent = prev;
+  }
+}
+
 function createTheme(config) {
   const c = Object.assign({}, DEFAULTS, config);
   const root = c.root;
@@ -92,14 +140,14 @@ function createTheme(config) {
   // single `.md-editor` ties with every theme rule, leaving only DOM order to
   // break it — which holds today by accident and would stop holding the moment
   // a host loaded its theme after this <style>.
-  const selector = c.selector || (root.id ? '#' + root.id : '.md-editor.md-editor');
+  const selector = c.selector || (root.id ? '#' + escapeId(root.id) : '.md-editor.md-editor');
 
   const state = {
     theme: store.get('theme') || c.theme,
     dark: store.get('dark') != null ? store.get('dark') === '1' : c.dark,
-    width: parseInt(store.get('width'), 10) || c.width,
-    font: parseInt(store.get('font'), 10) || c.font,
-    code: parseInt(store.get('code'), 10) || c.code,
+    width: clampLayout('width', store.get('width'), c.width),
+    font: clampLayout('font', store.get('font'), c.font),
+    code: clampLayout('code', store.get('code'), c.code),
   };
   if (!c.themes.includes(state.theme)) state.theme = c.theme;
 
@@ -114,8 +162,11 @@ function createTheme(config) {
   }
 
   function applyLayout() {
-    styleEl().textContent =
+    const el = styleEl();
+    const headingCss = measureHeadingRules(root, selector, state.font, el);
+    el.textContent =
       selector + ' { max-width: ' + (state.width + measureInset(root)) + 'px; font-size: ' + state.font + 'px; }'
+      + headingCss
       + selector + ' pre, ' + selector + ' pre code { font-size: ' + state.code + 'px; }'
       + selector + ' th, ' + selector + ' td { font-size: ' + state.code + 'px; }';
     store.set('width', state.width);
@@ -125,16 +176,21 @@ function createTheme(config) {
   }
 
   // Theme CSS loads ASYNCHRONOUSLY, so measuring right after the href changes
-  // reads the OLD theme's padding. Re-measure on load instead.
+  // reads the OLD theme's padding. Re-measure on load instead. If the <link>
+  // already points at this theme, browsers will not re-fire onload, so apply
+  // layout immediately.
   function applyTheme() {
     const link = c.link;
-    if (link) {
+    const href = (c.basePath || 'themes/') + state.theme + '.css';
+    const unchanged = !!(link && link.getAttribute('href') === href);
+    if (link && !unchanged) {
       link.onload = () => applyLayout();
-      link.setAttribute('href', (c.basePath || 'themes/') + state.theme + '.css');
+      link.onerror = () => applyLayout();
+      link.setAttribute('href', href);
     }
     store.set('theme', state.theme);
     if (c.onTheme) c.onTheme(state.theme);
-    if (!link) applyLayout();
+    if (!link || unchanged) applyLayout();
   }
 
   function applyDark() {
@@ -156,7 +212,7 @@ function createTheme(config) {
     // Any subset: setLayout({ font: 19 }) leaves width and code alone.
     setLayout(next) {
       for (const k of ['width', 'font', 'code']) {
-        if (next && next[k] != null) state[k] = parseInt(next[k], 10) || state[k];
+        if (next && next[k] != null) state[k] = clampLayout(k, next[k], state[k]);
       }
       applyLayout();
       return Object.assign({}, state);

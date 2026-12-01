@@ -221,3 +221,40 @@ test('a mermaid fence survives untouched when the peer is absent', async () => {
   assert.ok(p.content.querySelector('code.language-mermaid'), 'fence left in place');
   assert.ok(!p.content.querySelector('.md-code-copy-btn'), 'and gets no copy chrome');
 });
+
+test('mailto, tel, and custom URI schemes open externally while javascript: is blocked', async () => {
+  const p = makePage();
+  const opened = [];
+  const adapter = MdEditor.createAdapter({ openExternal: (u) => opened.push(u) });
+  await MdEditor.mount(
+    p.content,
+    '[m](mailto:a@b.test) [t](tel:+123) [v](vscode-insiders://file/a) <a href="javascript:alert(1)">js</a>\n',
+    { docPath: DOC, adapter }
+  );
+  for (const a of p.content.querySelectorAll('a')) a.click();
+  assert.deepStrictEqual(opened, ['mailto:a@b.test', 'tel:+123', 'vscode-insiders://file/a']);
+});
+
+test('a slower earlier mount does not overwrite a newer mount on the same root', async () => {
+  const p = makePage();
+  let releaseFirst;
+  const firstGate = new Promise((r) => { releaseFirst = r; });
+  const navigated = [];
+  const slowAdapter = MdEditor.createAdapter({
+    resolveFile: async (doc, rel) => { await firstGate; return 'file:///old/' + rel; },
+    resolvePath: async (doc, rel) => { await firstGate; return 'file:///old/' + rel; },
+  });
+  const m1 = MdEditor.mount(p.content, '[old](a.md)\n', {
+    docPath: '/old/doc.md',
+    adapter: slowAdapter,
+    onNavigate: (path) => navigated.push('old:' + path),
+  });
+  await MdEditor.mount(p.content, '[new](b.md)\n', {
+    docPath: '/new/doc.md',
+    onNavigate: (path) => navigated.push('new:' + path),
+  });
+  releaseFirst();
+  await m1;
+  p.content.querySelector('a').click();
+  assert.deepStrictEqual(navigated, ['new:file:///new/b.md']);
+});

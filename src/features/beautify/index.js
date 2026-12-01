@@ -26,20 +26,26 @@ const ALIASES = {
   conf: 'conf', config: 'conf', nginx: 'conf', css: 'css',
 };
 
-// The fence's language decides; a fence with none is sniffed only where the
-// opening character is unambiguous. null means "no formatter for this block".
+// The fence's language decides; a fence with none is sniffed only when the
+// content actually validates as JSON or markup, so INI `[section]` blocks,
+// brace code, or shell `<` redirects never get mislabelled. null means "no
+// formatter for this block".
 function kindOf(code) {
   const m = /(?:^|\s)language-([\w+-]+)/.exec(code.className || '');
   if (m) return ALIASES[m[1].toLowerCase()] || null;
-  const c = (code.textContent || '').trimStart()[0];
-  return c === '{' || c === '[' ? 'json' : c === '<' ? 'xml' : null;
+  const text = (code.textContent || '').trim();
+  if (!text) return null;
+  const c = text[0];
+  if (c === '{' || c === '[') return json(text) !== null ? 'json' : null;
+  if (c === '<' && /^<(?:[!?]|[A-Za-z][\w:.-]*(?:[\s/>]|$))/.test(text) && text.includes('>')) return 'xml';
+  return null;
 }
 
 // Tidied text, or null when the text does not parse as its kind.
-function beautify(text, kind) {
+function beautify(text, kind, options) {
   const fn = FORMATTERS[kind];
   if (!fn || !text.trim()) return null;
-  return fn(text.trim());
+  return fn(text.trim(), options);
 }
 
 module.exports = { beautify, kindOf };

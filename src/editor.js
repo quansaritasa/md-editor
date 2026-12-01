@@ -21,6 +21,7 @@ function createEditor(config) {
   let dirty = false;
   let path = null;
   let source = '';   // what is believed to be on disk, NOT what is in the buffer
+  let session = 0;   // invalidates in-flight saves if open/cancel/setSource runs
 
   const fire = (name, a, b) => { if (typeof c[name] === 'function') return c[name](a, b); };
 
@@ -36,6 +37,7 @@ function createEditor(config) {
     // Typing and then reverting leaves the buffer equal to disk; writing would
     // bump the file's mtime for no change at all.
     if (next === source) { setDirty(false); return 'unchanged'; }
+    const mySession = session;
     try {
       await adapter.writeFile(path, next);
     } catch (e) {
@@ -46,8 +48,11 @@ function createEditor(config) {
       fire('onError', raw.length > 120 ? raw.slice(0, 120) + '…' : raw, e);
       return 'error';
     }
+    if (session !== mySession) return 'stale';
     source = next;
-    setDirty(false);
+    // Re-check against the live buffer: edits typed while writeFile was in
+    // flight keep dirty true so a subsequent close() will not drop them.
+    setDirty(ta.value !== source);
     fire('onSaved', source);
     return 'saved';
   }
@@ -72,6 +77,7 @@ function createEditor(config) {
   ta.addEventListener('keydown', onKeyDown);
 
   function open(nextPath, nextSource) {
+    session++;
     path = nextPath;
     source = nextSource == null ? '' : String(nextSource);
     ta.value = source;
@@ -93,6 +99,7 @@ function createEditor(config) {
     if (!editing) return 'idle';
     let result = 'closed';
     if (dirty && !(options && options.discard)) result = await save();
+    session++;
     editing = false;
     setDirty(false);
     fire('onStateChange', false);
@@ -102,6 +109,7 @@ function createEditor(config) {
 
   function cancel() {
     if (!editing) return;
+    session++;
     editing = false;
     ta.value = source;
     setDirty(false);
@@ -120,6 +128,7 @@ function createEditor(config) {
     source: () => source,
     // After something outside the editor rewrote the file.
     setSource(next) {
+      session++;
       source = next == null ? '' : String(next);
       if (!editing) return;
       ta.value = source;

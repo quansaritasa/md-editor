@@ -8,7 +8,7 @@ modern = (ROOT / 'modern.css').read_text()
 BODY = modern[modern.index('.md-editor {\n    font-family:'):]
 
 # BODY is sliced out of modern.css, so it arrives carrying modern's own spacing.
-# The eight generated palette themes run tighter than modern: their section gap
+# The ten generated palette themes run tighter than modern: their section gap
 # is .75rem against modern's 2rem, and an h2 outside a section falls back to a
 # wider top margin. Both deltas are applied here rather than hand-edited into
 # each generated file, so re-running this tool reproduces what is committed

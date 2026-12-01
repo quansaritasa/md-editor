@@ -11,6 +11,9 @@ const mermaid = require('./features/mermaid');
 const codeblocks = require('./features/codeblocks');
 const collapse = require('./features/collapse');
 
+const SCHEME_RE = /^[a-z][a-z0-9+.-]*:/i;
+const DANGEROUS_SCHEME_RE = /^(?:javascript|vbscript|data):/i;
+
 // One adapter round trip per picture and per link, all in flight at once: a
 // doc-heavy page used to pay for them one after another.
 async function resolveDocPaths(root, docPath, adapter) {
@@ -21,7 +24,7 @@ async function resolveDocPaths(root, docPath, adapter) {
   const links = [...root.querySelectorAll('a')].map(async (a) => {
     const raw = a.getAttribute('href');
     if (!raw) return;
-    if (/^https?:\/\//i.test(raw) || /^[a-z]+:/i.test(raw) || raw.startsWith('#')) {
+    if (SCHEME_RE.test(raw) || raw.startsWith('#')) {
       a.setAttribute('href', raw);
       return;
     }
@@ -43,8 +46,9 @@ async function resolveDocPaths(root, docPath, adapter) {
 // onNavigate receives the resolved path of an in-document link and decides what
 // opening it means; without one, the adapter hands it to the OS. beforeOpen is
 // for hosts that must tear something down first — a compare overlay that should
-// close rather than navigate inside one of its panes. A web link never fires
-// it: opening a browser is no reason to close what the user was reading.
+// close rather than navigate inside one of its panes. A web or external-scheme
+// link never fires it: opening a browser or mail client is no reason to close
+// what the user was reading.
 function bindLinks(root, options) {
   const o = options || {};
   const adapter = o.adapter || createAdapter();
@@ -56,12 +60,15 @@ function bindLinks(root, options) {
     a.onclick = (e) => {
       e.preventDefault();
       const href = a.getAttribute('href') || '';
-      if (/^https?:\/\//i.test(href)) { adapter.openExternal(href); return; }
+      if (DANGEROUS_SCHEME_RE.test(href)) return;
       if (href.startsWith('#')) { jumpToHash(doc, href, o.onHash); return; }
       const p = a.dataset.path;
-      if (!p) return;
-      if (o.beforeOpen) o.beforeOpen();
-      onNavigate(p, a, a.dataset.hash || '');
+      if (p) {
+        if (o.beforeOpen) o.beforeOpen();
+        onNavigate(p, a, a.dataset.hash || '');
+        return;
+      }
+      if (SCHEME_RE.test(href)) { adapter.openExternal(href); return; }
     };
   });
 }
@@ -109,7 +116,13 @@ const MOUNT_DEFAULTS = {
   editableCode: false,
 };
 
+const mountSeq = new WeakMap();
+
 async function mount(root, md, options) {
+  const seq = (mountSeq.get(root) || 0) + 1;
+  mountSeq.set(root, seq);
+  const stale = () => mountSeq.get(root) !== seq;
+
   const o = Object.assign({}, MOUNT_DEFAULTS, options || {});
   const adapter = o.adapter || createAdapter();
   const doc = build(md, o);
@@ -120,11 +133,17 @@ async function mount(root, md, options) {
   root.classList.toggle('good-view', (o.transforms || []).indexOf('good-view') !== -1);
 
   root.innerHTML = doc.html;
-  if (o.docPath) await resolveDocPaths(root, o.docPath, adapter);
+  if (o.docPath) {
+    await resolveDocPaths(root, o.docPath, adapter);
+    if (stale()) return doc;
+  }
   if (o.links) bindLinks(root, o);
   // Diagrams first: mermaid REPLACES its <pre> with an <svg>, so highlighting
   // before it would decorate markup that is about to be thrown away.
-  if (o.mermaid) await mermaid.render(root, o);
+  if (o.mermaid) {
+    await mermaid.render(root, o);
+    if (stale()) return doc;
+  }
   if (o.highlight) mermaid.highlight(root);
   if (o.codeBlocks) codeblocks.bind(root, Object.assign({ adapter }, o));
 

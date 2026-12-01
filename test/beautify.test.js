@@ -9,7 +9,7 @@ const MdEditor = require('../src/index');
 MdEditor.configure({ marked: require('marked') });
 
 const CASES = [
-  ['json', '{"a":1,"body":"{\\n  \\"k\\": \\"v\\"\\n}"}', '{\n  "a": 1,\n  "body": "{ \'k\': \'v\' }"\n}'],
+  ['json', '{"a":1,"body":"{\\n  \\"k\\": \\"v\\"\\n}"}', '{\n  "a": 1,\n  "body": "{\\n  \\"k\\": \\"v\\"\\n}"\n}'],
   ['xml', '<a x="1"><b>hi</b><c/><d><e>t</e></d></a>', '<a x="1">\n  <b>hi</b>\n  <c/>\n  <d>\n    <e>t</e>\n  </d>\n</a>'],
   ['html', '<div><br><script>var a=1;\n b()</script><p>x</p></div>', '<div>\n  <br>\n  <script>var a=1;\n b()</script>\n  <p>x</p>\n</div>'],
   ['yaml', 'a:   1\nl:\n    - n:   x\n      v: |\n          t1\n            t2\n      s:\n          k: v\n    - m: 1\n      z: 2',
@@ -52,5 +52,24 @@ test('Beautify button shows only where a formatter exists, and toggles back', as
 test('an unlabelled fence that opens with { is sniffed as JSON', async () => {
   const p = makePage();
   await MdEditor.mount(p.content, '```\n{"a":1}\n```\n', {});
-  assert.strictEqual(p.content.querySelector('.md-code-beautify-btn').style.display, '');
+  const btn = p.content.querySelector('.md-code-beautify-btn');
+  assert.strictEqual(btn.style.display, '');
+  assert.strictEqual(btn.getAttribute('aria-label'), 'Beautify JSON');
+});
+
+test('beautify json preserves string values by default and supports opt-in tidyStrings', () => {
+  const src = '{"msg":"say \\"hi\\"\\nnext"}';
+  const lossless = beautify(src, 'json');
+  assert.deepStrictEqual(JSON.parse(lossless), JSON.parse(src));
+  const tidied = beautify(src, 'json', { tidyStrings: true });
+  assert.strictEqual(tidied, '{\n  "msg": "say \'hi\' next"\n}');
+});
+
+test('unlabelled non-JSON/non-XML fences are not mis-sniffed', async () => {
+  const p = makePage();
+  const md = '```\n[section]\nkey=val\n```\n\n```\n{ foo(); }\n```\n\n```\n< input.txt\n```\n\n```\n<root><a/></root>\n```\n';
+  await MdEditor.mount(p.content, md, {});
+  const btns = [...p.content.querySelectorAll('.md-code-beautify-btn')];
+  assert.deepStrictEqual(btns.map((b) => b.style.display), ['none', 'none', 'none', '']);
+  assert.strictEqual(btns[3].getAttribute('aria-label'), 'Beautify XML');
 });

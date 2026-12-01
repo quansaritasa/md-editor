@@ -116,6 +116,7 @@ function bind(root, options) {
     const kind = code && kindOf(code);
     if (!kind) return;
     btn.style.display = '';
+    btn.setAttribute('aria-label', 'Beautify ' + kind.toUpperCase());
     let original = null;
     const apply = () => {
       const text = code.textContent || '';

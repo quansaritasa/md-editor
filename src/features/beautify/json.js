@@ -1,8 +1,8 @@
 'use strict';
 
-// A string value that holds a whole log line or an escaped JSON body reads as
-// one wall of \n and \". Newlines become a space and double quotes become single
-// ones, so the text stays on one line and the result is still valid JSON.
+// Optional destructive string tidying: flattens embedded newlines and turns
+// double quotes inside string values into single ones. Off by default so
+// formatting JSON never silently mutates the underlying data.
 function tidy(v) {
   if (typeof v === 'string') return v.replace(/\s*\n\s*/g, ' ').replace(/"/g, "'");
   if (Array.isArray(v)) return v.map(tidy);
@@ -10,8 +10,14 @@ function tidy(v) {
   return v;
 }
 
-function json(text) {
-  try { return JSON.stringify(tidy(JSON.parse(text)), null, 2); } catch (e) { return null; }
+function json(text, options) {
+  try {
+    const parsed = JSON.parse(text);
+    const value = options && options.tidyStrings ? tidy(parsed) : parsed;
+    return JSON.stringify(value, null, 2);
+  } catch (e) {
+    return null;
+  }
 }
 
 module.exports = { json };

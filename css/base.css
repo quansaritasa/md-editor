@@ -572,13 +572,13 @@ html.dark .md-editor .callout-title {
 .md-editor .hljs-selector-class, .md-editor .hljs-selector-attr,
 .md-editor .hljs-selector-pseudo, .md-editor .hljs-template-tag,
 .md-editor .hljs-formula, .md-editor .hljs-addition {
-  color: var(--heading-ink);
+  color: var(--heading-ink, var(--title, var(--accent)));
 }
 .md-editor .hljs-number, .md-editor .hljs-literal {
   color: var(--note-amber);
 }
 .md-editor .hljs-comment, .md-editor .hljs-quote {
-  color: var(--text-secondary);
+  color: var(--text-secondary, var(--muted, #656d76));
   font-style: italic;
 }
 .md-editor .hljs-regexp, .md-editor .hljs-code, .md-editor .hljs-template-variable,

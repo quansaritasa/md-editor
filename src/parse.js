@@ -112,7 +112,6 @@ function preprocess(mdText, fallbackStem) {
     bodyText = stripHeaderMetadataBlock(body, title, metadata);
   }
   if (!title) title = String(fallbackStem).replace(/-/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase());
-  bodyText = stripHeaderMetadataBlock(bodyText, title, metadata);
   return { bodyText, title, meta: { ...metadata, ...frontmatter } };
 }
 

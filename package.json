@@ -1,16 +1,30 @@
 {
   "name": "md-editor",
-  "version": "0.10.51",
+  "version": "0.10.52",
   "description": "Markdown viewer + editor core — parse, transform, theme. Framework-free, host-agnostic. Not published to npm; consumed as a git dependency.",
   "license": "MIT",
   "author": "Quan Dao",
-  "main": "dist/md-editor.js",
+  "main": "src/index.js",
+  "browser": "dist/md-editor.js",
+  "types": "index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "node": "./src/index.js",
+      "require": "./src/index.js",
+      "default": "./dist/md-editor.js"
+    },
+    "./dist/*": "./dist/*",
+    "./css/*": "./css/*",
+    "./themes/*": "./themes/*"
+  },
   "files": [
     "dist",
     "src",
     "css",
     "themes",
-    "tools"
+    "tools",
+    "index.d.ts"
   ],
   "scripts": {
     "build": "node scripts/build.js",

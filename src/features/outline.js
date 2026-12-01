@@ -20,6 +20,9 @@ const DEFAULTS = {
   scrollDuration: [120, 320],
 };
 
+const escAttr = (s) => String(s).replace(/["\\]/g, '\\$&');
+const linkForId = (list, id) => (list && id ? list.querySelector('a[href="#' + escAttr(id) + '"]') : null);
+
 function createOutline(config) {
   const c = Object.assign({}, DEFAULTS, config);
   const els = { list: c.list, content: c.content, box: c.actions && c.actions.box };
@@ -103,7 +106,7 @@ function createOutline(config) {
       // First item in DOCUMENT order, independent of callback order.
       for (const it of items) {
         if (visible.has(it.el.id)) {
-          setActive(c.list.querySelector('a[href="#' + it.el.id + '"]'));
+          setActive(linkForId(c.list, it.el.id));
           break;
         }
       }
@@ -156,8 +159,9 @@ function createOutline(config) {
     return items.length;
   }
 
+  let unbindActions = () => {};
   if (c.actions) {
-    fold.bindActions({ list: c.list, content: c.content, box: c.actions.box, expand: c.actions.expand, collapse: c.actions.collapse });
+    unbindActions = fold.bindActions({ list: c.list, content: c.content, box: c.actions.box, expand: c.actions.expand, collapse: c.actions.collapse });
   }
 
   // What an outline click does, offered to the host for a jump it starts
@@ -168,12 +172,18 @@ function createOutline(config) {
   function jumpTo(el) {
     if (!el) return;
     collapse.revealCollapsedTarget(el);
-    setActive(c.list ? c.list.querySelector('a[href="#' + el.id + '"]') : null);
+    setActive(linkForId(c.list, el.id));
     scrollTo(el);
   }
 
+  function destroy() {
+    reset();
+    unbindActions();
+    unbindActions = () => {};
+  }
+
   return {
-    build, clear, setActive, jumpTo,
+    build, clear, setActive, jumpTo, destroy,
     updateActions: () => fold.updateActions(els),
     setAllFolds: (open) => fold.setAllFolds(els, open),
   };

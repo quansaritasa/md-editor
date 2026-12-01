@@ -1,3 +1,5 @@
+- Lossless JSON beautify, mermaid zoom listener leak fix, strict Mermaid default & sanitize hook, balanced blockquote/section/aligned-table transforms, theme token/scaling/layout fixes, mount/editor race guards, CJS exports & index.d.ts, v0.10.52
+
 - rem units across stylesheets, themegen split, heading inks from theme tokens, v0.10.51
 
 - Beautify button on code blocks: JSON, XML, HTML, YAML, INI, conf, CSS, on by default; Beautify tests in theme editor, v0.10.50

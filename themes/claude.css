@@ -14,7 +14,9 @@
        means only weight separates emphasis, which is invisible on a font whose
        semibold falls back to regular. */
     --strong: color-mix(in srgb, var(--accent) 42%, var(--text));
+    --strong-ink: var(--strong);
     --muted: #4A5568;
+    --text-secondary: var(--muted);
     --border: #D8D6D0;
     --accent: #3B6EA5;
     --accent-soft: #EAF1F9;

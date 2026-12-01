@@ -7,6 +7,7 @@
    lives in transform-cards.js. */
 
 const cards = require('./transform-cards');
+const { escapeHtml } = require('./util');
 
 // Standalone [BRACKET HEADING] lines become real headings. Runs on the markdown
 // SOURCE, not the HTML, so marked still sees a well-formed document.
@@ -14,7 +15,7 @@ function boldTxtHeadings(md) {
   // Merge "LABEL:" + single value line into "LABEL: VALUE" so key-value pairs
   // (e.g. "OUTFIT:\n[USER_OUTFIT]", "MOOD:\nAUTO") stay on one line.
   md = md.replace(/(^|\n)([^\n:]+):[ \t]*\n[ \t]*([^\n]+)[ \t]*(?=\n[ \t]*\n|\n*$)/g, '$1$2: $3');
-  return md.replace(/^[ \t]*\[([^\]]+)\][ \t]*$/gm, '<h2 class="md-txt-head">[$1]</h2>\n');
+  return md.replace(/^[ \t]*\[([^\]]+)\][ \t]*$/gm, (_, text) => '<h2 class="md-txt-head">[' + escapeHtml(text) + ']</h2>\n');
 }
 
 // Opt-in: a card layout uses <h2> boundaries as its dividers, so a document
@@ -23,12 +24,36 @@ function stripHorizontalRules(html) {
   return html.replace(/\s*<hr\s*\/?>\s*/gi, '\n');
 }
 
-// Split at every <h2> so each run of content becomes one addressable block —
-// what the themes paint and what section-collapse folds.
+const CONTAINER_TAG = /^<(\/?)(div|blockquote|details|section|table|ul|ol|pre|figure|aside|article|nav|header|footer|main|form|dl)(?=[\s/>])/i;
+
+// Split at every top-level <h2> so each run of content becomes one addressable
+// block — what the themes paint and what section-collapse folds. Headings nested
+// inside a callout, blockquote, or details block are left alone so we never
+// slice an open container across two <section>s.
 function wrapSections(html) {
   html = html.trim();
   if (!html) return '';
-  const chunks = html.split(/(?=<h2(?:\s|>))/);
+  const tagRe = /<\/?[a-z][a-z0-9]*(?:\s[^>]*)?>/gi;
+  const cuts = [];
+  let depth = 0;
+  let m;
+  while ((m = tagRe.exec(html))) {
+    const tag = m[0];
+    const cm = CONTAINER_TAG.exec(tag);
+    if (cm) {
+      if (cm[1]) depth = Math.max(0, depth - 1);
+      else if (!tag.endsWith('/>')) depth++;
+    } else if (depth === 0 && /^<h2(?:\s|>)/i.test(tag)) {
+      cuts.push(m.index);
+    }
+  }
+  const chunks = [];
+  let start = 0;
+  for (const cut of cuts) {
+    if (cut > start) chunks.push(html.slice(start, cut));
+    start = cut;
+  }
+  chunks.push(html.slice(start));
   return chunks.filter((c) => c.trim()).map((c) => '<section class="md-section">\n' + c.trim() + '\n</section>').join('\n');
 }
 
@@ -39,7 +64,7 @@ function wrapCodeBlocks(html) {
     if (classes && classes.includes('language-mermaid')) return match;
     const button = '<button class="md-code-full-btn" type="button" style="display:none" aria-label="Copy code with _pre/_post prompt">Copy Full</button>'
       + '<button class="md-code-wrap-btn" type="button" aria-label="Toggle wrap">Wrap</button>'
-      + '<button class="md-code-beautify-btn" type="button" style="display:none" aria-label="Beautify JSON">Beautify</button>'
+      + '<button class="md-code-beautify-btn" type="button" style="display:none" aria-label="Beautify code">Beautify</button>'
       + '<button class="md-code-copy-btn" type="button" aria-label="Copy code">Copy</button>';
     const codeClassAttr = classes && classes.trim() ? ' class="' + classes.trim() + '"' : '';
     return '<div class="md-code-block">' + button + '<pre><code' + codeClassAttr + '>' + codeHtml + '</code></pre></div>';
@@ -47,14 +72,36 @@ function wrapCodeBlocks(html) {
 }
 
 // A blockquote opening with a bolded Note/Warning or Info/Tip label is an
-// admonition; the extra class is what colours it.
+// admonition; the extra class is what colours it. Tracks nesting depth so
+// nested blockquotes stay balanced rather than closing early on the inner tag.
 function wrapBlockquotes(html) {
-  return html.replace(/<blockquote>(.*?)<\/blockquote>/gs, (m, inner) => {
-    let extraClass = '';
-    if (/<p>\s*<strong>\s*(?:⚠️\s*)?(?:Note|Warning|Warn)\s*[:：]?\s*<\/strong>/i.test(inner)) extraClass = ' md-note';
-    else if (/<p>\s*<strong>\s*(?:ℹ️\s*)?(?:Info|Information|Tip)\s*[:：]?\s*<\/strong>/i.test(inner)) extraClass = ' md-info';
-    return '<div class="md-blockquotes' + extraClass + '">' + inner + '</div>';
-  });
+  const re = /<(\/?)blockquote(?:\s[^>]*)?>/gi;
+  let out = '';
+  let last = 0;
+  let depth = 0;
+  let openStart = -1;
+  let innerStart = -1;
+  let m;
+  while ((m = re.exec(html))) {
+    if (!m[1]) {
+      if (depth === 0) {
+        openStart = m.index;
+        innerStart = re.lastIndex;
+      }
+      depth++;
+    } else if (depth > 0) {
+      depth--;
+      if (depth === 0) {
+        const inner = html.slice(innerStart, m.index);
+        let extraClass = '';
+        if (/<p>\s*<strong>\s*(?:⚠️\s*)?(?:Note|Warning|Warn)\s*[:：]?\s*<\/strong>/i.test(inner)) extraClass = ' md-note';
+        else if (/<p>\s*<strong>\s*(?:ℹ️\s*)?(?:Info|Information|Tip)\s*[:：]?\s*<\/strong>/i.test(inner)) extraClass = ' md-info';
+        out += html.slice(last, openStart) + '<div class="md-blockquotes' + extraClass + '">' + inner + '</div>';
+        last = re.lastIndex;
+      }
+    }
+  }
+  return last ? out + html.slice(last) : html;
 }
 
 // A table is only as narrow as its widest unbreakable cell, so one long

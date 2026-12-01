@@ -8,10 +8,13 @@
     --surface-2: #f1f4f8;
     --text: #1f2937;
     --strong: #1e3a5f;
+    --strong-ink: var(--strong);
     --muted: #5b6574;
+    --text-secondary: var(--muted);
     --border: #d9e0e7;
     --accent: #0f766e;
     --accent-soft: #e6f4f1;
+    --heading-ink: var(--title);
     --link-ink: var(--accent);
     --warning: #9a3412;
     --shadow: 0 6px 15px rgba(15, 23, 42, 0.2);
@@ -109,7 +112,7 @@ html.dark .md-editor {
    bare .hljs-string) to out-specificity github-dark.min.css's own equal-weight
    rule, which otherwise wins the load-order tie and silently overrides it. */
 .md-editor .hljs-string { color: #0e4bb9; }
-html.dark .hljs-string { color: #98c379; }
+html.dark .md-editor .hljs-string { color: #98c379; }
 .md-editor .hljs-attr { color: #A55A05; }
 html.dark .md-editor .hljs-attr { color: #d97706; }
 .md-editor ::selection { background: #0f766e; color: #ffffff; }
@@ -125,7 +128,6 @@ html.dark .md-editor ::selection { background: #2dd4bf; color: #0f172a; }
 /* theme.css element + component rules, scoped to content */
 .md-editor strong{
     color: var(--strong);
-    font-size: .9375rem;
 }
 .md-editor{
     max-width: var(--max-w);
