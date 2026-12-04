@@ -4,7 +4,7 @@ from .core import *  # noqa: F401,F403
 # ─────────────────────────── editorial ───────────────────────────
 emit('editorial', 'Newspaper — display serif headings, hairline rules, drop cap',
      {**COMMON_LIGHT, 'mermaid-bg': '#ffffff', 'book-bg': '#FBF8F2', 'bg': '#FFFDF9', 'surface': '#F5F1EA', 'text': '#1A1A1A',
-      'text-secondary': '#5C5C5C', 'border': '#C9C4BA', 'accent': '#A31621', 'accent-soft': '#F8E9EA',
+      'text-secondary': '#585858', 'border': '#C9C4BA', 'accent': '#A31621', 'accent-soft': '#F8E9EA',
       'code-bg': '#F0ECE4', 'code-text': '#1A1A1A', 'radius': '.125rem',
       'note-amber': '#6B4E00', 'note-amber-lt': '#F7F0DC', 'note-amber-border': '#B58900',
       'info-blue': '#1F3A5F', 'info-blue-lt': '#E9EEF4', 'info-blue-border': '#1F3A5F', 'fields-key': '#1F5E3A'},

@@ -3,20 +3,20 @@ from .core import *  # noqa: F401,F403
 
 # ─────────────────────────── nord ───────────────────────────
 emit('nord', 'Nord — arctic, bluish palette',
-     {**COMMON_LIGHT, 'mermaid-bg': '#ECEFF4', 'book-bg': '#ECEFF4', 'bg': '#ECEFF4', 'surface': '#E5E9F0', 'text': '#2E3440',
-      'text-secondary': '#4C566A', 'border': '#D8DEE9', 'accent': '#5E81AC', 'accent-soft': '#DFE6EF',
+     {**COMMON_LIGHT, 'mermaid-bg': '#ECEFF4', 'book-bg': '#ECEFF4', 'bg': '#ECEFF4', 'surface': '#E5E9F0', 'text': '#161616',
+      'text-secondary': '#454545', 'border': '#D8DEE9', 'accent': '#5E81AC', 'accent-soft': '#DFE6EF',
       # Nord's blue is 3.5:1 as body-size link text and 3.3:1 as a table head;
       # links take a darkened blue, table heads take the heading ink.
       'link-ink': '#516F94',
       # Headings, not a step down from the prose. The shared 60% mix landed on
-      # #4B6281 — 5.4:1 beside a 10.8:1 body — so every h1–h3 read as faded text
+      # #4B6281 — 5.4:1 beside a 15.7:1 body — so every h1–h3 read as faded text
       # rather than as a section opener, and h1's own #5E81AC was 3.5:1. This is
       # the same blue carried into the palette's dark end: 7.9:1, still clearly
-      # blue against #2E3440 body copy.
+      # blue against #161616 body copy.
       'heading-ink': '#2F4A6B',
       'code-bg': '#E5E9F0', 'code-text': '#9F5158', 'radius': '.25rem',
       'note-amber': '#7A5A12', 'note-amber-lt': '#F4EDDC', 'note-amber-border': '#EBCB8B',
-      'info-blue': '#3B5F8A', 'info-blue-lt': '#E1EAF2', 'info-blue-border': '#81A1C1', 'fields-key': '#4E7A3A'},
+      'info-blue': '#3B5F8A', 'info-blue-lt': '#E1EAF2', 'info-blue-border': '#81A1C1', 'fields-key': '#497337'},
      {'book-bg': '#2E3440', 'bg': '#2E3440', 'surface': '#3B4252', 'text': '#ECEFF4',
       'text-secondary': '#D8DEE9', 'border': '#434C5E', 'accent': '#88C0D0', 'accent-soft': '#3B4A5A',
       'link-ink': 'var(--accent)',

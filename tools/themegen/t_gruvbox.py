@@ -3,8 +3,8 @@ from .core import *  # noqa: F401,F403
 
 # ─────────────────────────── gruvbox ───────────────────────────
 emit('gruvbox', 'Gruvbox — warm retro palette',
-     {**COMMON_LIGHT, 'mermaid-bg': '#F1E8D4', 'book-bg': '#F1E8D4', 'bg': '#F1E8D4', 'surface': '#E7DCC0', 'text': '#3A3024',
-      'text-secondary': '#6B5F4A', 'border': '#D3C5A5', 'accent': '#076678', 'accent-soft': '#E4DFC0',
+     {**COMMON_LIGHT, 'mermaid-bg': '#F1E8D4', 'book-bg': '#F1E8D4', 'bg': '#F1E8D4', 'surface': '#E7DCC0', 'text': '#161616',
+      'text-secondary': '#454545', 'border': '#D3C5A5', 'accent': '#076678', 'accent-soft': '#E4DFC0',
       'code-bg': '#E7DCC0', 'code-text': '#AD3903', 'radius': '.1875rem',
       'note-amber': '#85560F', 'note-amber-lt': '#F1E3B8', 'note-amber-border': '#D79921',
       'info-blue': '#076678', 'info-blue-lt': '#E3E1C4', 'info-blue-border': '#458588', 'fields-key': '#605C0A'},
@@ -20,7 +20,7 @@ html.dark .md-editor h1 { color: #FB4934; }
 .md-editor h2 { color: #881337; border-bottom: 1px solid var(--border); }
 html.dark .md-editor h2 { color: #B8BB26; }
 /* h3 takes the shared --heading-ink: #B57614 is 3.3:1 on the cream page.
-   Light mode is a sepia page (#F1E8D4, body ink #3A3024 at 10.6:1); h2 is rose #881337;
+   Light mode is a sepia page (#F1E8D4, body ink #161616 at 14.9:1); h2 is rose #881337;
    fields-key green steps from #79740E (4.0:1) to #605C0A so it clears AA on it. */
 .md-editor .md-eyebrow { background: #AF3A03; color: #FBF1C7; }
 html.dark .md-editor .md-eyebrow { background: #FE8019; color: #282828; }

@@ -3,13 +3,13 @@ from .core import *  # noqa: F401,F403
 
 # ─────────────────────────── book ───────────────────────────
 emit('book', 'Book — warm cream paper, soft sepia ink',
-     # Body ink #3A332A is 10.5:1 on the page: firm without the glare of black on
-     # cream. Secondary #6B6254 stays above 4.7:1 even on --surface. The accent is
+     # Body ink #161616 is 16:1 on the page: firm without the glare of black on
+     # cream. Secondary #454545 stays above 7:1 even on --surface. The accent is
      # a sienna for links and rules. Light headings and bold are violet (h1 #6B21A8,
      # h2/h3 #5B21B6, bold #7C3AED); dark keeps Terminal's green ink (its 60% and 42%
      # accent mixes, as hex), so the page is not one wash of brown or amber.
-     {**COMMON_LIGHT, 'mermaid-bg': '#F6F1E7', 'book-bg': '#F6F1E7', 'bg': '#F6F1E7', 'surface': '#ECE5D3', 'text': '#3A332A',
-      'text-secondary': '#6B6254', 'border': '#D9CFB8', 'accent': '#7A3E1D', 'accent-soft': '#EADFCB',
+     {**COMMON_LIGHT, 'mermaid-bg': '#F6F1E7', 'book-bg': '#F6F1E7', 'bg': '#F6F1E7', 'surface': '#ECE5D3', 'text': '#161616',
+      'text-secondary': '#454545', 'border': '#D9CFB8', 'accent': '#7A3E1D', 'accent-soft': '#EADFCB',
       'code-bg': '#ECE5D3', 'code-text': '#8F3A12', 'radius': '.1875rem',
       'heading-ink': '#003C97', 'strong-ink': '#094299',
       'note-amber': '#85560F', 'note-amber-lt': '#F3E7C4', 'note-amber-border': '#C9962E',

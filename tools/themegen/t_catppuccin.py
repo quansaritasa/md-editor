@@ -12,12 +12,12 @@ emit('catppuccin', 'Catppuccin Latte (light) and Mocha (dark) palettes',
      # (#df8e1d) at 2.2:1 on the note tint, its blue #1e66f5 at 3.9:1 on the info
      # tint and 4.3:1 as a link. Each is the palette's own hue, darkened only as
      # as far as AA needs (measured — see CHANGELOG).
-     {**COMMON_LIGHT, 'mermaid-bg': '#eff1f5', 'book-bg': '#EFF1F5', 'bg': '#eff1f5', 'surface': '#e6e9ef', 'text': '#111222',
-      'text-secondary': '#64667A', 'border': '#ccd0da', 'accent': '#1e66f5', 'accent-soft': '#dce4fb',
+     {**COMMON_LIGHT, 'mermaid-bg': '#eff1f5', 'book-bg': '#EFF1F5', 'bg': '#eff1f5', 'surface': '#e6e9ef', 'text': '#161616',
+      'text-secondary': '#454545', 'border': '#ccd0da', 'accent': '#1e66f5', 'accent-soft': '#dce4fb',
       'link-ink': '#1d63ee',
       'code-bg': '#e6e9ef', 'code-text': '#9a4e86', 'radius': '.5rem',
       'note-amber': '#915C12', 'note-amber-lt': '#f8ecd6', 'note-amber-border': '#df8e1d',
-      'info-blue': '#1b5ddf', 'info-blue-lt': '#dce4fb', 'info-blue-border': '#7287fd', 'fields-key': '#40a02b'},
+      'info-blue': '#1b5ddf', 'info-blue-lt': '#dce4fb', 'info-blue-border': '#7287fd', 'fields-key': '#307820'},
      {'book-bg': '#1E1E2E', 'bg': '#1e1e2e', 'surface': '#181825', 'text': '#cdd6f4',
       'text-secondary': '#a6adc8', 'border': '#313244', 'accent': '#89b4fa', 'accent-soft': '#26304a',
       'link-ink': 'var(--accent)',

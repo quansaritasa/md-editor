@@ -1,3 +1,5 @@
+- Darker body and secondary text in light themes, Card text sizes aligned with Modern, default font size 16, UTF-8 themegen, LF test fixtures, v0.10.54
+
 - Refine h3 colors in Modern, Gruvbox, E-ink, and Book themes (light & dark), v0.10.53
 
 - Lossless JSON beautify, mermaid zoom listener leak fix, strict Mermaid default & sanitize hook, balanced blockquote/section/aligned-table transforms, theme token/scaling/layout fixes, mount/editor race guards, CJS exports & index.d.ts, v0.10.52

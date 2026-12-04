@@ -6,10 +6,10 @@
 --bg: #e2e8f0;
     --surface: #ffffff;
     --surface-2: #f1f4f8;
-    --text: #1f2937;
+    --text: #161616;
     --strong: #1e3a5f;
     --strong-ink: var(--strong);
-    --muted: #5b6574;
+    --muted: #454545;
     --text-secondary: var(--muted);
     --border: #d9e0e7;
     --accent: #0f766e;
@@ -38,7 +38,7 @@
     --pre-bg: #eef3f7;
     --pre-text: #1e293b;
     --code-bg: #FBF6AE;
-    --code-text: #c13d6a;
+    --code-text: #AE375F;
     --block-card-bg: #fbfcfd;
     --header-bg-start: #ffffff;
     --header-bg-end: #f7fbfb;
@@ -64,7 +64,7 @@
     --info-blue-border: #5b9bd5;
     --fields-key: #2d6a4f;
   font-family: Inter, "Segoe UI", Roboto, Arial, sans-serif;
-  font-size: 1.0625rem;
+  font-size: 1rem;
   color: var(--text);
   line-height: 1.45;
 }
@@ -161,7 +161,7 @@ html.dark .md-editor ::selection { background: #2dd4bf; color: #0f172a; }
 }
 .md-editor h1{
     margin: 0 0 .75rem;
-    font-size: 2.375rem;
+    font-size: 2rem;
     line-height: 1.15;
     color: var(--title);
 }
@@ -172,6 +172,7 @@ html.dark .md-editor ::selection { background: #2dd4bf; color: #0f172a; }
     margin-top: 1.25rem;
 }
 .md-editor .md-meta-item{
+    font-size: 0.85rem;
     background: var(--surface-2);
     border: 1px solid var(--border);
     border-radius: .5625rem;
@@ -179,7 +180,6 @@ html.dark .md-editor ::selection { background: #2dd4bf; color: #0f172a; }
 }
 .md-editor .md-meta-label{
     display: block;
-    font-size: .75rem;
     text-transform: uppercase;
     letter-spacing: 0.04em;
     color: var(--muted);
@@ -203,11 +203,12 @@ html.dark .md-editor ::selection { background: #2dd4bf; color: #0f172a; }
 }
 .md-editor h3{
     margin: 2.5rem 0 .75rem;
-    font-size: 1.1875rem;
+    font-size: 1.05rem;
     color: var(--sub-title);
 }
 .md-editor h4{
     margin: 1.75rem 0 .5rem;
+    font-size: 0.95rem;
     color: var(--title);
 }
 .md-editor p.md-note{
@@ -280,7 +281,7 @@ html.dark .md-editor ::selection { background: #2dd4bf; color: #0f172a; }
     font-variant-numeric: tabular-nums;
 }
 .md-editor table.md-fields th{
-    font-size: .75rem;
+    font-size: 0.8em;
     text-transform: uppercase;
     letter-spacing: 0.08em;
     color: var(--muted);
@@ -535,7 +536,7 @@ html.dark .md-editor ::selection { background: #2dd4bf; color: #0f172a; }
     border: 1px solid var(--border);
     background: var(--surface);
     color: var(--text);
-    font-size: .9375rem;
+    font-size: 0.9rem;
     font-family: inherit;
     cursor: pointer;
     box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
@@ -549,10 +550,13 @@ html.dark .md-editor ::selection { background: #2dd4bf; color: #0f172a; }
         padding: 1rem;
     }
     .md-editor h1{
-        font-size: 2rem;
+        font-size: 1.5rem;
     }
     .md-editor h2{
-        font-size: 1.5rem;
+        font-size: 1.1rem;
+    }
+    .md-editor table{
+        font-size: 0.82rem;
     }
     .md-editor table,
 .md-editor thead,

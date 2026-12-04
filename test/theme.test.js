@@ -94,7 +94,7 @@ test('resetLayout returns to the configured defaults', async () => {
   const { t } = setup(p);
   t.setLayout({ width: 700, font: 22, code: 11 });
   const r = t.resetLayout();
-  assert.deepStrictEqual([r.width, r.font, r.code], [1000, 17, 15]);
+  assert.deepStrictEqual([r.width, r.font, r.code], [1000, 16, 15]);
 });
 
 test('state persists through the prefixed store and is read back on the next instance', async () => {
@@ -244,7 +244,7 @@ test('apply() applies layout immediately when the link already points at the per
   const { t, link } = setup(p);
   link.setAttribute('href', 'themes/card.css');
   t.apply();
-  assert.match(layoutCss(p), /font-size: 17px/);
+  assert.match(layoutCss(p), /font-size: 16px/);
 });
 
 test('setLayout clamps out-of-range values and escapes special characters in root.id', () => {

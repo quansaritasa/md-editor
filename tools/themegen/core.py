@@ -3,7 +3,7 @@ import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent.parent / 'themes'
-modern = (ROOT / 'modern.css').read_text()
+modern = (ROOT / 'modern.css').read_text(encoding='utf-8')
 # Everything from the first typography rule onward is the shared body.
 BODY = modern[modern.index('.md-editor {\n    font-family:'):]
 
@@ -76,7 +76,7 @@ def emit(name, desc, light, dark, hl_light, hl_dark, overrides):
              BODY.rstrip('\n'), LADDER,
              f'/* ── {name}: typography and component reshaping ── */',
              overrides.strip('\n'), '', SECTION_RHYTHM, '']
-    (ROOT / f'{name}.css').write_text('\n'.join(parts))
+    (ROOT / f'{name}.css').write_text('\n'.join(parts), encoding='utf-8')
     print(name, (ROOT / f'{name}.css').stat().st_size)
 
 

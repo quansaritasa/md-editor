@@ -3,8 +3,8 @@ from .core import *  # noqa: F401,F403
 
 # ─────────────────────────── blossom ───────────────────────────
 emit('blossom', 'Blossom — soft pink paper, raspberry accents, rounded edges',
-     {**COMMON_LIGHT, 'mermaid-bg': '#fff5f8', 'book-bg': '#FFF5F8', 'bg': '#FFF5F8', 'surface': '#FDE9F0', 'text': '#3D2430',
-      'text-secondary': '#806470', 'border': '#F2CEDD', 'accent': '#C2255C', 'accent-soft': '#FCE0EB',
+     {**COMMON_LIGHT, 'mermaid-bg': '#fff5f8', 'book-bg': '#FFF5F8', 'bg': '#FFF5F8', 'surface': '#FDE9F0', 'text': '#161616',
+      'text-secondary': '#454545', 'border': '#F2CEDD', 'accent': '#C2255C', 'accent-soft': '#FCE0EB',
       'code-bg': '#FDE9F0', 'code-text': '#A61E4D', 'radius': '.75rem',
       'note-amber': '#B54708', 'note-amber-lt': '#FFF1E3', 'note-amber-border': '#F0B27A',
       'info-blue': '#7048A8', 'info-blue-lt': '#F3ECFB', 'info-blue-border': '#C4A7E7', 'fields-key': '#C2255C'},

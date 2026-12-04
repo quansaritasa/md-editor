@@ -9,12 +9,12 @@ emit('solarized', 'Solarized — light and dark, the classic pair',
      # 12.05:1 on --bg, 10.61:1 on --surface. Dark keeps base1 (#93A1A1).
      # Secondary, code and the note/info inks were all under AA on the page they
      # sit on (base0 meta at 2.9:1, magenta code at 3.7:1, amber note at 4.4:1).
-     {**COMMON_LIGHT, 'mermaid-bg': '#FDF6E3', 'book-bg': '#FDF6E3', 'bg': '#FDF6E3', 'surface': '#EEE8D5', 'text': '#073642',
-      'text-secondary': '#5E6A6C', 'border': '#D9D2BC', 'accent': '#268BD2', 'accent-soft': '#E1E8DA',
+     {**COMMON_LIGHT, 'mermaid-bg': '#FDF6E3', 'book-bg': '#FDF6E3', 'bg': '#FDF6E3', 'surface': '#EEE8D5', 'text': '#161616',
+      'text-secondary': '#454545', 'border': '#D9D2BC', 'accent': '#268BD2', 'accent-soft': '#E1E8DA',
       'strong-ink': '#A3261F', 'link-ink': '#1F55D0',
       'code-bg': '#EEE8D5', 'code-text': '#B52E6F', 'radius': '.25rem',
       'note-amber': '#836200', 'note-amber-lt': '#F4EBC9', 'note-amber-border': '#B58900',
-      'info-blue': '#1C6CA3', 'info-blue-lt': '#E1E8DA', 'info-blue-border': '#268BD2', 'fields-key': '#6C7B00'},
+      'info-blue': '#1C6CA3', 'info-blue-lt': '#E1E8DA', 'info-blue-border': '#268BD2', 'fields-key': '#647200'},
      {'book-bg': '#002B36', 'bg': '#002B36', 'surface': '#073642', 'text': '#93A1A1',
       'text-secondary': '#82939A', 'border': '#0E4553', 'accent': '#268BD2',
       # 48% accent (not the shared 60%): this palette's blue is its dimmest ink,

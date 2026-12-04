@@ -21,7 +21,7 @@ emit('eink', 'Grayscale, serif, no shadows — an e-reader on the desktop',
      f'''
 .md-editor {{
     font-family: {SERIF};
-    font-size: 1.0625rem;
+    font-size: 1rem;
     line-height: 1.7;
     -webkit-font-smoothing: auto;
 }}

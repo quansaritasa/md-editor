@@ -5,8 +5,8 @@
     --mermaid-er-header: color-mix(in srgb, var(--accent) 45%, var(--mermaid-bg));
     --bg: #FDF6E3;
     --surface: #EEE8D5;
-    --text: #073642;
-    --text-secondary: #5E6A6C;
+    --text: #161616;
+    --text-secondary: #454545;
     --border: #D9D2BC;
     --accent: #268BD2;
     --accent-soft: #E1E8DA;
@@ -24,7 +24,7 @@
     --info-blue: #1C6CA3;
     --info-blue-lt: #E1E8DA;
     --info-blue-border: #268BD2;
-    --fields-key: #6C7B00;
+    --fields-key: #647200;
 }
 .md-editor .hljs-string { color: #1E726C; }
 .md-editor .hljs-attr { color: #826300; }

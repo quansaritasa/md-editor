@@ -515,7 +515,7 @@ html.dark .md-editor pre {
 /* ── eink: typography and component reshaping ── */
 .md-editor {
     font-family: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, "Times New Roman", serif;
-    font-size: 1.0625rem;
+    font-size: 1rem;
     line-height: 1.7;
     -webkit-font-smoothing: auto;
 }

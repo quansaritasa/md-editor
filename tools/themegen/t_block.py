@@ -8,7 +8,7 @@ from .core import *  # noqa: F401,F403
 # never pulls a font over the network — no other theme here does either.
 emit('block', 'Block — cool paper, teal accent, hairline structure, IBM Plex in three roles',
      {**COMMON_LIGHT, 'mermaid-bg': '#f6f8f7', 'book-bg': '#EEF1F0', 'bg': '#FFFFFF', 'surface': '#ECFDF5D4',
-      'text': '#11191A', 'text-secondary': '#5B6A6B', 'border': '#D4DCDB',
+      'text': '#161616', 'text-secondary': '#454545', 'border': '#D4DCDB',
       'accent': '#0E6A61', 'accent-soft': '#E2EFEC', 'table-head-bg': '#E9FFFD',
       'code-bg': '#F6F8F7', 'code-text': '#9B4732', 'radius': '.3125rem',
       'note-amber': '#9B4732', 'note-amber-lt': '#F6E9E4', 'note-amber-border': '#C08165',

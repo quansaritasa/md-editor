@@ -3,8 +3,8 @@ from .core import *  # noqa: F401,F403
 
 # ─────────────────────────── terminal ───────────────────────────
 emit('terminal', 'Monospace, phosphor accents, dark-first console feel',
-     {**COMMON_LIGHT, 'book-bg': '#F1F1EA', 'bg': '#F7F7F2', 'surface': '#ECEEE7', 'text': '#1F2A22',
-      'text-secondary': '#5F6F62', 'border': '#CFD6CD', 'accent': '#0B7A3B', 'accent-soft': '#E1F0E5',
+     {**COMMON_LIGHT, 'book-bg': '#F1F1EA', 'bg': '#F7F7F2', 'surface': '#ECEEE7', 'text': '#161616',
+      'text-secondary': '#454545', 'border': '#CFD6CD', 'accent': '#0B7A3B', 'accent-soft': '#E1F0E5',
       'code-bg': '#ECEEE7', 'code-text': '#8A5A00', 'radius': '0',
       'note-amber': '#7A5200', 'note-amber-lt': '#F6EFD8', 'note-amber-border': '#B58900',
       'info-blue': '#1F5E8A', 'info-blue-lt': '#E2ECF3', 'info-blue-border': '#3C82B4', 'fields-key': '#0B7A3B'},

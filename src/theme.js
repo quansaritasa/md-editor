@@ -26,7 +26,7 @@ const DEFAULTS = {
   // Text column width, and the two font sizes. Width is the TEXT width, not the
   // element width — see measureInset.
   width: 1000,
-  font: 17,
+  font: 16,
   code: 15,
 };
 
