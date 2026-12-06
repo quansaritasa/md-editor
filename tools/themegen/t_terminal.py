@@ -39,7 +39,7 @@ emit('terminal', 'Monospace, phosphor accents, dark-first console feel',
 .md-editor a {{ text-decoration: underline; text-decoration-style: dotted; text-underline-offset: 3px; }}
 .md-editor a:hover {{ text-decoration-style: solid; background: var(--accent-soft); }}
 .md-editor strong {{ color: var(--accent); font-weight: 700; }}
-.md-editor code {{ padding: .125rem .25rem; border: 1px solid var(--border); }}
+.md-editor code {{ padding: .125rem 0.25em; border: 1px solid var(--border); }}
 .md-editor pre {{ font-size: 0.9rem; border-left: .1875rem solid var(--accent); }}
 .md-editor pre code {{ font-size: inherit; }}
 .md-editor blockquote, .md-editor .md-blockquotes {{ background: none; border-left: .1875rem solid var(--text-secondary); color: var(--text-secondary); }}
