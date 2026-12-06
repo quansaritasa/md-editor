@@ -51,7 +51,7 @@ emit('block', 'Block — cool paper, teal accent, hairline structure, IBM Plex i
 .md-editor a {{ text-decoration: none; border-bottom: 1px solid color-mix(in srgb, var(--accent) 35%, transparent); }}
 .md-editor a:hover {{ border-bottom-color: var(--accent); }}
 .md-editor strong {{ font-weight: 600; }}
-.md-editor code {{ font-family: {PLEX_MONO}; padding: 0.05em 0.25em; border: 1px solid var(--border); border-radius: .1875rem; }}
+.md-editor code {{ font-family: {PLEX_MONO}; padding: 0.05em 0.25em 0.05em 0.3em; border: 1px solid var(--border); border-radius: .1875rem; }}
 .md-editor pre {{ font-family: {PLEX_MONO}; font-size: 0.86rem; line-height: 1.55; border: 1px solid var(--border); border-radius: var(--radius); padding: .75rem 1.25rem; background: var(--code-bg); }}
 .md-editor pre code {{ border: none; padding: 0; font-size: inherit; }}
 /* A quote is a rail, not a filled box. */

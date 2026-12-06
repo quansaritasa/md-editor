@@ -1,3 +1,5 @@
+- Inline code left padding 0.3em, right 0.25em in all themes
+
 - Inline code side padding 0.25em in all themes, v0.10.55
 
 - Darker body and secondary text in light themes, Card text sizes aligned with Modern, default font size 16, UTF-8 themegen, LF test fixtures, v0.10.54
