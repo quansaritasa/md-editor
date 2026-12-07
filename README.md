@@ -14,13 +14,13 @@ app supplies those and calls in.
 
 ## Demo
 
-**[Open the demo](demo/index.html)** — a complete working host with a theme
+**[Open the demo](https://quansaritasa.github.io/md-editor/demo/)** — a complete working host with a theme
 picker, light/dark switch, good-view reading mode, width and font sliders, and
 an in-place source editor.
-**[Theme editor](demo/theme-editor.html)** — tune any theme's colours, spacing
+**[Theme editor](https://quansaritasa.github.io/md-editor/demo/theme-editor.html)** — tune any theme's colours, spacing
 and type against a live preview document.
 
-Both are static pages. Build once, then open the file in a browser:
+To run them locally, build once, then open the file in a browser:
 
 ```
 npm install     # installs dependencies and builds dist/
