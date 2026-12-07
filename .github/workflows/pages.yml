@@ -1,0 +1,47 @@
+# Publishes demo/ (and the theme editor) to GitHub Pages.
+# The pages load ../dist, ../css, ../themes and a few node_modules files by
+# relative path, so the site mirrors that layout.
+name: Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      - name: Assemble site
+        run: |
+          mkdir -p site/node_modules/@highlightjs/cdn-assets site/node_modules/marked site/node_modules/mermaid
+          cp -r demo css themes dist site/
+          rm -rf site/demo/.local
+          cp -r node_modules/@highlightjs/cdn-assets/styles node_modules/@highlightjs/cdn-assets/highlight.min.js site/node_modules/@highlightjs/cdn-assets/
+          cp node_modules/marked/marked.min.js site/node_modules/marked/
+          mkdir site/node_modules/mermaid/dist && cp node_modules/mermaid/dist/mermaid.min.js site/node_modules/mermaid/dist/
+          echo '<meta http-equiv="refresh" content="0; url=demo/">' > site/index.html
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      - id: deployment
+        uses: actions/deploy-pages@v4
