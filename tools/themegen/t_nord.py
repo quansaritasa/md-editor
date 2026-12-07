@@ -14,7 +14,7 @@ emit('nord', 'Nord — arctic, bluish palette',
       # the same blue carried into the palette's dark end: 7.9:1, still clearly
       # blue against #161616 body copy.
       'heading-ink': '#2F4A6B',
-      'code-bg': '#E5E9F0', 'code-text': '#9F5158', 'radius': '.25rem',
+      'code-bg': '#D8DEE9', 'code-text': '#93494E', 'radius': '.25rem',
       'note-amber': '#7A5A12', 'note-amber-lt': '#F4EDDC', 'note-amber-border': '#EBCB8B',
       'info-blue': '#3B5F8A', 'info-blue-lt': '#E1EAF2', 'info-blue-border': '#81A1C1', 'fields-key': '#497337'},
      {'book-bg': '#2E3440', 'bg': '#2E3440', 'surface': '#3B4252', 'text': '#ECEFF4',

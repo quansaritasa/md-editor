@@ -18,7 +18,7 @@ emit('editorial', 'Newspaper — display serif headings, hairline rules, drop ca
 .md-editor {{
     font-family: {SERIF};
     font-size: 1.125rem;
-    line-height: 1.65;
+    line-height: 1.7;
     -webkit-font-smoothing: auto;
 }}
 .md-editor h1, .md-editor h2, .md-editor h3, .md-editor h4 {{ font-family: inherit; }}

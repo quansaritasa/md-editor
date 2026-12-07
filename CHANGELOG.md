@@ -1,3 +1,5 @@
+- Code chip padding .125em 0.25em 0.1em 0.3em in all themes, line height 1.7, brighter light chip in Catppuccin and Nord, v0.10.56
+
 - Inline code left padding 0.3em, right 0.25em in all themes
 
 - Inline code side padding 0.25em in all themes, v0.10.55

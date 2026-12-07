@@ -66,7 +66,7 @@
   font-family: Inter, "Segoe UI", Roboto, Arial, sans-serif;
   font-size: 1rem;
   color: var(--text);
-  line-height: 1.45;
+  line-height: 1.7;
 }
 html.dark .md-editor {
     --book-bg: #1B2231;
@@ -232,7 +232,7 @@ html.dark .md-editor ::selection { background: #2dd4bf; color: #0f172a; }
 .md-editor li > ul, .md-editor li > ol { padding-left: 1.25rem; }
 .md-editor li{
   margin-bottom: .5rem;
-  line-height: 1.45;
+  line-height: 1.7;
 }
 .md-editor p {
     margin: 0 0 1em;
@@ -416,7 +416,7 @@ html.dark .md-editor ::selection { background: #2dd4bf; color: #0f172a; }
 .md-editor code{
     background: var(--code-bg);
     color: var(--code-text);
-    padding: .125rem 0.25em .125rem 0.3em;
+    padding: .125em 0.25em 0.1em 0.3em;
     border-radius: var(--radius);
     font-size: 0.88em;
     font-family:

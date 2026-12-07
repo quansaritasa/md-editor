@@ -55,7 +55,7 @@ html.dark .md-editor .hljs-attr { color: #F0C674; }
         Arial, sans-serif;
     background: var(--bg);
     color: var(--text);
-    line-height: 1.6;
+    line-height: 1.7;
     -webkit-font-smoothing: antialiased;
     font-size: 1rem;
 }.md-editor {
@@ -202,7 +202,7 @@ html.dark .md-editor .hljs-attr { color: #F0C674; }
 .md-editor code {
     background: var(--code-bg);
     color: var(--code-text);
-    padding: .125rem 0.25em .125rem 0.3em;
+    padding: .125em 0.25em 0.1em 0.3em;
     border-radius: var(--radius);
     font-size: 0.88em;
     font-family:
@@ -516,7 +516,7 @@ html.dark .md-editor pre {
 .md-editor {
     font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
     font-size: .9375rem;
-    line-height: 1.6;
+    line-height: 1.7;
 }
 .md-editor h1, .md-editor h2, .md-editor h3, .md-editor h4 {
     font-family: inherit;
@@ -537,7 +537,7 @@ html.dark .md-editor pre {
 .md-editor a { text-decoration: underline; text-decoration-style: dotted; text-underline-offset: 3px; }
 .md-editor a:hover { text-decoration-style: solid; background: var(--accent-soft); }
 .md-editor strong { color: var(--accent); font-weight: 700; }
-.md-editor code { padding: .125rem 0.25em .125rem 0.3em; border: 1px solid var(--border); }
+.md-editor code { padding: .125em 0.25em 0.1em 0.3em; border: 1px solid var(--border); }
 .md-editor pre { font-size: 0.9rem; border-left: .1875rem solid var(--accent); }
 .md-editor pre code { font-size: inherit; }
 .md-editor blockquote, .md-editor .md-blockquotes { background: none; border-left: .1875rem solid var(--text-secondary); color: var(--text-secondary); }
