@@ -1,6 +1,6 @@
 # md-editor
 
-[![Version](https://img.shields.io/badge/version-0.10.56-blue.svg)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-0.10.57-blue.svg)](CHANGELOG.md)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 ![Dependencies](https://img.shields.io/badge/runtime%20deps-0-brightgreen.svg)
 
