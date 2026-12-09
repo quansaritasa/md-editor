@@ -3,7 +3,7 @@ from .core import *  # noqa: F401,F403
 
 # ─────────────────────────── nord ───────────────────────────
 emit('nord', 'Nord — arctic, bluish palette',
-     {**COMMON_LIGHT, 'mermaid-bg': '#ECEFF4', 'book-bg': '#ECEFF4', 'bg': '#ECEFF4', 'surface': '#E5E9F0', 'text': '#161616',
+     {**COMMON_LIGHT, 'table-head-bg': '#C5DBE9', 'table-even-row': '#E5E9F0', 'mermaid-bg': '#ECEFF4', 'book-bg': '#ECEFF4', 'bg': '#ECEFF4', 'surface': '#E5E9F0', 'text': '#161616',
       'text-secondary': '#454545', 'border': '#D8DEE9', 'accent': '#5E81AC', 'accent-soft': '#DFE6EF',
       # Nord's blue is 3.5:1 as body-size link text and 3.3:1 as a table head;
       # links take a darkened blue, table heads take the heading ink.
@@ -17,7 +17,7 @@ emit('nord', 'Nord — arctic, bluish palette',
       'code-bg': '#D8DEE9', 'code-text': '#93494E', 'radius': '.25rem',
       'note-amber': '#7A5A12', 'note-amber-lt': '#F4EDDC', 'note-amber-border': '#EBCB8B',
       'info-blue': '#3B5F8A', 'info-blue-lt': '#E1EAF2', 'info-blue-border': '#81A1C1', 'fields-key': '#497337'},
-     {'book-bg': '#2E3440', 'bg': '#2E3440', 'surface': '#3B4252', 'text': '#ECEFF4',
+     {'table-head-bg': '#4A5B6B', 'table-even-row': '#3B4252', 'book-bg': '#2E3440', 'bg': '#2E3440', 'surface': '#3B4252', 'text': '#ECEFF4',
       'text-secondary': '#D8DEE9', 'border': '#434C5E', 'accent': '#88C0D0', 'accent-soft': '#3B4A5A',
       'link-ink': 'var(--accent)',
       # 7.9:1 (#B0D3DE) read as a dimmer grey beside a 10.8:1 body; at 10.1:1 the
@@ -41,7 +41,7 @@ html.dark .md-editor strong { color: var(--strong-ink); }
    rather than repainting the accent everywhere it is used. */
 .md-editor .md-eyebrow { background: #4C6A94; color: #ECEFF4; }
 html.dark .md-editor .md-eyebrow { background: #88C0D0; color: #2E3440; }
-.md-editor th { color: var(--heading-ink); }
+.md-editor th { color: var(--strong-ink); }
 .md-editor .md-example-box.md-good-box { border-left-color: #A3BE8C; }
 .md-editor .md-example-box.md-bad-box { border-left-color: #BF616A; }
 .md-editor { --h1-ink: #1e4f8a; --h2-ink: #2a5a96; --h3-ink: #35704f; }

@@ -7,13 +7,13 @@ from .core import *  # noqa: F401,F403
 # Plex faces are named first and fall back to the system stacks, so the theme
 # never pulls a font over the network — no other theme here does either.
 emit('block', 'Block — cool paper, teal accent, hairline structure, IBM Plex in three roles',
-     {**COMMON_LIGHT, 'mermaid-bg': '#f6f8f7', 'book-bg': '#EEF1F0', 'bg': '#FFFFFF', 'surface': '#ECFDF5D4',
+     {**COMMON_LIGHT, 'table-head-bg': '#CFE1DF', 'mermaid-bg': '#f6f8f7', 'book-bg': '#EEF1F0', 'bg': '#FFFFFF', 'surface': '#ECFDF5D4',
       'text': '#161616', 'text-secondary': '#454545', 'border': '#D4DCDB',
-      'accent': '#0E6A61', 'accent-soft': '#E2EFEC', 'table-head-bg': '#E9FFFD',
+      'accent': '#0E6A61', 'accent-soft': '#E2EFEC',
       'code-bg': '#F6F8F7', 'code-text': '#9B4732', 'radius': '.3125rem',
       'note-amber': '#9B4732', 'note-amber-lt': '#F6E9E4', 'note-amber-border': '#C08165',
       'info-blue': '#1F5E6E', 'info-blue-lt': '#E3EEF0', 'info-blue-border': '#4F8B99', 'fields-key': '#0E6A61'},
-     {'book-bg': '#0D1413', 'bg': '#141C1B', 'surface': '#111817', 'text': '#E4ECEA',
+     {'table-head-bg': '#203B37', 'book-bg': '#0D1413', 'bg': '#141C1B', 'surface': '#111817', 'text': '#E4ECEA',
       'text-secondary': '#95A5A3', 'border': '#26312F',
       'accent': '#52B6A7', 'accent-soft': '#12302C',
       'code-bg': '#111817', 'code-text': '#D4866A',
@@ -58,9 +58,9 @@ emit('block', 'Block — cool paper, teal accent, hairline structure, IBM Plex i
 .md-editor blockquote, .md-editor .md-blockquotes {{ background: none; border-left: 2px solid var(--border); border-radius: 0; padding: 0 0 0 .75rem; color: var(--text-secondary); }}
 /* Tables are read as data: hairlines, a label row, and digits that line up. */
 .md-editor table {{ font-size: 0.9em; font-variant-numeric: tabular-nums; }}
-.md-editor th, .md-editor td {{ border-left: none; border-right: none; border-bottom: 1px solid var(--border); padding: .5rem .75rem; }}
+.md-editor th, .md-editor td {{ border-left: none; border-right: none; border-bottom: 1px solid var(--border); padding: .5rem .5rem .4rem; }}
 .md-editor th {{ background: var(--table-head-bg); font-size: 0.78em; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: color-mix(in srgb, var(--text-secondary) 70%, var(--text)); }}
-.md-editor tr:nth-child(even) td {{ background: color-mix(in srgb, var(--text) 5%, transparent); }}
+.md-editor tr:nth-child(even) td {{ background: var(--table-even-row); }}
 .md-editor hr {{ border: none; border-top: 1px solid var(--border); margin: 1.75rem 0; }}
 /* A task box is drawn, never a glyph. */
 .md-editor li > input[type="checkbox"] {{ appearance: none; width: .625rem; height: .625rem; border: 1px solid var(--text-secondary); border-radius: .125rem; background: none; }}

@@ -45,7 +45,7 @@ emit('terminal', 'Monospace, phosphor accents, dark-first console feel',
 .md-editor blockquote, .md-editor .md-blockquotes {{ background: none; border-left: .1875rem solid var(--text-secondary); color: var(--text-secondary); }}
 .md-editor blockquote p::before {{ content: "> "; color: var(--text-secondary); }}
 .md-editor th {{ text-transform: uppercase; letter-spacing: 0.06em; font-size: 0.87em; }}
-.md-editor tr:nth-child(even) td {{ background: color-mix(in srgb, var(--text) 5%, transparent); }}
+.md-editor tr:nth-child(even) td {{ background: var(--table-even-row); }}
 .md-editor hr {{ border-top: 1px dashed var(--border); }}
 .md-editor ul {{ list-style: none; margin-left: 0; padding-left: 0; }}
 .md-editor ul > li {{ padding-left: 2rem; position: relative; }}

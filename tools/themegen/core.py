@@ -50,7 +50,7 @@ PLEX_SERIF = '"IBM Plex Serif", ' + SERIF
 PLEX_MONO = '"IBM Plex Mono", ' + MONO
 
 TOKENS = ['book-bg', 'mermaid-bg', 'mermaid-er-header', 'bg', 'surface', 'text', 'text-secondary', 'border',
-          'accent', 'accent-soft', 'table-head-bg', 'heading-ink', 'strong-ink', 'link-ink', 'code-bg', 'code-text',
+          'accent', 'accent-soft', 'table-head-bg', 'table-even-row', 'heading-ink', 'strong-ink', 'link-ink', 'code-bg', 'code-text',
           'radius', 'max-w',
           'note-amber', 'note-amber-lt', 'note-amber-border',
           'info-blue', 'info-blue-lt', 'info-blue-border', 'fields-key']
@@ -65,7 +65,13 @@ def block(sel, d):
     return '\n'.join(lines)
 
 
+# Modern's dark values for the same two tokens; emit() fills them in for any
+# dark block that does not declare its own.
+COMMON_DARK = {'table-head-bg': '#283d59', 'table-even-row': '#1c2330'}
+
+
 def emit(name, desc, light, dark, hl_light, hl_dark, overrides):
+    dark = {**COMMON_DARK, **dark}
     parts = [f'/* theme-{name}.css — {desc} */',
              block('.md-editor', light),
              f'.md-editor .hljs-string {{ color: {hl_light[0]}; }}',
@@ -98,20 +104,10 @@ def emit(name, desc, light, dark, hl_light, hl_dark, overrides):
 # same formula, so it stays weight-and-rule only without a special case.
 COMMON_LIGHT = {'mermaid-bg': '#f6f8fa', 'max-w': '56.25rem',
                 'mermaid-er-header': 'color-mix(in srgb, var(--accent) 45%, var(--mermaid-bg))',
-                # The table's header band. --surface is already the striped row,
-                # so a header painted with it looked like one more zebra row in
-                # five palettes (nord, catppuccin, gruvbox, modern, solarized).
-                # The body ink over --surface is a muted, near-neutral band: it
-                # takes no accent hue, so the header never competes with the
-                # links and headings above it, and it is one solid step off both
-                # the page and the stripe in either mode (measured 1.34:1 to
-                # 8.4:1 luminance across the palettes). 16% is the ceiling that
-                # still keeps every header label at or above 4.85:1.
-                # Revised: the neutral band read the same in every theme, so the
-                # header now takes the theme's own accent (20% over --surface).
-                # Still one step off the stripe; eink's accent is its ink, so it
-                # stays gray without a special case.
-                'table-head-bg': 'color-mix(in srgb, var(--accent) 20%, var(--surface))',
+                # Table header band and alternate row: Modern's two colours as
+                # fixed values (its accent 20% over its surface, and its surface),
+                # so every generated theme paints the same table in light mode.
+                'table-head-bg': '#c7dbf4', 'table-even-row': '#f6f8fa',
                 'heading-ink': 'color-mix(in srgb, var(--accent) 60%, var(--text))',
                 'strong-ink': 'color-mix(in srgb, var(--accent) 42%, var(--text))',
                 # Link ink defaults to the accent. A palette whose accent is too

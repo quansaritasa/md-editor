@@ -3,12 +3,12 @@ from .core import *  # noqa: F401,F403
 
 # ─────────────────────────── gruvbox ───────────────────────────
 emit('gruvbox', 'Gruvbox — warm retro palette',
-     {**COMMON_LIGHT, 'mermaid-bg': '#F1E8D4', 'book-bg': '#F1E8D4', 'bg': '#F1E8D4', 'surface': '#E7DCC0', 'text': '#161616',
+     {**COMMON_LIGHT, 'table-head-bg': '#BAC4B2', 'table-even-row': '#E7DCC0', 'mermaid-bg': '#F1E8D4', 'book-bg': '#F1E8D4', 'bg': '#F1E8D4', 'surface': '#E7DCC0', 'text': '#161616',
       'text-secondary': '#454545', 'border': '#D3C5A5', 'accent': '#076678', 'accent-soft': '#E4DFC0',
       'code-bg': '#E7DCC0', 'code-text': '#AD3903', 'radius': '.1875rem',
       'note-amber': '#85560F', 'note-amber-lt': '#F1E3B8', 'note-amber-border': '#D79921',
       'info-blue': '#076678', 'info-blue-lt': '#E3E1C4', 'info-blue-border': '#458588', 'fields-key': '#605C0A'},
-     {'book-bg': '#282828', 'bg': '#282828', 'surface': '#3C3836', 'text': '#EBDBB2',
+     {'table-head-bg': '#4A4E4A', 'table-even-row': '#3C3836', 'book-bg': '#282828', 'bg': '#282828', 'surface': '#3C3836', 'text': '#EBDBB2',
       'text-secondary': '#A89984', 'border': '#504945', 'accent': '#83A598', 'accent-soft': '#3A4442',
       'code-bg': '#3C3836', 'code-text': '#FE8019',
       'note-amber': '#FABD2F', 'note-amber-lt': '#3D3521', 'note-amber-border': '#D79921',

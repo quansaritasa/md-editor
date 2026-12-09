@@ -44,7 +44,7 @@ emit('editorial', 'Newspaper — display serif headings, hairline rules, drop ca
 .md-editor table {{ font-size: 0.92em; font-family: {SANS}; }}
 .md-editor th, .md-editor td {{ border-left: none; border-right: none; }}
 .md-editor th {{ background: var(--table-head-bg); border-top: 2px solid var(--text); border-bottom: 1px solid var(--text); text-transform: uppercase; letter-spacing: 0.08em; font-size: 0.815em; }}
-.md-editor tr:nth-child(even) td {{ background: color-mix(in srgb, var(--text) 5%, transparent); }}
+.md-editor tr:nth-child(even) td {{ background: var(--table-even-row); }}
 
 .md-editor pre {{ font-size: 0.82rem; border: none; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); border-radius: 0; }}
 .md-editor hr {{ border: none; text-align: center; margin: 2.25rem 0; }}

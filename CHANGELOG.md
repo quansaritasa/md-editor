@@ -1,3 +1,13 @@
+- Nord table header is `#C5DBE9` in light mode
+
+- Claude table header is a translucent teal in light, `#BCE2E6CC`, and warm brown in dark, `#443630`
+
+- Table: own-hue header colors in Book, Block, Solarized, Nord, Gruvbox and Claude; stepped gray heading and bold inks in E-ink; one cell padding `.5rem .5rem .4rem` (less side padding, top above bottom) in every theme
+
+- Table header and alternate row are fixed colors in every generated theme, taken from Modern: header `#c7dbf4` light / `#283d59` dark, alternate row `#f6f8fa` light / `#1c2330` dark; Book, Blossom, Solarized, Nord, Gruvbox and Claude use their own surface color for the alternate row
+
+- Table header and alternate row now have separate tokens: `--table-head-bg` and `--table-even-row` (Modern default: surface) in every theme
+
 - Code chip padding .125em 0.25em 0.1em 0.3em in all themes, line height 1.7, brighter light chip in Catppuccin and Nord, v0.10.56
 
 - Inline code left padding 0.3em, right 0.25em in all themes

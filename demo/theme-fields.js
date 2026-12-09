@@ -50,9 +50,8 @@ const GROUPS = [
       { k: 'h2Color', label: 'Heading 2 colour', kind: 'color', sel: 'h2', prop: 'color' },
       { k: 'h3Color', label: 'Heading 3 colour', kind: 'color', sel: 'h3', prop: 'color' },
       { k: 'strongColor', label: 'Bold text colour', kind: 'color', sel: 'strong', prop: 'color' },
-      // `fb` is the element to measure when a theme has no such token — the
-      // generated palettes stripe rows from --surface instead of a table token,
-      // so the panel would otherwise prefill a grey that is not on screen.
+      // `fb` is the element to measure when a theme has no such token, so the
+      // panel never prefills a grey that is not on screen.
       { k: 'thBg', label: 'Table header background', kind: 'color', vars: ['--table-head-bg', '--th-bg'], fb: 'th' },
       { k: 'rowBg', label: 'Table even row background', kind: 'color', vars: ['--table-even-row'], fb: 'tbody tr:nth-child(even) td' },
       { k: 'tableBorder', label: 'Table border', kind: 'color', vars: ['--table-border'], fb: 'table' },

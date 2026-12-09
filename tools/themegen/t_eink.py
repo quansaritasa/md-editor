@@ -32,7 +32,7 @@ emit('eink', 'Grayscale, serif, no shadows — an e-reader on the desktop',
 .md-editor a {{ text-decoration: underline; text-underline-offset: 2px; }}
 .md-editor a:hover {{ background: var(--accent-soft); }}
 .md-editor th {{ background: var(--table-head-bg); border-bottom: 2px solid var(--text); }}
-.md-editor tr:nth-child(even) td {{ background: color-mix(in srgb, var(--text) 5%, transparent); }}
+.md-editor tr:nth-child(even) td {{ background: var(--table-even-row); }}
 .md-editor th, .md-editor td {{ border-color: var(--border); }}
 .md-editor code {{ border: 1px solid var(--border); }}
 .md-editor pre {{ border: 1px solid var(--border); background: var(--surface); }}
@@ -52,6 +52,6 @@ emit('eink', 'Grayscale, serif, no shadows — an e-reader on the desktop',
 .md-editor hr {{ border-top: 1px solid var(--text); }}
 .md-editor .md-code-copy-btn, .md-editor .md-code-full-btn, .md-editor .md-code-wrap-btn, .md-editor .md-code-beautify-btn,
 .md-editor .mermaid-zoom-btn, .md-editor .mermaid-zoom-label, .md-editor select {{ border-radius: 0; }}
-.md-editor {{ --h1-ink: #000000; --h2-ink: #0a0a0a; --h3-ink: #111111; --strong-ink: #000000; }}
-html.dark .md-editor {{ --h1-ink: #ffffff; --h2-ink: #f2f2f2; --h3-ink: #e8e8e8; --strong-ink: #ffffff; }}
+.md-editor {{ --h1-ink: #000000; --h2-ink: #1f1f1f; --h3-ink: #3a3a3a; --strong-ink: #111111; }}
+html.dark .md-editor {{ --h1-ink: #ffffff; --h2-ink: #e8e8e8; --h3-ink: #cfcfcf; --strong-ink: #f5f5f5; }}
 ''')
