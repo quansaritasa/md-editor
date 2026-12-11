@@ -20,8 +20,21 @@ const DEFAULTS = {
   extractMeta: false, // read frontmatter / "**Key:** value" into title + meta
   title: '',          // explicit title; only used when extractMeta is off
   transforms: [],     // opt-in extras, see transform.OPTIONAL
-  sanitize: null,     // optional (html) => cleanHtml hook for untrusted markdown
+  sanitize: null,     // null: DOMPurify. (html) => html: your own. false: off, trusted markdown only
 };
+
+// Raw HTML in markdown reaches the page through innerHTML, so sanitizing is the
+// default and skipping it is a deliberate choice. Missing DOMPurify throws
+// rather than falling back to raw output: a silent downgrade is the XSS.
+function sanitizer(o) {
+  if (o.sanitize === false) return null;
+  if (typeof o.sanitize === 'function') return o.sanitize;
+  const purify = deps.dompurify();
+  if (!purify || purify.isSupported === false) {
+    throw new Error('md-editor: DOMPurify not found. Load DOMPurify before md-editor, call MdEditor.configure({ dompurify }), pass your own sanitize function, or pass sanitize: false for trusted markdown.');
+  }
+  return (html) => purify.sanitize(html);
+}
 
 function build(md, options) {
   const o = Object.assign({}, DEFAULTS, options || {});
@@ -48,7 +61,8 @@ function build(md, options) {
   const marked = deps.marked();
   callouts.install(marked); // > [!NOTE] and ::: containers, see callouts.js
   let html = marked.parse(source, { breaks: o.breaks });
-  if (typeof o.sanitize === 'function') html = o.sanitize(html);
+  const clean = sanitizer(o);
+  if (clean) html = clean(html);
 
   if (o.postprocess) html = transform.run(html, { transforms: t, title, meta });
   if (t.has('good-view')) html = goodview.goodViewHtml(html);

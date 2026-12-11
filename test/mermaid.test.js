@@ -28,7 +28,7 @@ function failingMermaid(doc) {
 
 function setup() {
   const p = makePage();
-  MdEditor.configure({ marked: require('marked'), mermaid: failingMermaid(p.document) });
+  MdEditor.configure({ marked: require('marked'), dompurify: require('./helpers/purify').passthrough, mermaid: failingMermaid(p.document) });
   return p;
 }
 

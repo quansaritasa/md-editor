@@ -5,7 +5,7 @@ const assert = require('node:assert');
 const { makePage } = require('./helpers/dom');
 
 const MdEditor = require('../src/index');
-MdEditor.configure({ marked: require('marked') });
+MdEditor.configure({ marked: require('marked'), dompurify: require('./helpers/purify').passthrough });
 
 function setup(page, extra) {
   const link = page.document.createElement('link');

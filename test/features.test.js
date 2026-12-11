@@ -5,7 +5,7 @@ const assert = require('node:assert');
 const { makePage } = require('./helpers/dom');
 
 const MdEditor = require('../src/index');
-MdEditor.configure({ marked: require('marked') });
+MdEditor.configure({ marked: require('marked'), dompurify: require('./helpers/purify').passthrough });
 const { collapse, outline, outlineFold } = MdEditor.features;
 
 const SECTIONED = '## One\n\ntext one\n\n## Two\n\ntext two\n\n### Two A\n\nnested\n';

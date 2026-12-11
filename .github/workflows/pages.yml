@@ -32,11 +32,12 @@ jobs:
       - run: npm ci
       - name: Assemble site
         run: |
-          mkdir -p site/node_modules/@highlightjs/cdn-assets site/node_modules/marked site/node_modules/mermaid
+          mkdir -p site/node_modules/@highlightjs/cdn-assets site/node_modules/marked site/node_modules/mermaid site/node_modules/dompurify/dist
           cp -r demo css themes dist site/
           rm -rf site/demo/.local
           cp -r node_modules/@highlightjs/cdn-assets/styles node_modules/@highlightjs/cdn-assets/highlight.min.js site/node_modules/@highlightjs/cdn-assets/
           cp node_modules/marked/marked.min.js site/node_modules/marked/
+          cp node_modules/dompurify/dist/purify.min.js site/node_modules/dompurify/dist/
           mkdir site/node_modules/mermaid/dist && cp node_modules/mermaid/dist/mermaid.min.js site/node_modules/mermaid/dist/
           echo '<meta http-equiv="refresh" content="0; url=demo/">' > site/index.html
       - uses: actions/configure-pages@v5

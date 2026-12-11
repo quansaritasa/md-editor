@@ -28,6 +28,7 @@ export interface PeerDeps {
   marked?: any;
   hljs?: any;
   mermaid?: any;
+  dompurify?: any;
 }
 
 export interface BuildOptions {
@@ -37,7 +38,8 @@ export interface BuildOptions {
   extractMeta?: boolean;
   title?: string;
   transforms?: TransformName[];
-  sanitize?: ((html: string) => string) | null;
+  /** null (default): DOMPurify. A function: your own. false: none, trusted markdown only. */
+  sanitize?: ((html: string) => string) | false | null;
 }
 
 export interface BuildResult {

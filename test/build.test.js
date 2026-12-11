@@ -15,7 +15,7 @@ const fs = require('fs');
 const path = require('path');
 
 const MdEditor = require('../src/index');
-MdEditor.configure({ marked: require('marked') });
+MdEditor.configure({ marked: require('marked'), dompurify: require('./helpers/purify').passthrough });
 
 const DIR = path.join(__dirname, 'fixtures');
 const cases = fs.readdirSync(DIR).filter((f) => f.endsWith('.json')).map((f) => f.slice(0, -5));

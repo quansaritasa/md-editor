@@ -4,7 +4,7 @@ const test = require('node:test');
 const assert = require('node:assert');
 
 const MdEditor = require('../src/index');
-MdEditor.configure({ marked: require('marked') });
+MdEditor.configure({ marked: require('marked'), dompurify: require('./helpers/purify').passthrough });
 
 test('transforms are off by default', () => {
   const out = MdEditor.build('# Title\n\n---\n\n## S\n\ntext\n');

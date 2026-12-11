@@ -39,7 +39,7 @@ test('toHex reads the forms a browser reports a computed colour in', () => {
 test('a theme switch redraws the diagrams in its colours; no switch, no redraw', async () => {
   const p = makePage();
   const m = stubMermaid();
-  MdEditor.configure({ marked: require('marked'), mermaid: m });
+  MdEditor.configure({ marked: require('marked'), dompurify: require('./helpers/purify').passthrough, mermaid: m });
 
   palette = { primaryColor: '#aaaaaa' };
   await MdEditor.mount(p.content, '```mermaid\ngraph TD\n  A-->B\n```\n', { idSeed: 1 });
@@ -62,7 +62,7 @@ test('a theme switch redraws the diagrams in its colours; no switch, no redraw',
 test("the host's mermaidConfig colours win over the theme's", async () => {
   const p = makePage();
   const m = stubMermaid();
-  MdEditor.configure({ marked: require('marked'), mermaid: m });
+  MdEditor.configure({ marked: require('marked'), dompurify: require('./helpers/purify').passthrough, mermaid: m });
   palette = { primaryColor: '#cccccc', lineColor: '#111111' };
   await MdEditor.mount(p.content, '```mermaid\ngraph TD\n  A-->B\n```\n', {
     idSeed: 2, mermaidConfig: { themeVariables: { primaryColor: '#ff0000' } },

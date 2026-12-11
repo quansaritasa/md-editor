@@ -4,7 +4,7 @@ const test = require('node:test');
 const assert = require('node:assert');
 
 const MdEditor = require('../src/index');
-MdEditor.configure({ marked: require('marked') });
+MdEditor.configure({ marked: require('marked'), dompurify: require('./helpers/purify').passthrough });
 
 const html = (md) => MdEditor.build(md, { postprocess: false }).html;
 

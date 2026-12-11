@@ -28,7 +28,7 @@ function setup() {
   const p = makePage();
   const drawn = [];
   MdEditor.configure({
-    marked: require('marked'),
+    marked: require('marked'), dompurify: require('./helpers/purify').passthrough,
     mermaid: { initialize() {}, async render(id, src) { drawn.push(src); return { svg: '<svg></svg>' }; } },
   });
   return { p, drawn };

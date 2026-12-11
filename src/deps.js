@@ -6,20 +6,23 @@
    mermaid's 3.4 MB. Each is looked up lazily at call time, so load order stops
    mattering — a host may pull mermaid in after md-editor.
 
+   DOMPurify is a peer too: build() runs every document through it unless the
+   host passes its own `sanitize` or turns it off with `sanitize: false`.
+
    Resolution order per dep: an explicit configure() override, then the global
    the classic <script> builds install (window.marked / window.hljs /
-   window.mermaid). */
+   window.mermaid / window.DOMPurify). */
 
 const overrides = {};
 
 function configure(deps) {
-  for (const k of ['marked', 'hljs', 'mermaid']) {
+  for (const k of ['marked', 'hljs', 'mermaid', 'dompurify']) {
     if (deps && deps[k]) overrides[k] = deps[k];
   }
 }
 
-function dep(name) {
-  return overrides[name] || (typeof globalThis !== 'undefined' ? globalThis[name] : undefined);
+function dep(name, global) {
+  return overrides[name] || (typeof globalThis !== 'undefined' ? globalThis[global || name] : undefined);
 }
 
 // marked is the one hard requirement — every entry point parses markdown.
@@ -34,4 +37,8 @@ function marked() {
 function hljs() { return dep('hljs'); }
 function mermaid() { return dep('mermaid'); }
 
-module.exports = { configure, marked, hljs, mermaid };
+// The default sanitizer. Needs a DOM: in Node, pass an instance bound to a
+// window (createDOMPurify(new JSDOM('').window)) through configure().
+function dompurify() { return dep('dompurify', 'DOMPurify'); }
+
+module.exports = { configure, marked, hljs, mermaid, dompurify };

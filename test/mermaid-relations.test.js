@@ -79,7 +79,7 @@ test('model: null without mermaid parse support', async () => {
 
 function fullscreen() {
   const p = makePage();
-  MdEditor.configure({ marked: require('marked'), mermaid: {
+  MdEditor.configure({ marked: require('marked'), dompurify: require('./helpers/purify').passthrough, mermaid: {
     initialize() {},
     mermaidAPI: { async getDiagramFromText() { return { db: fakeDb() }; } },
   } });

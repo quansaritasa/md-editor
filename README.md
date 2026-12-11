@@ -66,6 +66,7 @@ in any order.
 <link id="doc-theme" rel="stylesheet" href="themes/card.css">
 
 <script src="marked.min.js"></script>
+<script src="purify.min.js"></script>
 <script src="md-editor.js"></script>
 ```
 
@@ -73,7 +74,7 @@ Hosts that resolve dependencies themselves can inject them instead of relying
 on globals:
 
 ```js
-MdEditor.configure({ marked, hljs, mermaid });
+MdEditor.configure({ marked, dompurify, hljs, mermaid });
 ```
 
 ## Peer dependencies
@@ -81,6 +82,7 @@ MdEditor.configure({ marked, hljs, mermaid });
 | Package | Required | Purpose |
 |---------|----------|---------|
 | `marked` | Yes | Markdown parsing |
+| `dompurify` | Yes, unless `sanitize` is set | Sanitizes the HTML of every document, see [Security](#security) |
 | `@highlightjs/cdn-assets` | No | Syntax highlighting in fenced code blocks |
 | `mermaid` | No | Diagram rendering. Roughly 3.4 MB, so it stays opt-in |
 
@@ -306,18 +308,34 @@ MdEditor.build(md, { transforms: ['header', 'qa-cards', 'example-boxes'] });
 ## Security
 
 `marked` passes raw HTML in markdown through verbatim, and `mount()` writes the
-resulting markup via `innerHTML`. If you render untrusted markdown, pass a
-`sanitize` function (for example `DOMPurify.sanitize`) to `build()` or
-`mount()`:
+resulting markup via `innerHTML`. So `build()` and `mount()` sanitize every
+document with [DOMPurify](https://github.com/cure53/DOMPurify) by default, before
+the library adds its own markup (copy buttons, cards, outline anchors).
+
+| `sanitize` | Behavior |
+|---|---|
+| omitted / `null` | DOMPurify. Load it before md-editor, or `configure({ dompurify })`. Missing DOMPurify **throws**, it never renders raw |
+| `(html) => html` | Your own sanitizer replaces DOMPurify |
+| `false` | No sanitizing. Trusted markdown only, e.g. files the user owns |
 
 ```js
-await MdEditor.mount(content, untrustedMd, {
-  sanitize: (html) => DOMPurify.sanitize(html),
-});
+await MdEditor.mount(content, untrustedMd);                    // DOMPurify
+await MdEditor.mount(content, ownFile, { sanitize: false });   // opt out
 ```
+
+In Node, DOMPurify needs a window: `configure({ dompurify: createDOMPurify(new JSDOM('').window) })`.
+
+DOMPurify drops URL schemes outside its allow-list (`file:`, custom app schemes).
+A host that links to those passes its own `sanitize` with `ALLOWED_URI_REGEXP`.
 
 Mermaid initializes with `securityLevel: 'strict'` by default; hosts that
 explicitly need interactive HTML labels can override it via `mermaidConfig`.
+
+**Content-Security-Policy.** The library needs no `unsafe-eval` and emits no
+inline scripts or event handlers, so `default-src 'self'; script-src 'self';
+object-src 'none'; base-uri 'none'` works. Keep the host's own bootstrap in a
+file (`<script type="module" src="app.js">`), not inline. Mermaid's SVG carries inline styles, so
+`style-src` may need `'unsafe-inline'` when diagrams are on.
 
 ## Editing the source
 
