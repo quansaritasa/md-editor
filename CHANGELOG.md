@@ -1,3 +1,5 @@
+- Mermaid: documents rendering at once no longer break each other's charts, v0.10.59
+
 - **Breaking:** `build()` and `mount()` sanitize HTML with DOMPurify by default. New required peer `dompurify`; `sanitize: false` opts out, a `sanitize` function replaces it, missing DOMPurify throws. Demo pages load it; README documents CSP, v0.10.58
 
 - Table colors and padding: fixed header and alternate-row colors in every generated theme (from Modern), own header colors in Book, Block, Solarized, Nord, Gruvbox and Claude, own stripe in Book, Blossom, Solarized, Nord, Gruvbox and Claude, stepped gray heading and bold inks in E-ink, one cell padding `.5rem .5rem .4rem` in every theme, v0.10.57
