@@ -1,3 +1,5 @@
+- Mermaid: a document taken off the page mid-draw still draws every chart, v0.10.60
+
 - Mermaid: documents rendering at once no longer break each other's charts, v0.10.59
 
 - **Breaking:** `build()` and `mount()` sanitize HTML with DOMPurify by default. New required peer `dompurify`; `sanitize: false` opts out, a `sanitize` function replaces it, missing DOMPurify throws. Demo pages load it; README documents CSP, v0.10.58
