@@ -66,21 +66,33 @@ function ensureInit(m, overrides, root) {
 // Mermaid appends its scratch straight to <body>, so only <body>'s children are
 // looked at: a selector over the whole document cost a scan of every element
 // per render, which a host mounting a big page in slices paid once per slice.
+// A scratch element still being drawn into is not a stray: another root's
+// render() would otherwise pull it out from under mermaid, which then fails
+// with "Cannot read properties of null".
+const drawing = new Set(); // render ids handed to mermaid and not settled yet
+
+// Two roots rendering in the same millisecond must not share an id: the first
+// one's cleanup would remove the second one's scratch.
+let renderSeq = 0;
+const nextSeed = () => Date.now() + '-' + (++renderSeq);
+
 function sweepScratch(doc) {
   const body = doc && doc.body;
   if (!body || !body.children) return;
-  const strays = Array.prototype.filter.call(body.children, (e) => (e.id || '').startsWith('dmmd-'));
+  const strays = Array.prototype.filter.call(body.children, (e) => (e.id || '').startsWith('dmmd-') && !drawing.has(e.id.slice(1)));
   for (const e of strays) if (e.remove) e.remove();
 }
 
 // One diagram to SVG markup, or null when it will not parse.
 async function drawOne(m, id, src, doc) {
+  drawing.add(id);
   try {
     return (await m.render(id, withErFont(src))).svg;
   } catch (err) {
     console.warn('md-editor: mermaid failed:', err);
     return null;
   } finally {
+    drawing.delete(id);
     // A diagram that will not parse still gets drawn: mermaid renders its
     // "Syntax error in text" graphic into a scratch element it appends to
     // <body> — id 'd' + the render id — and then throws, leaving it there.
@@ -107,7 +119,7 @@ async function render(root, options) {
   if (!blocks.length) return 0;
   // The id must be unique per render or mermaid reuses a stale definition;
   // the counter is passed in so the caller stays deterministic under test.
-  const seed = o.idSeed != null ? o.idSeed : Date.now();
+  const seed = o.idSeed != null ? o.idSeed : nextSeed();
   const idOf = new Map();
   for (let i = 0; i < blocks.length; i++) {
     const pre = blocks[i].closest('pre');
@@ -162,9 +174,10 @@ async function refreshTheme(root, options) {
   if (!ensureInit(m, o.mermaidConfig, root)) return 0;
   const doc = root.ownerDocument;
   const dias = root.querySelectorAll('.mermaid-wrapper > .mermaid[data-mermaid-src]');
+  const seed = nextSeed();
   let n = 0;
   for (let i = 0; i < dias.length; i++) {
-    const svg = await drawOne(m, 'mmd-r' + i + '-' + Date.now(), dias[i].getAttribute('data-mermaid-src'), doc);
+    const svg = await drawOne(m, 'mmd-r' + i + '-' + seed, dias[i].getAttribute('data-mermaid-src'), doc);
     if (svg == null) continue;
     dias[i].innerHTML = svg;
     // The redraw threw the old SVG away, and every degree class and branch

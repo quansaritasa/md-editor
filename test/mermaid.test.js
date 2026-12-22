@@ -102,3 +102,35 @@ test('inline mermaid zoom attaches window listeners only while dragging', () => 
   assert.strictEqual(active.get('mousemove'), 0, 'mousemove removed after drag');
   assert.strictEqual(active.get('mouseup'), 0, 'mouseup removed after drag');
 });
+
+// Behaves like the real mermaid on the way through: it draws into a scratch
+// element on <body>, waits, and needs that element to still be there.
+test('two documents rendering at once keep each other\'s scratch element', async () => {
+  const p = makePage();
+  const ids = [];
+  MdEditor.configure({
+    marked: require('marked'),
+    dompurify: require('./helpers/purify').passthrough,
+    mermaid: {
+      initialize() {},
+      async render(id) {
+        ids.push(id);
+        const scratch = p.document.createElement('div');
+        scratch.id = 'd' + id;
+        p.document.body.appendChild(scratch);
+        await new Promise((r) => setTimeout(r, 5));
+        if (!scratch.isConnected) throw new Error('scratch removed mid-draw');
+        return { svg: '<svg></svg>' };
+      },
+    },
+  });
+  const other = p.document.createElement('div');
+  p.document.body.appendChild(other);
+  const src = '```mermaid\nflowchart LR\n  a --> b\n```\n';
+  const first = MdEditor.mount(p.content, src, {});
+  await new Promise((r) => setTimeout(r, 1));
+  await Promise.all([first, MdEditor.mount(other, src, {})]);
+  assert.strictEqual(p.document.querySelectorAll('.mermaid svg').length, 2, 'both drawn');
+  assert.strictEqual(new Set(ids).size, 2, 'ids are unique');
+  assert.strictEqual(p.document.querySelectorAll('[id^="dmmd-"]').length, 0, 'nothing left behind');
+});
