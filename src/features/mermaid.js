@@ -138,7 +138,7 @@ async function render(root, options) {
   ensureInit(m, o.mermaidConfig, root);
   let n = 0;
   for (const pre of idOf.keys()) {
-    if (!pre.isConnected) return n;
+    if (!root.contains(pre)) return n; // the mount was redrawn; a root merely taken off the page (a view flipped away) still draws
     if (await draw(pre)) n++;
   }
   if (o.mermaidZoom !== false) zoom.init(root, o);

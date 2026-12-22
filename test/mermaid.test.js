@@ -134,3 +134,18 @@ test('two documents rendering at once keep each other\'s scratch element', async
   assert.strictEqual(new Set(ids).size, 2, 'ids are unique');
   assert.strictEqual(p.document.querySelectorAll('[id^="dmmd-"]').length, 0, 'nothing left behind');
 });
+
+// dcoder's file drawer flips to its diff view while the diagrams are still
+// drawing one by one: the document is taken off the page, then comes back.
+test('every diagram is drawn when the document is taken off the page mid-draw', async () => {
+  const p = makePage();
+  let drawn = 0;
+  const slow = { initialize() {}, async render(id) { await new Promise((r) => setTimeout(r, 5)); drawn++; return { svg: '<svg id="' + id + '"></svg>' }; } };
+  MdEditor.configure({ marked: require('marked'), dompurify: require('./helpers/purify').passthrough, mermaid: slow });
+  const fence = '```mermaid\ngraph TD\n  A-->B\n```\n\n';
+  const done = MdEditor.mount(p.content, fence + fence + fence, { idSeed: 7, mermaidZoom: false });
+  setTimeout(() => p.content.remove(), 7);
+  await done;
+  assert.strictEqual(drawn, 3);
+  assert.strictEqual(p.content.querySelectorAll('.mermaid-wrapper').length, 3);
+});
