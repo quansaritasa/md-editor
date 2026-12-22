@@ -46,7 +46,7 @@ test('mermaidLazy draws a diagram only once it is seen', async () => {
   const second = [...io.targets][1];
   io.show(second);
   await settle();
-  assert.deepStrictEqual(drawn, ['graph TD; C-->D']);
+  assert.deepStrictEqual(drawn, ['graph TD; C-->D\n']);
   assert.strictEqual(p.content.querySelectorAll('.mermaid-wrapper').length, 1);
   assert.strictEqual(p.content.querySelectorAll('code.language-mermaid').length, 1, 'the unseen one stays code');
 });

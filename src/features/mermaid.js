@@ -87,7 +87,7 @@ function sweepScratch(doc) {
 async function drawOne(m, id, src, doc) {
   drawing.add(id);
   try {
-    return (await m.render(id, withErFont(src))).svg;
+    return (await m.render(id, withErFont(src) + '\n')).svg; // mermaid rejects a final "class a b" with no newline after it
   } catch (err) {
     console.warn('md-editor: mermaid failed:', err);
     return null;
