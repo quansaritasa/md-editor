@@ -12,4 +12,4 @@ its HTML and a good-view variant, read by `test/render/build.test.js`.
 | fixtures.skill | Skill files | `skill/` | Frontmatter and meta blocks build to the stored HTML |
 | fixtures.edge | Edge cases | `edge/` | Empty and rule-only inputs build to the stored HTML |
 | fixtures.transforms | Transforms | `transforms/` | Each transform builds to the stored HTML |
-| fixtures.mermaid | Mermaid | `mermaid/` | Diagram documents build to the stored HTML |
+| fixtures.mermaid | Mermaid | `mermaid/` | Stored SVG diagrams read by the mermaid tests |

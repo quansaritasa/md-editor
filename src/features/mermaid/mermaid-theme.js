@@ -13,7 +13,7 @@
    mermaid's 'base' theme derives the subgraph, label and table-row shades from
    them, so none of those is set here. Every theme already keeps diagrams on
    light paper (--mermaid-bg), in dark mode too, so the palette stays readable
-   everywhere. mermaid-branch.js adds more hues per flowchart branch.
+   everywhere. viewer/branch.js adds more hues per flowchart branch.
 
    Colours are resolved by the browser (a probe element's computed colour), so
    the paper may be a var(). mermaid's colour maths only understands plain

@@ -7,9 +7,6 @@
    Persistence goes through a storage prefix so two hosts on the same origin do
    not fight over the same keys. */
 
-// Order is the menu order a host gets from `theme.themes`: the four original
-// document looks first, then the palettes people know from their editor, then
-// the reading-mode specialists.
 const { THEMES, DEFAULTS, makeStore } = require('./theme-store');
 const { measureInset, measureHeadingRules, clampLayout, escapeId } = require('./theme-measure');
 
