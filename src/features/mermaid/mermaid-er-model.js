@@ -14,7 +14,7 @@
    ER syntax never says which FK column backs which relationship, so none is
    guessed: each table simply lists its own PK and FK columns. */
 
-const deps = require('../deps');
+const deps = require('../../deps');
 
 const CARD = {
   ONLY_ONE: { short: '1', many: false },

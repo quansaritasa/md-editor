@@ -2,8 +2,8 @@
 
 /* ================= code block Copy / Wrap / Beautify / Copy Full ================= */
 
-const { createAdapter } = require('../adapter');
-const deps = require('../deps');
+const { createAdapter } = require('../../editor/adapter');
+const deps = require('../../deps');
 const { beautify, kindOf } = require('./beautify');
 
 function flash(btn, text, revertTo, ok) {

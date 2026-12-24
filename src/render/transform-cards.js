@@ -6,7 +6,7 @@
    bundled themes style all of it, but none of it is standard, so each one sits
    behind its own flag and stays off unless a host asks for it. */
 
-const { escapeHtml, escapeRegex, parseInline, stripPTags } = require('./util');
+const { escapeHtml, escapeRegex, parseInline, stripPTags } = require('./text');
 
 // The header card repeats the document title, so the <h1> the body already
 // carries has to go or it shows up twice.

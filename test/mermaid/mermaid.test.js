@@ -63,7 +63,7 @@ test('an element the host owns is never swept', async () => {
 });
 
 test('ER diagrams, and only ER diagrams, get the larger font', () => {
-  const { withErFont } = require('../../src/features/mermaid');
+  const { withErFont } = require('../../src/features/mermaid/mermaid');
   assert.match(withErFont('erDiagram\n  A ||--o{ B : has'), /^%%\{init: \{"fontSize": 42, "themeVariables": \{"fontSize": "42px"\}.*\nerDiagram/);
   assert.strictEqual(withErFont('flowchart LR\n  a --> b'), 'flowchart LR\n  a --> b');
   const fm = withErFont('---\ntitle: T\n---\nerDiagram\n  A');

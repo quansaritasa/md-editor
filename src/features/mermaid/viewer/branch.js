@@ -22,7 +22,7 @@
    fullscreen view and the minimap make; a redraw replaces the SVG, so
    mermaid.js paints again. */
 
-const { readGraph } = require('./mermaid-graph');
+const { readGraph } = require('../mermaid-graph');
 
 // [fill, border]. Gold and blue are the palette's edge-label and subgraph
 // colours, lightened to the mint's weight so dark ink reads on every one;

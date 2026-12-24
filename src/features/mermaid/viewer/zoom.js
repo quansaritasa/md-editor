@@ -2,9 +2,9 @@
 
 /* ================= mermaid zoom / pan / fullscreen ================= */
 
-const { makeBtn, panBatcher, setDragLayer } = require('./mermaid-ui');
-const { openFullscreen } = require('./mermaid-fullscreen');
-const focusLib = require('./mermaid-focus');
+const { makeBtn, panBatcher, setDragLayer } = require('./ui');
+const { openFullscreen } = require('./fullscreen');
+const focusLib = require('./focus');
 
 // The overlay is parented into the MOUNT element rather than <body>, because
 // the rule that styles it is scoped there — move it out and it loses every

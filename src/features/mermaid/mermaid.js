@@ -4,11 +4,11 @@
    Both peers are optional. A missing one means the step is skipped, not that
    rendering fails: a host may deliberately ship neither. */
 
-const deps = require('../deps');
-const zoom = require('./mermaid-zoom');
+const deps = require('../../deps');
+const zoom = require('./viewer/zoom');
 const mermaidTheme = require('./mermaid-theme');
-const degree = require('./mermaid-degree');
-const branch = require('./mermaid-branch');
+const degree = require('./viewer/degree');
+const branch = require('./viewer/branch');
 const lazy = require('./mermaid-lazy');
 
 const INIT = {

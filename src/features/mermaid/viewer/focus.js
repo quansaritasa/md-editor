@@ -15,7 +15,7 @@
    each SVG as data-mmd-focus, which is what lets a clone made mid-focus start
    out focused on the same node; the reach rides along in data-mmd-hops. */
 
-const { readGraph, neighbourhood, nodeOf } = require('./mermaid-graph');
+const { readGraph, neighbourhood, nodeOf } = require('../mermaid-graph');
 
 const ON = 'mmd-focus';
 const HIT = 'mmd-hit';

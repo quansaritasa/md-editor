@@ -13,8 +13,8 @@ const path = require('path');
 const { makePage } = require('../helpers/dom');
 
 const MdEditor = require('../../src/index');
-const model = require('../../src/features/mermaid-er-model');
-const { openFullscreen } = require('../../src/features/mermaid-fullscreen');
+const model = require('../../src/features/mermaid/mermaid-er-model');
+const { openFullscreen } = require('../../src/features/mermaid/viewer/fullscreen');
 
 const attr = (type, name, keys, comment) => ({ type, name, keys: keys || [], comment: comment || '' });
 const ENTITIES = [
@@ -138,7 +138,7 @@ test('fullscreen ER: clicking a partner only pans; × clears; close removes the 
 });
 
 test('osFullscreen: fits on entry, closes once on exit, no-op without the API', async () => {
-  const { osFullscreen } = require('../../src/features/mermaid-ui');
+  const { osFullscreen } = require('../../src/features/mermaid/viewer/ui');
   const { document: doc } = makePage();
   const none = doc.createElement('div');
   assert.strictEqual(typeof osFullscreen(none, () => {}, () => {}), 'function');
@@ -163,7 +163,7 @@ function fakeView(s, W, H, boxes) {
 const onCanvas = (view, b) => ({ l: view.v.x + b.l * 2, r: view.v.x + b.r * 2, t: view.v.y + b.t * 2, b: view.v.y + b.b * 2 });
 
 test('frame: a pair that fits is centred right of the panel, zoom untouched', () => {
-  const { frame } = require('../../src/features/mermaid-relations');
+  const { frame } = require('../../src/features/mermaid/viewer/relations');
   const boxes = { A: { l: 0, t: 0, r: 100, b: 50 }, P: { l: 300, t: 200, r: 400, b: 250 } };
   const view = fakeView(2, 1600, 900, boxes);
   frame(view, { hidden: false, offsetLeft: 16, offsetWidth: 300 }, 'A', 'P');
@@ -173,7 +173,7 @@ test('frame: a pair that fits is centred right of the panel, zoom untouched', ()
 });
 
 test('frame: a pair too far apart keeps the partner whole', () => {
-  const { frame } = require('../../src/features/mermaid-relations');
+  const { frame } = require('../../src/features/mermaid/viewer/relations');
   const boxes = { A: { l: 0, t: 0, r: 100, b: 50 }, P: { l: 2000, t: 0, r: 2100, b: 50 } };
   const view = fakeView(2, 1600, 900, boxes);
   frame(view, { hidden: true }, 'A', 'P');

@@ -12,7 +12,7 @@ const fs = require('fs');
 const path = require('path');
 const { makePage } = require('../helpers/dom');
 
-const degree = require('../../src/features/mermaid-degree');
+const degree = require('../../src/features/mermaid/viewer/degree');
 
 function mount(svgMarkup) {
   const p = makePage();

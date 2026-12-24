@@ -21,7 +21,7 @@
    Non-ER diagrams are left alone — a flowchart's arrow count says nothing
    about its boxes. */
 
-const { readGraph } = require('./mermaid-graph');
+const { readGraph } = require('../mermaid-graph');
 
 const HIGH = 5; // five partner tables or more is a hub
 const BUCKETS = ['zero', 'low', 'high'];

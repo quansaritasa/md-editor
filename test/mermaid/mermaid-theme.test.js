@@ -10,8 +10,8 @@ const assert = require('node:assert');
 const { makePage } = require('../helpers/dom');
 
 const MdEditor = require('../../src/index');
-const mermaidTheme = require('../../src/features/mermaid-theme');
-const mermaid = require('../../src/features/mermaid');
+const mermaidTheme = require('../../src/features/mermaid/mermaid-theme');
+const mermaid = require('../../src/features/mermaid/mermaid');
 
 function stubMermaid() {
   const calls = { init: [], renders: 0 };
@@ -75,13 +75,13 @@ test("the host's mermaidConfig colours win over the theme's", async () => {
 test('colours the browser cannot resolve: mermaid keeps its defaults', () => {
   const p = makePage();
   // A fresh copy of the module: the one above has its reader stubbed.
-  delete require.cache[require.resolve('../../src/features/mermaid-theme')];
-  const fresh = require('../../src/features/mermaid-theme');
+  delete require.cache[require.resolve('../../src/features/mermaid/mermaid-theme')];
+  const fresh = require('../../src/features/mermaid/mermaid-theme');
   assert.strictEqual(fresh.themeVars(p.content), null, 'jsdom resolves no colours');
 });
 
 test('the palette is fixed, not derived from the page accent', () => {
-  const fresh = require('../../src/features/mermaid-theme');
+  const fresh = require('../../src/features/mermaid/mermaid-theme');
   const resolver = () => ({ resolve: (expr) => (expr.startsWith('#') ? expr : '#f6f8fa') });
   const tv = fresh.themeVars(makePage().content, resolver);
   assert.strictEqual(tv.primaryColor, '#e6f4f1');

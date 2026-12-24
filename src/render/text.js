@@ -1,7 +1,7 @@
 'use strict';
 
 /* ================= small shared helpers ================= */
-const deps = require('./deps');
+const deps = require('../deps');
 
 function escapeHtml(s) {
   return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');

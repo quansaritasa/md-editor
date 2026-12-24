@@ -3,7 +3,7 @@
 const test = require('node:test');
 const assert = require('node:assert');
 const { makePage } = require('../helpers/dom');
-const { beautify } = require('../../src/features/beautify');
+const { beautify } = require('../../src/features/codeblocks/beautify');
 
 const MdEditor = require('../../src/index');
 MdEditor.configure({ marked: require('marked'), dompurify: require('../helpers/purify').passthrough });

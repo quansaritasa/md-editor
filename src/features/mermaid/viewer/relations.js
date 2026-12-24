@@ -13,7 +13,7 @@
    Presses, clicks and wheel turns stop at the panel: no pan, no focus toggle,
    and a long list scrolls instead of moving the diagram. */
 
-const model = require('./mermaid-er-model');
+const model = require('../mermaid-er-model');
 
 function el(doc, tag, cls, text) {
   const e = doc.createElement(tag);

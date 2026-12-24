@@ -7,7 +7,7 @@
    lives in transform-cards.js. */
 
 const cards = require('./transform-cards');
-const { escapeHtml } = require('./util');
+const { escapeHtml } = require('./text');
 
 // Standalone [BRACKET HEADING] lines become real headings. Runs on the markdown
 // SOURCE, not the HTML, so marked still sees a well-formed document.

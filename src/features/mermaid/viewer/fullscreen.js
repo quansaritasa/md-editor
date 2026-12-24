@@ -9,11 +9,11 @@
    Every listener this adds to the window or document is removed on close; an
    earlier version left a mousemove handler behind for every diagram opened. */
 
-const focusLib = require('./mermaid-focus');
-const minimap = require('./mermaid-minimap');
-const search = require('./mermaid-search');
-const relations = require('./mermaid-relations');
-const { makeBtn, osFullscreen, panBatcher, setDragLayer } = require('./mermaid-ui');
+const focusLib = require('./focus');
+const minimap = require('./minimap');
+const search = require('./search');
+const relations = require('./relations');
+const { makeBtn, osFullscreen, panBatcher, setDragLayer } = require('./ui');
 
 const STEP = 1.25;     // one zoom notch, multiplied — even steps at 5% and at 400%
 const MIN = 0.05, MAX = 8;

@@ -12,10 +12,10 @@ const fs = require('fs');
 const path = require('path');
 const { makePage } = require('../helpers/dom');
 
-const graph = require('../../src/features/mermaid-graph');
-const focusLib = require('../../src/features/mermaid-focus');
-const search = require('../../src/features/mermaid-search');
-const { openFullscreen } = require('../../src/features/mermaid-fullscreen');
+const graph = require('../../src/features/mermaid/mermaid-graph');
+const focusLib = require('../../src/features/mermaid/viewer/focus');
+const search = require('../../src/features/mermaid/viewer/search');
+const { openFullscreen } = require('../../src/features/mermaid/viewer/fullscreen');
 
 function diagram(name) {
   const p = makePage();
