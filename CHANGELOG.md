@@ -1,3 +1,5 @@
+- Structure, test names phase: rename the remaining short or non-sentence test nam #97; Structure guards — tests that keep the repo shape #96; Structure, docs phase: write docs/structure.md (layer → fol
+
 - Mermaid: a document taken off the page mid-draw still draws every chart, v0.10.60
 
 - Mermaid: documents rendering at once no longer break each other's charts, v0.10.59
