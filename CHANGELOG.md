@@ -1,3 +1,5 @@
+- Demo and theme editor: modern controls — toggle switches, styled selects, sliders and buttons, focus rings, v0.11.0
+
 - Structure audit fixes: move src/adapter.js and demo/theme-editor/theme-css.js, move syntax highlight to codeblocks, align test/codeblocks and test/outline, harden structure guards and scripts/dev.js, fix tools/fixtures.js and test runner
 
 - Structure, test names phase: rename the remaining short or non-sentence test nam #97; Structure guards — tests that keep the repo shape #96; Structure, docs phase: write docs/structure.md (layer → fol
