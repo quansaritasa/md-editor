@@ -15,6 +15,8 @@ const OUT = path.join(ROOT, 'dist');
 
 async function main() {
   fs.rmSync(OUT, { recursive: true, force: true });
+  // The shared palette as plain CSS, for apps that want the colours only.
+  fs.writeFileSync(path.join(ROOT, 'css', 'swatches.css'), require('../src/features/mermaid/mermaid-swatches').toCss());
   fs.mkdirSync(path.join(OUT, 'themes'), { recursive: true });
 
   await esbuild.build({
@@ -38,6 +40,26 @@ async function main() {
     minify: true,
   });
 
+  // Diagrams alone, for a page that renders its own markdown (md-to-html):
+  // MdMermaid.render(root) / refreshTheme(root), the same code mount() runs.
+  await esbuild.build({
+    entryPoints: [path.join(ROOT, 'src', 'features', 'mermaid', 'mermaid.js')],
+    bundle: true,
+    format: 'iife',
+    globalName: 'MdMermaid',
+    target: ['chrome120'],
+    outfile: path.join(OUT, 'md-editor-mermaid.js'),
+    legalComments: 'inline',
+    minify: true,
+  });
+
+  await esbuild.build({
+    entryPoints: [path.join(ROOT, 'css', 'mermaid.css')],
+    bundle: true,
+    outfile: path.join(OUT, 'md-editor-mermaid.css'),
+    minify: true,
+  });
+
   const themes = fs.readdirSync(path.join(ROOT, 'themes')).filter((f) => f.endsWith('.css'));
   for (const t of themes) {
     fs.copyFileSync(path.join(ROOT, 'themes', t), path.join(OUT, 'themes', t));
@@ -46,6 +68,7 @@ async function main() {
   const size = (p) => (fs.statSync(p).size / 1024).toFixed(1) + ' KB';
   console.log('[build] dist/md-editor.js   ' + size(path.join(OUT, 'md-editor.js')));
   console.log('[build] dist/md-editor.css  ' + size(path.join(OUT, 'md-editor.css')));
+  console.log('[build] dist/md-editor-mermaid.js   ' + size(path.join(OUT, 'md-editor-mermaid.js')));
   console.log('[build] dist/themes/        ' + themes.length + ' themes');
 }
 

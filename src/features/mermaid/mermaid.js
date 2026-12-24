@@ -7,7 +7,7 @@
 const deps = require('../../deps');
 const zoom = require('./viewer/zoom');
 const degree = require('./viewer/degree');
-const branch = require('./viewer/branch');
+const swatch = require('./paint/swatch');
 const lazy = require('./mermaid-lazy');
 const { INIT, withErFont, ensureInit } = require('./mermaid-init');
 
@@ -111,8 +111,9 @@ async function drawBlock(m, pre, id, doc) {
   dia.innerHTML = svg;
   wrap.appendChild(dia);
   degree.decorate(wrap, dia);
-  branch.paint(dia.querySelector('svg'));
+  swatch.paint(dia.querySelector('svg'));
   pre.replaceWith(wrap);
+  swatch.settle(dia.querySelector('svg'));
   return true;
 }
 
@@ -132,10 +133,11 @@ async function refreshTheme(root, options) {
     const svg = await drawOne(m, 'mmd-r' + i + '-' + seed, dias[i].getAttribute('data-mermaid-src'), doc);
     if (svg == null) continue;
     dias[i].innerHTML = svg;
-    // The redraw threw the old SVG away, and every degree class and branch
+    // The redraw threw the old SVG away, and every degree class and swatch
     // colour with it.
     degree.decorate(dias[i].parentNode, dias[i]);
-    branch.paint(dias[i].querySelector('svg'));
+    swatch.paint(dias[i].querySelector('svg'));
+    swatch.settle(dias[i].querySelector('svg'));
     n++;
   }
   return n;

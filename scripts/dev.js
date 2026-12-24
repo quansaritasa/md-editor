@@ -1,4 +1,5 @@
-// Dev server for the demo pages: `npm run dev`, then open http://localhost:8765/demo/.
+// Dev server for the demo pages: `npm run dev`, then open the URL it prints (http://127.0.0.1:8766/demo/
+// by default). A port another app holds is skipped: the next free one up to 20 above is taken instead.
 // Static files are served as they are on disk, so css/ and themes/ edits show on a reload.
 // The one built file, /dist/md-editor.js, is bundled from src/ on every request, so
 // there is no `npm run build` between an edit and a reload. Nothing is written to dist/.
@@ -8,7 +9,7 @@ const fs = require('fs');
 const path = require('path');
 
 const ROOT = path.resolve(__dirname, '..');
-const PORT = Number(process.env.PORT) || 8765;
+const PORT = Number(process.env.PORT) || 8766;
 // Loopback only: the server hands out every file under ROOT, .git/ included.
 const HOST = process.env.HOST || '127.0.0.1';
 const TYPES = {
@@ -33,7 +34,7 @@ function safePath(url) {
   return file;
 }
 
-http.createServer(async (req, res) => {
+const server = http.createServer(async (req, res) => {
   res.setHeader('Cache-Control', 'no-store');
   let url;
   try {
@@ -57,4 +58,15 @@ http.createServer(async (req, res) => {
     res.writeHead(e.code === 'ENOENT' || e.code === 'EISDIR' ? 404 : 500, { 'Content-Type': 'text/plain' });
     res.end(String(e.message));
   }
-}).listen(PORT, HOST, () => console.log('[dev] http://' + HOST + ':' + PORT + '/demo/'));
+});
+
+function listen(port) {
+  server.once('error', (e) => {
+    if (e.code !== 'EADDRINUSE' || port >= PORT + 20) throw e;
+    console.log('[dev] port ' + port + ' is taken, trying ' + (port + 1));
+    listen(port + 1);
+  });
+  server.listen(port, HOST);
+}
+server.on('listening', () => console.log('[dev] http://' + HOST + ':' + server.address().port + '/demo/'));
+listen(PORT);

@@ -86,8 +86,8 @@ test('the palette is fixed, not derived from the page accent', () => {
   const resolver = () => ({ resolve: (expr) => (expr.startsWith('#') ? expr : '#f6f8fa') });
   const tv = fresh.themeVars(makePage().content, resolver);
   assert.strictEqual(tv.primaryColor, '#e6f4f1');
-  assert.strictEqual(tv.secondaryColor, '#f6d078');
-  assert.strictEqual(tv.tertiaryColor, '#78b3f6');
+  assert.strictEqual(tv.secondaryColor, '#fbe3a1');
+  assert.strictEqual(tv.tertiaryColor, '#d6e6fb');
   assert.strictEqual(tv.primaryTextColor, '#1f2937');
   assert.strictEqual(tv.clusterBkg, undefined, 'subgraph shade left to mermaid');
 });

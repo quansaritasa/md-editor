@@ -1,3 +1,15 @@
+- Mermaid: seventeen swatches — red, green, indigo, gold, cocoa, navy and berry added (numbers 11–17, existing numbers unchanged), each kept clearly apart from the rest; automatic colouring now cycles 15 before repeating. Palette reusable by other apps: `require('md-editor/swatches')`, `features.swatches`, or `css/swatches.css`. Flowchart arrows take their base node's border colour (arrowhead too); sequence lifelines take their participant's; actor stick figures take a swatch. ER tables take swatches (title band, frame, names), coloured by their links so related tables never match and a large schema spreads over all fifteen, in place of the degree colours and legend — `data-mmd-degree` tags stay; gantt sections take a swatch each (band, bars, title), done stays grey and critical red. More diagram types in swatches: journey, timeline, gitGraph, quadrant, xychart, radar, treemap through mermaid's colour scales; kanban, packet, sankey, requirement and block painted after drawing; demo gains a sample of each. Radar curves, architecture icon tiles and C4 shapes in swatches too (external C4 systems slate). The modern look reaches every chart (css/mermaid-charts.css): small rounded corners, soft card shadows, round line ends, centred kanban card labels, readable quadrant points. Timeline and gitGraph branch labels centred vertically in their boxes; xychart bars as swatch cards (pale fill, border), one swatch per series
+
+- Mermaid: ER tables have rounded corners and vertically centred text; sequence messages coloured by direction — forward blue, back peach, self violet, each with its own arrowhead. Painters moved to `src/features/mermaid/paint/`
+
+- Mermaid: ERD tables as cards — white rows, faint row lines, no column grid, neutral outline, soft shadow, bold names, muted types, amber keys, white pill relationship labels (Card keeps its sky band). Mindmaps painted by depth — solid root, tinted section heads, white leaves with section borders, thin section-coloured links
+
+- Mermaid: ten colour swatches (fill, border, dark ink) shared by every diagram — branches, chain steps, class boxes, states and participants take them in turn, mindmaps and pies use them as the colour scale, authors pick with `:::swatch3` / `:::swatchRose`; theme vars `--mermaid-swatch-N-*` replace `--mermaid-branch-N-*`. Arrow labels now sit centred on the arrow
+
+- Demo: Diagram gallery document — complex flowchart, Qview app structure, Northwind ERD (from dspec specs), UML class, state and sequence diagrams, gantt, mindmap
+
+- Mermaid: modern look — curved edges, roomier spacing, system font, rounded shadowed nodes, centred node text, padded pill edge labels, dot-grid canvas, softer subgraph and label colours (css/mermaid-modern.css)
+
 - Demo and theme editor: modern controls — toggle switches, styled selects, sliders and buttons, focus rings, v0.11.0
 
 - Structure audit fixes: move src/adapter.js and demo/theme-editor/theme-css.js, move syntax highlight to codeblocks, align test/codeblocks and test/outline, harden structure guards and scripts/dev.js, fix tools/fixtures.js and test runner

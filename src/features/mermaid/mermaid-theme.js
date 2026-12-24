@@ -8,16 +8,20 @@
 
    Diagrams used to be tinted from the page theme's --accent, which drew every
    node, subgraph and label in that one hue. They now share one fixed palette
-   in every theme: mint nodes with teal borders, gold edge labels, blue
+   in every theme: mint nodes with teal borders, soft gold edge labels, pale blue
    subgraphs, slate lines, dark ink. Only the three base colours are given;
    mermaid's 'base' theme derives the subgraph, label and table-row shades from
    them, so none of those is set here. Every theme already keeps diagrams on
    light paper (--mermaid-bg), in dark mode too, so the palette stays readable
-   everywhere. viewer/branch.js adds more hues per flowchart branch.
+   everywhere. The swatches in mermaid-swatches.js add more: mermaid's colour
+   scales (mindmap, pie, timeline, journey, gitGraph, quadrant, xychart, …)
+   and paint/swatch.js's per-node colours.
 
    Colours are resolved by the browser (a probe element's computed colour), so
    the paper may be a var(). mermaid's colour maths only understands plain
    colours, hence the conversion to hex. */
+
+const { scaleVars } = require('./mermaid-swatches');
 
 const INK = '#1f2937';
 const BG = 'var(--mermaid-bg, #f6f8fa)';
@@ -27,8 +31,8 @@ const PALETTE = {
   background: BG,
   primaryColor: '#e6f4f1',
   primaryBorderColor: '#0f766e',
-  secondaryColor: '#f6d078',
-  tertiaryColor: '#78b3f6',
+  secondaryColor: '#fbe3a1',
+  tertiaryColor: '#d6e6fb',
   lineColor: '#475569',
 };
 const TEXT = ['primaryTextColor', 'secondaryTextColor', 'tertiaryTextColor', 'textColor', 'titleColor'];
@@ -76,7 +80,7 @@ function themeVars(root, makeResolver) {
       out[k] = v;
     }
     TEXT.forEach((k) => { out[k] = INK; });
-    return out;
+    return Object.assign(out, scaleVars());
   } finally {
     if (r.done) r.done();
   }

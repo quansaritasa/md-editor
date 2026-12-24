@@ -54,6 +54,7 @@ module.exports = {
     mermaidGraph: require('./features/mermaid/mermaid-graph'),
     mermaidFocus: require('./features/mermaid/viewer/focus'),
     mermaidSearch: require('./features/mermaid/viewer/search'),
+    swatches: require('./features/mermaid/mermaid-swatches'),
     codeBlocks,
     collapse: require('./features/outline/collapse'),
     outline: require('./features/outline/outline'),

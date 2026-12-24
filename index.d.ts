@@ -311,6 +311,14 @@ export const features: {
     attach(controls: Element, focus: MermaidFocusController, view: FullscreenView): { open(): void; input: HTMLInputElement } | null;
     rank(nodes: GraphNode[], query: string): GraphNode[];
   };
+  swatches: {
+    SWATCHES: Array<{ name: string; fill: string; stroke: string; ink: string }>;
+    ROTATION: number[];
+    rotate(k: number): number;
+    pickOf(cls: string): number;
+    scaleVars(): Record<string, any>;
+    toCss(): string;
+  };
   codeBlocks: {
     bind(root: Element, options?: MountOptions): void;
     highlight(root: Element): number;

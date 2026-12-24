@@ -1,6 +1,6 @@
 'use strict';
 
-/* Flowchart branches — each branch below the first fan-out gets its own hue.
+/* Flowchart branches — each branch below the first fan-out gets its own swatch.
    Where the fan-out is, which branch a shared node joins, and that an author's
    own colours win are the whole feature, so they are pinned here. The real
    mermaid 11 fixture covers the ids and shape markup; the hand-built SVGs
@@ -13,7 +13,7 @@ const fs = require('fs');
 const path = require('path');
 const { makePage } = require('../helpers/dom');
 
-const branch = require('../../src/features/mermaid/viewer/branch');
+const branch = require('../../src/features/mermaid/paint/swatch');
 
 function mount(svgMarkup) {
   const p = makePage();
@@ -48,7 +48,7 @@ test('a real flowchart: the root is trunk, each child starts a branch', () => {
   assert.strictEqual(branchOf(svg, 'B'), '1');
   assert.strictEqual(branchOf(svg, 'C_x'), '2');
   const shape = svg.querySelector('[id$="-flowchart-B-1"] .label-container');
-  assert.match(shape.getAttribute('style'), /fill: var\(--mermaid-branch-1-fill, #fdf1cc\)/);
+  assert.match(shape.getAttribute('style'), /fill: var\(--mermaid-swatch-1-fill, #fdf1cc\)/);
 });
 
 test('the trunk runs down to the first fan-out; descendants join their branch', () => {
@@ -62,11 +62,12 @@ test('the trunk runs down to the first fan-out; descendants join their branch', 
   ['Y', 'Y1'].forEach((n) => assert.strictEqual(branchOf(svg, n), '2', n));
 });
 
-test('more branches than hues: the hues cycle', () => {
-  const kids = ['K0', 'K1', 'K2', 'K3', 'K4', 'K5'];
+test('more branches than swatches: the swatches cycle', () => {
+  const kids = Array.from({ length: 16 }, (_, i) => 'K' + i);
   const svg = mount(flowSvg(['R'].concat(kids), kids.map((k) => ['R', k])));
   branch.paint(svg);
-  assert.deepStrictEqual(kids.map((k) => branchOf(svg, k)), ['1', '2', '3', '4', '5', '1']);
+  const want = Array.from({ length: 15 }, (_, i) => String(i + 1)).concat('1');
+  assert.deepStrictEqual(kids.map((k) => branchOf(svg, k)), want);
 });
 
 test('a node two branches reach joins the nearer one', () => {
@@ -84,8 +85,11 @@ test("an author's inline fill wins: that node is left alone", () => {
   assert.strictEqual(svg.querySelector('[id$="-flowchart-A-1"] rect').getAttribute('style'), 'fill:#ff0000');
 });
 
-test('no fan-out, or not a flowchart: nothing is painted', () => {
-  assert.strictEqual(branch.paint(mount(flowSvg(['A', 'B', 'C'], [['A', 'B'], ['B', 'C']]))), 0);
-  assert.strictEqual(branch.paint(mount(fixture('er'))), 0);
+test('no fan-out: each step takes the next swatch; not a flowchart: no branches', () => {
+  const chain = mount(flowSvg(['A', 'B', 'C'], [['A', 'B'], ['B', 'C']]));
+  assert.strictEqual(branch.paint(chain), 3);
+  assert.deepStrictEqual([...chain.querySelectorAll('g.node')].map((g) => g.getAttribute('data-mmd-swatch')), ['1', '2', '3']);
+  assert.strictEqual(branchOf(chain, 'A'), null, 'a step is not a branch');
+  assert.strictEqual(mount(fixture('er')).querySelector('[data-mmd-branch]'), null);
   assert.strictEqual(branch.paint(null), 0);
 });

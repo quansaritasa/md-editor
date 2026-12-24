@@ -56,5 +56,5 @@ the host app.
 | `.sec-collapsed` | A folded section |
 | `.outline-active`, `.outline-parent` | Outline row states |
 | `data-mermaid-src` | Original diagram source |
-| `data-mmd-focus`, `data-mmd-hops`, `data-mmd-degree`, `data-mmd-branch` | Mermaid focus and tags |
+| `data-mmd-focus`, `data-mmd-hops`, `data-mmd-degree`, `data-mmd-branch`, `data-mmd-swatch` | Mermaid focus and tags |
 | `data-path` | Resolved target of a relative link or picture |

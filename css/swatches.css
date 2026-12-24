@@ -1,0 +1,72 @@
+/* Generated from src/features/mermaid/mermaid-swatches.js by npm run build. Do not edit. */
+:root {
+  --swatch-amber-fill: #fdf1cc;
+  --swatch-amber-stroke: #b7791f;
+  --swatch-amber-ink: #713f12;
+  --swatch-blue-fill: #e0edfd;
+  --swatch-blue-stroke: #2f6fb8;
+  --swatch-blue-ink: #1e3a8a;
+  --swatch-rose-fill: #fde7ec;
+  --swatch-rose-stroke: #be3455;
+  --swatch-rose-ink: #881337;
+  --swatch-violet-fill: #efe8fb;
+  --swatch-violet-stroke: #6d4bc3;
+  --swatch-violet-ink: #4c1d95;
+  --swatch-lime-fill: #eaf5d8;
+  --swatch-lime-stroke: #4d7c0f;
+  --swatch-lime-ink: #365314;
+  --swatch-peach-fill: #fdeadb;
+  --swatch-peach-stroke: #c2622d;
+  --swatch-peach-ink: #7c2d12;
+  --swatch-sky-fill: #dff4fa;
+  --swatch-sky-stroke: #0e7f9c;
+  --swatch-sky-ink: #164e63;
+  --swatch-fuchsia-fill: #fae8f7;
+  --swatch-fuchsia-stroke: #a8379a;
+  --swatch-fuchsia-ink: #701a75;
+  --swatch-mint-fill: #e6f4f1;
+  --swatch-mint-stroke: #0f766e;
+  --swatch-mint-ink: #134e4a;
+  --swatch-slate-fill: #eceff3;
+  --swatch-slate-stroke: #64748b;
+  --swatch-slate-ink: #1e293b;
+  --swatch-red-fill: #fde3dc;
+  --swatch-red-stroke: #e5322d;
+  --swatch-red-ink: #7a1d0c;
+  --swatch-green-fill: #d5f3de;
+  --swatch-green-stroke: #1f9d55;
+  --swatch-green-ink: #14532d;
+  --swatch-indigo-fill: #e3e5fc;
+  --swatch-indigo-stroke: #3a50e0;
+  --swatch-indigo-ink: #2a2780;
+  --swatch-gold-fill: #fbf6c0;
+  --swatch-gold-stroke: #c9a400;
+  --swatch-gold-ink: #574600;
+  --swatch-cocoa-fill: #efe3d8;
+  --swatch-cocoa-stroke: #7c4a2d;
+  --swatch-cocoa-ink: #45230f;
+  --swatch-navy-fill: #dee3ee;
+  --swatch-navy-stroke: #1f3a68;
+  --swatch-navy-ink: #13264a;
+  --swatch-berry-fill: #f7dde9;
+  --swatch-berry-stroke: #9b1050;
+  --swatch-berry-ink: #650a33;
+}
+
+.swatch-amber { background: var(--swatch-amber-fill); border-color: var(--swatch-amber-stroke); color: var(--swatch-amber-ink); }
+.swatch-blue { background: var(--swatch-blue-fill); border-color: var(--swatch-blue-stroke); color: var(--swatch-blue-ink); }
+.swatch-rose { background: var(--swatch-rose-fill); border-color: var(--swatch-rose-stroke); color: var(--swatch-rose-ink); }
+.swatch-violet { background: var(--swatch-violet-fill); border-color: var(--swatch-violet-stroke); color: var(--swatch-violet-ink); }
+.swatch-lime { background: var(--swatch-lime-fill); border-color: var(--swatch-lime-stroke); color: var(--swatch-lime-ink); }
+.swatch-peach { background: var(--swatch-peach-fill); border-color: var(--swatch-peach-stroke); color: var(--swatch-peach-ink); }
+.swatch-sky { background: var(--swatch-sky-fill); border-color: var(--swatch-sky-stroke); color: var(--swatch-sky-ink); }
+.swatch-fuchsia { background: var(--swatch-fuchsia-fill); border-color: var(--swatch-fuchsia-stroke); color: var(--swatch-fuchsia-ink); }
+.swatch-mint { background: var(--swatch-mint-fill); border-color: var(--swatch-mint-stroke); color: var(--swatch-mint-ink); }
+.swatch-slate { background: var(--swatch-slate-fill); border-color: var(--swatch-slate-stroke); color: var(--swatch-slate-ink); }
+.swatch-red { background: var(--swatch-red-fill); border-color: var(--swatch-red-stroke); color: var(--swatch-red-ink); }
+.swatch-green { background: var(--swatch-green-fill); border-color: var(--swatch-green-stroke); color: var(--swatch-green-ink); }
+.swatch-indigo { background: var(--swatch-indigo-fill); border-color: var(--swatch-indigo-stroke); color: var(--swatch-indigo-ink); }
+.swatch-gold { background: var(--swatch-gold-fill); border-color: var(--swatch-gold-stroke); color: var(--swatch-gold-ink); }
+.swatch-cocoa { background: var(--swatch-cocoa-fill); border-color: var(--swatch-cocoa-stroke); color: var(--swatch-cocoa-ink); }
+.swatch-navy { background: var(--swatch-navy-fill); border-color: var(--swatch-navy-stroke); color: var(--swatch-navy-ink); }
+.swatch-berry { background: var(--swatch-berry-fill); border-color: var(--swatch-berry-stroke); color: var(--swatch-berry-ink); }

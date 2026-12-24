@@ -18,7 +18,9 @@ through `src/deps.js`.
 | Assets | `css/`, `themes/` | Base stylesheet and the 14 scoped themes | nothing |
 
 Build output: `scripts/build.js` bundles `src/index.js` into `dist/md-editor.js`
-as a classic script exposing `MdEditor`.
+as a classic script exposing `MdEditor`. It also bundles the mermaid feature
+alone into `dist/md-editor-mermaid.js` (`MdMermaid`) with `css/mermaid.css` as
+`dist/md-editor-mermaid.css`, for pages that render their own markdown (md-to-html).
 
 Each `src` folder carries a `README.md` with its owned files, its allowed
 imports and its entry points. Tests are mapped to features in

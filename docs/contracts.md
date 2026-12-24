@@ -30,7 +30,7 @@ else is internal. Version is `MdEditor.version`.
 ## Features and pieces
 
 `features` holds opt-in behaviour: `mermaid`, `mermaidZoom`, `mermaidFullscreen`,
-`mermaidGraph`, `mermaidFocus`, `mermaidSearch`, `codeBlocks`, `collapse`,
+`mermaidGraph`, `mermaidFocus`, `mermaidSearch`, `swatches`, `codeBlocks`, `collapse`,
 `outline`, `outlineFold`, `outlineSlug`. Each member and its signature is
 declared in `index.d.ts`.
 

@@ -77,7 +77,7 @@ test('focus lights the neighbourhood, fades the rest, and clears', () => {
 // and on the <span> holding the text. Fading by the class alone dimmed a lit
 // relationship's own text, since only the <g> ever carries mmd-hit.
 test('a lit relationship keeps its label text at full strength', () => {
-  const css = fs.readFileSync(path.join(__dirname, '..', '..', 'css', 'base.css'), 'utf8');
+  const css = fs.readFileSync(path.join(__dirname, '..', '..', 'css', 'mermaid.css'), 'utf8');
   const fade = css.match(/([^}]+)\{\s*opacity: 0\.12;/)[1].trim();
   const { svg } = diagram('er');
   const f = focusLib.create([svg]);

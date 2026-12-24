@@ -3,7 +3,7 @@
 /* Its own file: configure() writes to module-level state that cannot be
    cleared, so a mermaid stand-in installed here would leak into any other test
    sharing the process. node --test gives each file its own. */
-// Ids: mermaid.render.error
+// Ids: mermaid.render.error, mermaid.render.src
 
 const test = require('node:test');
 const assert = require('node:assert');
@@ -149,4 +149,14 @@ test('every diagram is drawn when the document is taken off the page mid-draw', 
   await done;
   assert.strictEqual(drawn, 3);
   assert.strictEqual(p.content.querySelectorAll('.mermaid-wrapper').length, 3);
+});
+
+// Real mermaid fails on a last line "class a b" that has no newline after it.
+test('the diagram source handed to mermaid ends with a newline', async () => {
+  const p = makePage();
+  const seen = [];
+  const mermaid = { initialize() {}, async render(_id, src) { seen.push(src); return { svg: '<svg></svg>' }; } };
+  MdEditor.configure({ marked: require('marked'), dompurify: require('../helpers/purify').passthrough, mermaid });
+  await MdEditor.mount(p.content, '```mermaid\nflowchart LR\n  a --> b\n  class a x\n```\n', { idSeed: 1 });
+  assert.deepStrictEqual(seen, ['flowchart LR\n  a --> b\n  class a x\n']);
 });

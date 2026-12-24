@@ -1,7 +1,6 @@
 'use strict';
 
-/* ER degree — a table's title band coloured by how many other tables it links
-   to. The counting rules are the whole feature, so they are pinned here: a
+/* ER degree — each table tagged with how many other tables it links to. The counting rules are the whole feature, so they are pinned here: a
    pair joined twice is one link, a self-relationship is one, and the threshold
    sits between four and five. The real mermaid 11 fixtures cover the ids; the
    hand-built SVGs cover the shapes a real schema has but the fixtures do not. */
@@ -87,35 +86,8 @@ test('a table keeps one bucket class when the same SVG is painted again', () => 
   assert.strictEqual(degree.CLASSES.filter((c) => el.classList.contains(c)).length, 1);
 });
 
-test('the legend is added for an ER diagram, once, and names the three buckets', () => {
-  const { wrap, dia } = mount(fixture('er'));
-  degree.decorate(wrap, dia);
-  degree.decorate(wrap, dia);
-  const legends = wrap.querySelectorAll('.mermaid-degree-legend');
-  assert.strictEqual(legends.length, 1);
-  assert.strictEqual(legends[0].textContent, 'Tables linked01–45+');
-  assert.strictEqual(wrap.querySelectorAll('.mermaid-degree-key i').length, 3);
-});
-
-test('a diagram that is not ER gets no tags and no legend', () => {
+test('a diagram that is not ER gets no tags', () => {
   const { wrap, dia, svg } = mount(fixture('flow'));
   assert.deepStrictEqual(degree.decorate(wrap, dia), { zero: 0, low: 0, high: 0 });
-  assert.strictEqual(wrap.querySelector('.mermaid-degree-legend'), null);
   assert.strictEqual(svg.querySelector('[data-mmd-degree]'), null);
-});
-
-test('a redraw into another diagram type takes the legend away with it', () => {
-  const { wrap, dia } = mount(fixture('er'));
-  degree.decorate(wrap, dia);
-  dia.innerHTML = fixture('flow');
-  degree.decorate(wrap, dia);
-  assert.strictEqual(wrap.querySelector('.mermaid-degree-legend'), null);
-});
-
-test('every bucket has a title-band rule and a swatch rule in base.css', () => {
-  const css = fs.readFileSync(path.join(__dirname, '..', '..', 'css', 'base.css'), 'utf8');
-  degree.CLASSES.forEach((c) => {
-    assert.ok(css.includes('g.node.' + c + ' > g.outer-path path[stroke="none"]'), c + ' paints a title band');
-    assert.ok(css.includes('.mermaid-degree-key.' + c + ' i'), c + ' paints a legend swatch');
-  });
 });

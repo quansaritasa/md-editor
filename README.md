@@ -153,9 +153,14 @@ and `--surface`.
 
 Diagrams share one palette in every theme, over the theme's `--mermaid-bg`
 paper: mint nodes with teal borders, gold edge labels, blue subgraphs, slate
-lines and dark text. In a flowchart, each branch below the first node that fans
-out gets its own pastel (gold, blue, rose, violet, lime, then round again); a
-theme may override them with `--mermaid-branch-1-fill` / `-stroke` … `-5-`.
+lines and dark text. Nodes draw from seventeen swatches (`src/features/mermaid/mermaid-swatches.js`),
+each a pale fill with a border and a dark ink of its hue: flowchart branches below the first node
+that fans out, class boxes, states, ER tables, gantt sections and sequence participants take them in turn, mindmaps and pies
+use them as mermaid's colour scale (so do timelines, journeys, git graphs, quadrants, xycharts, radar
+and treemaps; kanban, packet, sankey, requirement and block diagrams are painted after drawing), and an author picks one with a class (`A:::swatch3`,
+`A:::swatchRose`). A theme may retune them with `--mermaid-swatch-1-fill` / `-stroke` / `-ink` … `-17-`.
+The palette is reusable outside the editor: `require('md-editor/swatches')`, `MdEditor.features.swatches`,
+or link `css/swatches.css` for `--swatch-<name>-fill` / `-stroke` / `-ink` and `.swatch-<name>` classes.
 A node's own `style` or `classDef` always wins. mermaid bakes colours into each
 SVG, so after a theme or light/dark switch has applied call
 `MdEditor.features.mermaid.refreshTheme(content)`; it redraws only when the

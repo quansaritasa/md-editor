@@ -125,8 +125,23 @@ document.addEventListener('keydown', (e) => {
 document.getElementById('dark').addEventListener('change', (e) => theme.setDark(e.target.checked));
 document.getElementById('w').addEventListener('input', (e) => theme.setLayout({ width: e.target.value }));
 document.getElementById('f').addEventListener('input', (e) => theme.setLayout({ font: e.target.value }));
-document.getElementById('doc').addEventListener('change', () => show());
+/* ---------- reload keeps the open document ----------
+   The doc <select> has autocomplete="off", so the browser never restores it.
+   The choice is kept in localStorage, the scroll position for this tab in
+   sessionStorage; a stored doc the menu no longer offers is ignored. */
+const DOC_KEY = 'md-editor-demo-doc';
+const SCROLL_KEY = 'md-editor-demo-scroll';
+const store = (s, k, v) => { try { if (v === undefined) return s.getItem(k); s.setItem(k, v); } catch (e) { /* private mode */ } return null; };
+const docSel = document.getElementById('doc');
+const saved = store(localStorage, DOC_KEY);
+if (saved && [...docSel.options].some((o) => o.value === saved)) docSel.value = saved;
+window.addEventListener('pagehide', () => store(sessionStorage, SCROLL_KEY, docSel.value + ':' + viewer.scrollTop));
+
+docSel.addEventListener('change', () => { store(localStorage, DOC_KEY, docSel.value); show(); });
 document.getElementById('gv').addEventListener('change', () => show());
 
 theme.apply();
-show();
+show().then(() => {
+  const [doc, top] = String(store(sessionStorage, SCROLL_KEY) || '').split(':');
+  if (doc === docSel.value && +top > 0) viewer.scrollTop = +top;
+});

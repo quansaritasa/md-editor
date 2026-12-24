@@ -1,14 +1,37 @@
 'use strict';
 
 const mermaidTheme = require('./mermaid-theme');
+const { ROTATION } = require('./mermaid-swatches');
 
 
-const INIT = {
+// Modern layout: one system UI font (mermaid measures boxes with it, so it is
+// set here, not only in CSS), smooth curved edges and roomier spacing. The
+// matching look — rounded boxes, soft shadows, pill labels — is drawn by
+// css/mermaid-modern.css, since none of it changes a box's measured size.
+const FONT = 'ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif';
+const LAYOUT = {
+  flowchart: { curve: 'basis', padding: 16, nodeSpacing: 48, rankSpacing: 56, diagramPadding: 16 },
+  sequence: { mirrorActors: false, actorMargin: 64, boxMargin: 12, messageMargin: 40, noteMargin: 12 },
+  class: { padding: 12 },
+  state: { padding: 12 },
+  // paint/gantt.js colours sections from the swatches, so each keeps its own number.
+  gantt: { numberSectionStyles: ROTATION.length },
+};
+const INIT = Object.assign({
   startOnLoad: false,
   securityLevel: 'strict',
   theme: 'base',
-  themeVariables: { background: '#f6f8fa' },
-};
+  fontFamily: FONT,
+  themeVariables: { background: '#f6f8fa', fontFamily: FONT },
+}, LAYOUT);
+
+// A host's per-diagram block (say flowchart.curve) refines the layout above
+// instead of replacing it wholesale.
+function mergeLayout(o) {
+  const out = {};
+  Object.keys(LAYOUT).forEach((k) => { out[k] = Object.assign({}, LAYOUT[k], o[k] || {}); });
+  return out;
+}
 
 // ER tables are wide, so the SVG gets shrunk to fit the column and their text
 // ends up smaller than any other diagram's. mermaid 11 ignores er.fontSize;
@@ -46,7 +69,7 @@ function ensureInit(m, overrides, root) {
   if (key === lastKey) return false;
   const o = overrides || {};
   const themeVariables = Object.assign({}, INIT.themeVariables, vars || {}, o.themeVariables || {});
-  m.initialize(Object.assign({}, INIT, o, { themeVariables }));
+  m.initialize(Object.assign({}, INIT, o, mergeLayout(o), { themeVariables }));
   lastKey = key;
   return true;
 }

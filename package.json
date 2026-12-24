@@ -15,6 +15,7 @@
       "default": "./dist/md-editor.js"
     },
     "./dist/*": "./dist/*",
+    "./swatches": "./src/features/mermaid/mermaid-swatches.js",
     "./css/*": "./css/*",
     "./themes/*": "./themes/*"
   },
