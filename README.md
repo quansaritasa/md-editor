@@ -27,6 +27,13 @@ npm install     # installs dependencies and builds dist/
 open demo/index.html
 ```
 
+## Documentation
+
+- [Structure](docs/structure.md): layers, folders, what each owns and may import
+- [Tests](docs/tests.md): each feature area and its test folder
+- [Contracts](docs/contracts.md): the public API in `src/index.js` and `index.d.ts`
+- [Porting](docs/porting.md): render pipeline, options, theme tokens, DOM hooks
+
 ## Features
 
 | Area | What you get |
