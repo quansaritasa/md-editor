@@ -5,11 +5,11 @@
    code blocks. The outline and section folding are NOT done here: they need
    panel elements only the host knows about, so the host wires them after. */
 
-const { createAdapter } = require('./adapter');
+const { createAdapter } = require('./editor/adapter');
 const { build } = require('./build');
-const mermaid = require('./features/mermaid');
-const codeblocks = require('./features/codeblocks');
-const collapse = require('./features/collapse');
+const mermaid = require('./features/mermaid/mermaid');
+const codeblocks = require('./features/codeblocks/codeblocks');
+const collapse = require('./features/outline/collapse');
 
 const SCHEME_RE = /^[a-z][a-z0-9+.-]*:/i;
 const DANGEROUS_SCHEME_RE = /^(?:javascript|vbscript|data):/i;

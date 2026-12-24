@@ -17,7 +17,7 @@ app supplies those and calls in.
 **[Open the demo](https://quansaritasa.github.io/md-editor/demo/)** — a complete working host with a theme
 picker, light/dark switch, good-view reading mode, width and font sliders, and
 an in-place source editor.
-**[Theme editor](https://quansaritasa.github.io/md-editor/demo/theme-editor.html)** — tune any theme's colours, spacing
+**[Theme editor](https://quansaritasa.github.io/md-editor/demo/theme-editor/theme-editor.html)** — tune any theme's colours, spacing
 and type against a live preview document.
 
 To run them locally, build once, then open the file in a browser:
@@ -26,6 +26,13 @@ To run them locally, build once, then open the file in a browser:
 npm install     # installs dependencies and builds dist/
 open demo/index.html
 ```
+
+## Documentation
+
+- [Structure](docs/structure.md): layers, folders, what each owns and may import
+- [Tests](docs/tests.md): each feature area and its test folder
+- [Contracts](docs/contracts.md): the public API in `src/index.js` and `index.d.ts`
+- [Porting](docs/porting.md): render pipeline, options, theme tokens, DOM hooks
 
 ## Features
 
@@ -257,7 +264,7 @@ commit the output.
 
 ## Theme editor
 
-`demo/theme-editor.html` is a working page for tuning a theme without editing
+`demo/theme-editor/theme-editor.html` is a working page for tuning a theme without editing
 its CSS by hand. Fourteen themes on the left; the document on the stage — Qview's
 README, cloned to `demo/readme/`; and on the right every attribute a theme
 actually has: page and surface colours, column width and padding, each heading's
@@ -277,7 +284,7 @@ npm run build        # JS only: the page loads dist/md-editor.js; CSS is read st
 node demo/build-docs.js   # only after re-cloning demo/readme/qview-readme.md
 ```
 
-The cloned README is inlined into `demo/theme-editor-doc.js` because a `file://`
+The cloned README is inlined into `demo/theme-editor/theme-editor-doc.js` because a `file://`
 page cannot `fetch()` a neighbour, and its screenshots were copied to
 `demo/docs/screenshots/` so the relative `src`s resolve. **Open…** loads any
 other markdown file — it never leaves the browser.

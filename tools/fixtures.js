@@ -1,9 +1,9 @@
-// Regenerate test/fixtures from tools/corpus.json.
+// Regenerate test/fixtures/<prefix>/ from tools/corpus.json.
 //
 //   node tools/fixtures.js [--write] [/path/to/qview]
 //
 // Default lists the ids whose output would change and touches nothing; --write
-// re-freezes them. Verification is NOT done here — test/build.test.js already
+// re-freezes them. Verification is NOT done here — test/render/build.test.js already
 // rebuilds every fixture and asserts it byte for byte, so a second checker
 // would only be a second thing to keep in step.
 //
@@ -51,7 +51,6 @@ function optionsFor(fileName, md, goodView) {
 
 function main() {
   const corpus = JSON.parse(fs.readFileSync(path.join(__dirname, 'corpus.json'), 'utf8'));
-  if (WRITE) fs.mkdirSync(FIXTURES, { recursive: true });
 
   const changed = [];
   const skipped = [];
@@ -67,13 +66,14 @@ function main() {
       const id = entry.id + (goodView ? '.gv' : '');
       const opts = optionsFor(name, md, goodView);
       const built = MdEditor.build(md, opts);
-      const base = path.join(FIXTURES, id);
+      const base = path.join(FIXTURES, entry.id.split('-')[0], id);
 
       let before = null;
       try { before = fs.readFileSync(base + '.html', 'utf8'); } catch {}
       if (before === built.html) same++; else changed.push(id + (before === null ? '  (new)' : ''));
 
       if (WRITE) {
+        fs.mkdirSync(path.dirname(base), { recursive: true });
         fs.writeFileSync(base + '.md', md);
         fs.writeFileSync(base + '.json', JSON.stringify({ name, options: opts, title: built.title }, null, 2) + '\n');
         fs.writeFileSync(base + '.html', built.html);
@@ -90,7 +90,7 @@ function main() {
   console.log(same + ' unchanged, ' + changed.length + ' would change');
   for (const c of changed) console.log('  * ' + c);
   if (changed.length && !WRITE) console.log('\nnothing written — re-run with --write to re-freeze, then read the diff');
-  if (changed.length && WRITE) console.log('\nwritten to test/fixtures/ — read the diff before committing');
+  if (changed.length && WRITE) console.log('\nwritten to test/fixtures/<prefix>/ — read the diff before committing');
 }
 
 main();

@@ -5,16 +5,16 @@
    `MdEditor`. Members land here phase by phase; see README for the roadmap. */
 
 const deps = require('./deps');
-const util = require('./util');
-const parse = require('./parse');
-const transform = require('./transform');
-const goodview = require('./goodview');
+const text = require('./render/text');
+const parse = require('./render/parse');
+const transform = require('./render/transform');
+const goodview = require('./render/goodview');
 const { build, DEFAULTS } = require('./build');
-const adapter = require('./adapter');
+const adapter = require('./editor/adapter');
 const mountMod = require('./mount');
-const theme = require('./theme');
-const editor = require('./editor');
-const editorFind = require('./editor-find');
+const theme = require('./theme/theme');
+const editor = require('./editor/editor');
+const editorFind = require('./editor/editor-find');
 
 module.exports = {
   version: require('../package.json').version,
@@ -46,23 +46,23 @@ module.exports = {
 
   // Opt-in behaviour a host wires to its own chrome.
   features: {
-    mermaid: require('./features/mermaid'),
-    mermaidZoom: require('./features/mermaid-zoom'),
-    mermaidFullscreen: require('./features/mermaid-fullscreen'),
-    mermaidGraph: require('./features/mermaid-graph'),
-    mermaidFocus: require('./features/mermaid-focus'),
-    mermaidSearch: require('./features/mermaid-search'),
-    codeBlocks: require('./features/codeblocks'),
-    collapse: require('./features/collapse'),
-    outline: require('./features/outline'),
-    outlineFold: require('./features/outline-fold'),
-    outlineSlug: require('./features/outline-slug'),
+    mermaid: require('./features/mermaid/mermaid'),
+    mermaidZoom: require('./features/mermaid/viewer/zoom'),
+    mermaidFullscreen: require('./features/mermaid/viewer/fullscreen'),
+    mermaidGraph: require('./features/mermaid/mermaid-graph'),
+    mermaidFocus: require('./features/mermaid/viewer/focus'),
+    mermaidSearch: require('./features/mermaid/viewer/search'),
+    codeBlocks: require('./features/codeblocks/codeblocks'),
+    collapse: require('./features/outline/collapse'),
+    outline: require('./features/outline/outline'),
+    outlineFold: require('./features/outline/outline-fold'),
+    outlineSlug: require('./features/outline/outline-slug'),
   },
 
   // The pieces, for hosts that compose their own pipeline.
   parse,
   goodview,
   transform,
-  titleFromH1: util.titleFromH1,
-  titleFromStem: util.titleFromStem,
+  titleFromH1: text.titleFromH1,
+  titleFromStem: text.titleFromStem,
 };

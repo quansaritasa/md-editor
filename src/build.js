@@ -8,10 +8,10 @@
    sniff filenames: a host that wants a header card on SKILL.md asks for one. */
 
 const deps = require('./deps');
-const parse = require('./parse');
-const transform = require('./transform');
-const goodview = require('./goodview');
-const callouts = require('./callouts');
+const parse = require('./render/parse');
+const transform = require('./render/transform');
+const goodview = require('./render/goodview');
+const callouts = require('./render/callouts');
 
 const DEFAULTS = {
   fallbackStem: '',   // titleizes into a title when the document supplies none

@@ -723,7 +723,7 @@ html.dark .md-editor ::selection { background: #2dd4bf; color: #0f172a; }
 
    --mermaid-er-blue is a fixed colour rather than a tint of --accent because a
    diagram's paper stays light in dark mode too — one value serves both. The
-   mixes copy the formulas in features/mermaid-theme.js, so the band, the rows
+   mixes copy the formulas in features/mermaid/mermaid-theme.js, so the band, the rows
    and the rules keep the same order of depth as the rest of a diagram.
 
    The row fills need !important: mermaid draws them with rough.js, which writes
