@@ -32,7 +32,7 @@ for (const group of fs.readdirSync(ROOT)) {
 assert.ok(cases.length > 0, 'no fixtures found — run tools/fixtures.js --write');
 
 for (const { id, dir: DIR } of cases) {
-  test('fixture: ' + id, () => {
+  test('the ' + id + ' fixture builds to its stored title and HTML', () => {
     const spec = JSON.parse(fs.readFileSync(path.join(DIR, id + '.json'), 'utf8'));
     const md = fs.readFileSync(path.join(DIR, id + '.md'), 'utf8');
     const expected = fs.readFileSync(path.join(DIR, id + '.html'), 'utf8');

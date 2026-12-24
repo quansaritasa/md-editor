@@ -21,7 +21,7 @@ const CASES = [
 ];
 
 for (const [kind, src, want] of CASES) {
-  test('beautify ' + kind, () => {
+  test('formats a ' + kind + ' sample and stays unchanged when formatted again', () => {
     const out = beautify(src, kind);
     assert.strictEqual(out, want);
     assert.strictEqual(beautify(out, kind), want, 'idempotent');
