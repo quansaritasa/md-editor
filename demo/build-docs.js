@@ -4,7 +4,11 @@ const path = require('path');
 const ROOT = path.join(__dirname, '..');
 const pick = { all: 'transforms-all.md', skill: 'skill-metablock.md', txt: 'kv-lines.txt' };
 const out = {};
+const rd = (f) => fs.readFileSync(path.join(__dirname, 'readme', f), 'utf8');
+// "full" = every element a theme styles (showcase) plus a real README; it is the first option in index.html.
+const full = { full: rd('showcase.md') + '\n\n' + rd('qview-readme.md') };
 for (const [k, f] of Object.entries(pick)) out[k] = fs.readFileSync(path.join(ROOT, 'test/corpus', f), 'utf8');
+Object.assign(out, full);
 fs.writeFileSync(path.join(__dirname, 'docs.js'),
   '// Generated from test/corpus by demo/build-docs.js — the samples are inlined\n'
   + '// because a file:// page cannot fetch() its neighbours.\n'

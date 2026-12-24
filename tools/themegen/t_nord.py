@@ -14,7 +14,7 @@ emit('nord', 'Nord — arctic, bluish palette',
       # the same blue carried into the palette's dark end: 7.9:1, still clearly
       # blue against #161616 body copy.
       'heading-ink': '#2F4A6B',
-      'code-bg': '#D8DEE9', 'code-text': '#93494E', 'radius': '.25rem',
+      'code-bg': '#DCE4EE', 'code-text': '#7E3540', 'radius': '.25rem',
       'note-amber': '#7A5A12', 'note-amber-lt': '#F4EDDC', 'note-amber-border': '#EBCB8B',
       'info-blue': '#3B5F8A', 'info-blue-lt': '#E1EAF2', 'info-blue-border': '#81A1C1', 'fields-key': '#497337'},
      {'table-head-bg': '#4A5B6B', 'table-even-row': '#3B4252', 'book-bg': '#2E3440', 'bg': '#2E3440', 'surface': '#3B4252', 'text': '#ECEFF4',
@@ -23,7 +23,7 @@ emit('nord', 'Nord — arctic, bluish palette',
       # 7.9:1 (#B0D3DE) read as a dimmer grey beside a 10.8:1 body; at 10.1:1 the
       # heading is level with the prose and keeps Nord's frost hue.
       'heading-ink': '#D8EAF2',
-      'code-bg': '#3B4252', 'code-text': '#DAA08E',
+      'code-bg': '#373E4D', 'code-text': '#EDBCA2',
       'note-amber': '#EBCB8B', 'note-amber-lt': '#3D3A30', 'note-amber-border': '#EBCB8B',
       'info-blue': '#8FBCBB', 'info-blue-lt': '#33414A', 'info-blue-border': '#81A1C1', 'fields-key': '#A3BE8C'},
      ('#497337', '#7A5A12'), ('#A3BE8C', '#EBCB8B'),

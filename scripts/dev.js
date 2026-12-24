@@ -1,0 +1,43 @@
+// Dev server for the demo pages: `npm run dev`, then open http://localhost:8765/demo/.
+// Static files are served as they are on disk, so css/ and themes/ edits show on a reload.
+// The one built file, /dist/md-editor.js, is bundled from src/ on every request, so
+// there is no `npm run build` between an edit and a reload. Nothing is written to dist/.
+const esbuild = require('esbuild');
+const http = require('http');
+const fs = require('fs');
+const path = require('path');
+
+const ROOT = path.join(__dirname, '..');
+const PORT = Number(process.env.PORT) || 8765;
+const TYPES = {
+  '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json',
+  '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.map': 'application/json',
+};
+
+async function bundle() {
+  const r = await esbuild.build({
+    entryPoints: [path.join(ROOT, 'src', 'index.js')],
+    bundle: true, format: 'iife', globalName: 'MdEditor', target: ['chrome120'],
+    write: false, sourcemap: 'inline',
+  });
+  return r.outputFiles[0].text;
+}
+
+http.createServer(async (req, res) => {
+  const url = decodeURIComponent(req.url.split('?')[0]);
+  res.setHeader('Cache-Control', 'no-store');
+  try {
+    if (url === '/dist/md-editor.js') {
+      res.writeHead(200, { 'Content-Type': TYPES['.js'] });
+      return res.end(await bundle());
+    }
+    const file = path.join(ROOT, url.endsWith('/') ? url + 'index.html' : url);
+    if (!file.startsWith(ROOT)) { res.writeHead(403); return res.end(); }
+    const body = fs.readFileSync(file);
+    res.writeHead(200, { 'Content-Type': TYPES[path.extname(file)] || 'application/octet-stream' });
+    res.end(body);
+  } catch (e) {
+    res.writeHead(e.code === 'ENOENT' ? 404 : 500, { 'Content-Type': 'text/plain' });
+    res.end(String(e.message));
+  }
+}).listen(PORT, () => console.log('[dev] http://localhost:' + PORT + '/demo/'));

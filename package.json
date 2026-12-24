@@ -28,6 +28,7 @@
   ],
   "scripts": {
     "build": "node scripts/build.js",
+    "dev": "node scripts/dev.js",
     "prepare": "node scripts/build.js",
     "test": "node --test"
   },

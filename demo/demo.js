@@ -113,10 +113,19 @@ editBtn.addEventListener('click', () => {
 saveBtn.addEventListener('click', () => editor.save());
 
 sel.addEventListener('change', (e) => theme.setTheme(e.target.value));
+
+// Shift+T: next theme in the dropdown, wrapping round. Ignored while typing.
+document.addEventListener('keydown', (e) => {
+  if (!e.shiftKey || e.key.toLowerCase() !== 't' || e.metaKey || e.ctrlKey || e.altKey) return;
+  const t = e.target;
+  if (t.isContentEditable || t.tagName === 'TEXTAREA' || (t.tagName === 'INPUT' && /^(text|search|number|)$/.test(t.type))) return;
+  e.preventDefault();
+  theme.setTheme(sel.options[(sel.selectedIndex + 1) % sel.options.length].value);
+});
 document.getElementById('dark').addEventListener('change', (e) => theme.setDark(e.target.checked));
 document.getElementById('w').addEventListener('input', (e) => theme.setLayout({ width: e.target.value }));
 document.getElementById('f').addEventListener('input', (e) => theme.setLayout({ font: e.target.value }));
-document.getElementById('doc').addEventListener('change', show);
+document.getElementById('doc').addEventListener('change', () => show());
 document.getElementById('gv').addEventListener('change', show);
 
 theme.apply();
