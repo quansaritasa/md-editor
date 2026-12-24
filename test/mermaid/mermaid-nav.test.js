@@ -1,7 +1,7 @@
 'use strict';
 
 /* Diagram navigation — graph reading, focus, table search, fullscreen wiring.
-   The fixtures are SVGs mermaid 11 really drew (test/fixtures/mermaid-*.svg),
+   The fixtures are SVGs mermaid 11 really drew (test/fixtures/mermaid/mermaid-*.svg),
    so a mermaid upgrade that renames its node or edge ids fails here instead of
    silently switching focus off. jsdom does no layout, so geometry (pan, fit,
    the minimap frame) is left to the host's browser smoke tests. */
@@ -10,18 +10,18 @@ const test = require('node:test');
 const assert = require('node:assert');
 const fs = require('fs');
 const path = require('path');
-const { makePage } = require('./helpers/dom');
+const { makePage } = require('../helpers/dom');
 
-const graph = require('../src/features/mermaid-graph');
-const focusLib = require('../src/features/mermaid-focus');
-const search = require('../src/features/mermaid-search');
-const { openFullscreen } = require('../src/features/mermaid-fullscreen');
+const graph = require('../../src/features/mermaid-graph');
+const focusLib = require('../../src/features/mermaid-focus');
+const search = require('../../src/features/mermaid-search');
+const { openFullscreen } = require('../../src/features/mermaid-fullscreen');
 
 function diagram(name) {
   const p = makePage();
   p.content.classList.add('md-editor');
   p.content.innerHTML = '<div class="mermaid-wrapper"><div class="mermaid">'
-    + fs.readFileSync(path.join(__dirname, 'fixtures', 'mermaid-' + name + '.svg'), 'utf8')
+    + fs.readFileSync(path.join(__dirname, '..', 'fixtures', 'mermaid', 'mermaid-' + name + '.svg'), 'utf8')
     + '</div></div>';
   return { p, el: p.content.querySelector('.mermaid'), svg: p.content.querySelector('svg') };
 }
@@ -75,7 +75,7 @@ test('focus lights the neighbourhood, fades the rest, and clears', () => {
 // and on the <span> holding the text. Fading by the class alone dimmed a lit
 // relationship's own text, since only the <g> ever carries mmd-hit.
 test('a lit relationship keeps its label text at full strength', () => {
-  const css = fs.readFileSync(path.join(__dirname, '..', 'css', 'base.css'), 'utf8');
+  const css = fs.readFileSync(path.join(__dirname, '..', '..', 'css', 'base.css'), 'utf8');
   const fade = css.match(/([^}]+)\{\s*opacity: 0\.12;/)[1].trim();
   const { svg } = diagram('er');
   const f = focusLib.create([svg]);

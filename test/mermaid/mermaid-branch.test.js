@@ -10,9 +10,9 @@ const test = require('node:test');
 const assert = require('node:assert');
 const fs = require('fs');
 const path = require('path');
-const { makePage } = require('./helpers/dom');
+const { makePage } = require('../helpers/dom');
 
-const branch = require('../src/features/mermaid-branch');
+const branch = require('../../src/features/mermaid-branch');
 
 function mount(svgMarkup) {
   const p = makePage();
@@ -20,7 +20,7 @@ function mount(svgMarkup) {
   return p.content.querySelector('svg');
 }
 
-const fixture = (name) => fs.readFileSync(path.join(__dirname, 'fixtures', 'mermaid-' + name + '.svg'), 'utf8');
+const fixture = (name) => fs.readFileSync(path.join(__dirname, '..', 'fixtures', 'mermaid', 'mermaid-' + name + '.svg'), 'utf8');
 
 // A flowchart SVG with only what the module reads: node ids, one shape per
 // node, and edge ids. `styles` maps a node name to its shape's inline style.

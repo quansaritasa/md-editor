@@ -4,9 +4,9 @@
 
 const test = require('node:test');
 const assert = require('node:assert');
-const { makePage } = require('./helpers/dom');
+const { makePage } = require('../helpers/dom');
 
-const MdEditor = require('../src/index');
+const MdEditor = require('../../src/index');
 
 const TWO = '```mermaid\ngraph TD; A-->B\n```\n\ntext\n\n```mermaid\ngraph TD; C-->D\n```\n';
 
@@ -28,7 +28,7 @@ function setup() {
   const p = makePage();
   const drawn = [];
   MdEditor.configure({
-    marked: require('marked'), dompurify: require('./helpers/purify').passthrough,
+    marked: require('marked'), dompurify: require('../helpers/purify').passthrough,
     mermaid: { initialize() {}, async render(id, src) { drawn.push(src); return { svg: '<svg></svg>' }; } },
   });
   return { p, drawn };

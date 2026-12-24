@@ -2,10 +2,10 @@
 
 const test = require('node:test');
 const assert = require('node:assert');
-const { makePage, tick } = require('./helpers/dom');
+const { makePage, tick } = require('../helpers/dom');
 
-const MdEditor = require('../src/index');
-MdEditor.configure({ marked: require('marked'), dompurify: require('./helpers/purify').passthrough });
+const MdEditor = require('../../src/index');
+MdEditor.configure({ marked: require('marked'), dompurify: require('../helpers/purify').passthrough });
 
 const PATH = '/docs/guide.md';
 const SRC = '# Title\n\nbody\n';

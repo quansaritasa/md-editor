@@ -10,9 +10,9 @@ const test = require('node:test');
 const assert = require('node:assert');
 const fs = require('fs');
 const path = require('path');
-const { makePage } = require('./helpers/dom');
+const { makePage } = require('../helpers/dom');
 
-const degree = require('../src/features/mermaid-degree');
+const degree = require('../../src/features/mermaid-degree');
 
 function mount(svgMarkup) {
   const p = makePage();
@@ -25,7 +25,7 @@ function mount(svgMarkup) {
   };
 }
 
-const fixture = (name) => fs.readFileSync(path.join(__dirname, 'fixtures', 'mermaid-' + name + '.svg'), 'utf8');
+const fixture = (name) => fs.readFileSync(path.join(__dirname, '..', 'fixtures', 'mermaid', 'mermaid-' + name + '.svg'), 'utf8');
 
 // An ER SVG with only what mermaid-graph reads: node ids and edge ids.
 function erSvg(names, pairs) {
@@ -112,7 +112,7 @@ test('a redraw into another diagram type takes the legend away with it', () => {
 });
 
 test('every bucket has a title-band rule and a swatch rule in base.css', () => {
-  const css = fs.readFileSync(path.join(__dirname, '..', 'css', 'base.css'), 'utf8');
+  const css = fs.readFileSync(path.join(__dirname, '..', '..', 'css', 'base.css'), 'utf8');
   degree.CLASSES.forEach((c) => {
     assert.ok(css.includes('g.node.' + c + ' > g.outer-path path[stroke="none"]'), c + ' paints a title band');
     assert.ok(css.includes('.mermaid-degree-key.' + c + ' i'), c + ' paints a legend swatch');

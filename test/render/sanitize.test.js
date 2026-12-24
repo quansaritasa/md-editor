@@ -4,9 +4,9 @@
 
 const test = require('node:test');
 const assert = require('node:assert');
-const purify = require('./helpers/purify');
+const purify = require('../helpers/purify');
 
-const MdEditor = require('../src/index');
+const MdEditor = require('../../src/index');
 const EVIL = '<img src=x onerror=alert(1)>\n\n<script>alert(2)</script>\n\n[x](javascript:alert(3))\n\n```js\nconst a = 1;\n```\n';
 
 test('build sanitizes raw markdown HTML by default', () => {

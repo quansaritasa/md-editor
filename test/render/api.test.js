@@ -3,8 +3,8 @@
 const test = require('node:test');
 const assert = require('node:assert');
 
-const MdEditor = require('../src/index');
-MdEditor.configure({ marked: require('marked'), dompurify: require('./helpers/purify').passthrough });
+const MdEditor = require('../../src/index');
+MdEditor.configure({ marked: require('marked'), dompurify: require('../helpers/purify').passthrough });
 
 test('transforms are off by default', () => {
   const out = MdEditor.build('# Title\n\n---\n\n## S\n\ntext\n');
@@ -41,7 +41,7 @@ test('frontmatter is read into meta and stripped from the body', () => {
 
 test('a missing marked fails with a named error, not a TypeError', () => {
   const fresh = require('vm').runInNewContext(
-    require('fs').readFileSync(require('path').join(__dirname, '..', 'dist', 'md-editor.js'), 'utf8') + '; MdEditor',
+    require('fs').readFileSync(require('path').join(__dirname, '..', '..', 'dist', 'md-editor.js'), 'utf8') + '; MdEditor',
     { console }
   );
   assert.throws(() => fresh.build('x'), /marked not found/);
@@ -151,8 +151,8 @@ test('frontmatter document keeps leading H1 matching fallbackStem untouched', ()
 });
 
 test('package main exports the full Node API', () => {
-  const pkg = require('../package.json');
-  const entry = require('../' + pkg.main);
+  const pkg = require('../../package.json');
+  const entry = require('../../' + pkg.main);
   assert.strictEqual(typeof entry.build, 'function');
   assert.strictEqual(typeof entry.mount, 'function');
 });

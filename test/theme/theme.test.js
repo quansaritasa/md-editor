@@ -2,10 +2,10 @@
 
 const test = require('node:test');
 const assert = require('node:assert');
-const { makePage } = require('./helpers/dom');
+const { makePage } = require('../helpers/dom');
 
-const MdEditor = require('../src/index');
-MdEditor.configure({ marked: require('marked'), dompurify: require('./helpers/purify').passthrough });
+const MdEditor = require('../../src/index');
+MdEditor.configure({ marked: require('marked'), dompurify: require('../helpers/purify').passthrough });
 
 function setup(page, extra) {
   const link = page.document.createElement('link');
@@ -208,7 +208,7 @@ test('an unmeasurable probe yields no inset rather than the element width', () =
 test('every advertised theme ships a file that defines the shared tokens in light and dark', () => {
   const fs = require('fs');
   const path = require('path');
-  const dir = path.join(__dirname, '..', 'themes');
+  const dir = path.join(__dirname, '..', '..', 'themes');
   const onDisk = fs.readdirSync(dir).filter((f) => f.endsWith('.css')).map((f) => f.slice(0, -4)).sort();
   assert.deepStrictEqual([...MdEditor.themes].sort(), onDisk, 'THEMES and themes/*.css must agree');
 

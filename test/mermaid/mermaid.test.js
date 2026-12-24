@@ -6,9 +6,9 @@
 
 const test = require('node:test');
 const assert = require('node:assert');
-const { makePage } = require('./helpers/dom');
+const { makePage } = require('../helpers/dom');
 
-const MdEditor = require('../src/index');
+const MdEditor = require('../../src/index');
 
 // Behaves the way the real mermaid does on a diagram it cannot parse: it still
 // DRAWS the error, into a scratch element it appends to <body> as 'd' + the
@@ -28,7 +28,7 @@ function failingMermaid(doc) {
 
 function setup() {
   const p = makePage();
-  MdEditor.configure({ marked: require('marked'), dompurify: require('./helpers/purify').passthrough, mermaid: failingMermaid(p.document) });
+  MdEditor.configure({ marked: require('marked'), dompurify: require('../helpers/purify').passthrough, mermaid: failingMermaid(p.document) });
   return p;
 }
 
@@ -63,7 +63,7 @@ test('an element the host owns is never swept', async () => {
 });
 
 test('ER diagrams, and only ER diagrams, get the larger font', () => {
-  const { withErFont } = require('../src/features/mermaid');
+  const { withErFont } = require('../../src/features/mermaid');
   assert.match(withErFont('erDiagram\n  A ||--o{ B : has'), /^%%\{init: \{"fontSize": 42, "themeVariables": \{"fontSize": "42px"\}.*\nerDiagram/);
   assert.strictEqual(withErFont('flowchart LR\n  a --> b'), 'flowchart LR\n  a --> b');
   const fm = withErFont('---\ntitle: T\n---\nerDiagram\n  A');
@@ -110,7 +110,7 @@ test('two documents rendering at once keep each other\'s scratch element', async
   const ids = [];
   MdEditor.configure({
     marked: require('marked'),
-    dompurify: require('./helpers/purify').passthrough,
+    dompurify: require('../helpers/purify').passthrough,
     mermaid: {
       initialize() {},
       async render(id) {
@@ -141,7 +141,7 @@ test('every diagram is drawn when the document is taken off the page mid-draw', 
   const p = makePage();
   let drawn = 0;
   const slow = { initialize() {}, async render(id) { await new Promise((r) => setTimeout(r, 5)); drawn++; return { svg: '<svg id="' + id + '"></svg>' }; } };
-  MdEditor.configure({ marked: require('marked'), dompurify: require('./helpers/purify').passthrough, mermaid: slow });
+  MdEditor.configure({ marked: require('marked'), dompurify: require('../helpers/purify').passthrough, mermaid: slow });
   const fence = '```mermaid\ngraph TD\n  A-->B\n```\n\n';
   const done = MdEditor.mount(p.content, fence + fence + fence, { idSeed: 7, mermaidZoom: false });
   setTimeout(() => p.content.remove(), 7);

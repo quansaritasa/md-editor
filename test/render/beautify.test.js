@@ -2,11 +2,11 @@
 
 const test = require('node:test');
 const assert = require('node:assert');
-const { makePage } = require('./helpers/dom');
-const { beautify } = require('../src/features/beautify');
+const { makePage } = require('../helpers/dom');
+const { beautify } = require('../../src/features/beautify');
 
-const MdEditor = require('../src/index');
-MdEditor.configure({ marked: require('marked'), dompurify: require('./helpers/purify').passthrough });
+const MdEditor = require('../../src/index');
+MdEditor.configure({ marked: require('marked'), dompurify: require('../helpers/purify').passthrough });
 
 const CASES = [
   ['json', '{"a":1,"body":"{\\n  \\"k\\": \\"v\\"\\n}"}', '{\n  "a": 1,\n  "body": "{\\n  \\"k\\": \\"v\\"\\n}"\n}'],

@@ -2,10 +2,10 @@
 
 const test = require('node:test');
 const assert = require('node:assert');
-const { makePage, stubClipboard, tick } = require('./helpers/dom');
+const { makePage, stubClipboard, tick } = require('../helpers/dom');
 
-const MdEditor = require('../src/index');
-MdEditor.configure({ marked: require('marked'), dompurify: require('./helpers/purify').passthrough });
+const MdEditor = require('../../src/index');
+MdEditor.configure({ marked: require('marked'), dompurify: require('../helpers/purify').passthrough });
 
 const DOC = '/docs/guide.md';
 

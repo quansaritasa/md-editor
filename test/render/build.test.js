@@ -14,15 +14,23 @@ const assert = require('node:assert');
 const fs = require('fs');
 const path = require('path');
 
-const MdEditor = require('../src/index');
-MdEditor.configure({ marked: require('marked'), dompurify: require('./helpers/purify').passthrough });
+const MdEditor = require('../../src/index');
+MdEditor.configure({ marked: require('marked'), dompurify: require('../helpers/purify').passthrough });
 
-const DIR = path.join(__dirname, 'fixtures');
-const cases = fs.readdirSync(DIR).filter((f) => f.endsWith('.json')).map((f) => f.slice(0, -5));
+const ROOT = path.join(__dirname, '..', 'fixtures');
+// Fixtures live in one subfolder per corpus prefix (smoke/, demo/, qview/, ...).
+const cases = [];
+for (const group of fs.readdirSync(ROOT)) {
+  const dir = path.join(ROOT, group);
+  if (!fs.statSync(dir).isDirectory()) continue;
+  for (const f of fs.readdirSync(dir)) {
+    if (f.endsWith('.json')) cases.push({ id: f.slice(0, -5), dir });
+  }
+}
 
 assert.ok(cases.length > 0, 'no fixtures found — run tools/fixtures.js --write');
 
-for (const id of cases) {
+for (const { id, dir: DIR } of cases) {
   test('fixture: ' + id, () => {
     const spec = JSON.parse(fs.readFileSync(path.join(DIR, id + '.json'), 'utf8'));
     const md = fs.readFileSync(path.join(DIR, id + '.md'), 'utf8');

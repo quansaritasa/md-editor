@@ -7,11 +7,11 @@
 
 const test = require('node:test');
 const assert = require('node:assert');
-const { makePage } = require('./helpers/dom');
+const { makePage } = require('../helpers/dom');
 
-const MdEditor = require('../src/index');
-const mermaidTheme = require('../src/features/mermaid-theme');
-const mermaid = require('../src/features/mermaid');
+const MdEditor = require('../../src/index');
+const mermaidTheme = require('../../src/features/mermaid-theme');
+const mermaid = require('../../src/features/mermaid');
 
 function stubMermaid() {
   const calls = { init: [], renders: 0 };
@@ -39,7 +39,7 @@ test('toHex reads the forms a browser reports a computed colour in', () => {
 test('a theme switch redraws the diagrams in its colours; no switch, no redraw', async () => {
   const p = makePage();
   const m = stubMermaid();
-  MdEditor.configure({ marked: require('marked'), dompurify: require('./helpers/purify').passthrough, mermaid: m });
+  MdEditor.configure({ marked: require('marked'), dompurify: require('../helpers/purify').passthrough, mermaid: m });
 
   palette = { primaryColor: '#aaaaaa' };
   await MdEditor.mount(p.content, '```mermaid\ngraph TD\n  A-->B\n```\n', { idSeed: 1 });
@@ -62,7 +62,7 @@ test('a theme switch redraws the diagrams in its colours; no switch, no redraw',
 test("the host's mermaidConfig colours win over the theme's", async () => {
   const p = makePage();
   const m = stubMermaid();
-  MdEditor.configure({ marked: require('marked'), dompurify: require('./helpers/purify').passthrough, mermaid: m });
+  MdEditor.configure({ marked: require('marked'), dompurify: require('../helpers/purify').passthrough, mermaid: m });
   palette = { primaryColor: '#cccccc', lineColor: '#111111' };
   await MdEditor.mount(p.content, '```mermaid\ngraph TD\n  A-->B\n```\n', {
     idSeed: 2, mermaidConfig: { themeVariables: { primaryColor: '#ff0000' } },
@@ -75,13 +75,13 @@ test("the host's mermaidConfig colours win over the theme's", async () => {
 test('colours the browser cannot resolve: mermaid keeps its defaults', () => {
   const p = makePage();
   // A fresh copy of the module: the one above has its reader stubbed.
-  delete require.cache[require.resolve('../src/features/mermaid-theme')];
-  const fresh = require('../src/features/mermaid-theme');
+  delete require.cache[require.resolve('../../src/features/mermaid-theme')];
+  const fresh = require('../../src/features/mermaid-theme');
   assert.strictEqual(fresh.themeVars(p.content), null, 'jsdom resolves no colours');
 });
 
 test('the palette is fixed, not derived from the page accent', () => {
-  const fresh = require('../src/features/mermaid-theme');
+  const fresh = require('../../src/features/mermaid-theme');
   const resolver = () => ({ resolve: (expr) => (expr.startsWith('#') ? expr : '#f6f8fa') });
   const tv = fresh.themeVars(makePage().content, resolver);
   assert.strictEqual(tv.primaryColor, '#e6f4f1');
