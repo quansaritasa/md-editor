@@ -1,6 +1,7 @@
 'use strict';
 
 /* Framing a table pair in the fullscreen view, and the OS fullscreen hook. */
+// Ids: mermaid.frame.fit
 
 const test = require('node:test');
 const assert = require('node:assert');

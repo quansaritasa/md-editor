@@ -15,3 +15,4 @@ guarantees).
 | Frozen markdown inputs | none | [test/corpus](../test/corpus/README.md) |
 | Frozen input and output pairs | none | [test/fixtures](../test/fixtures/README.md) |
 | DOM and DOMPurify setup | none | [test/helpers](../test/helpers/README.md) |
+| Layering, contracts, test READMEs, doc wording, folder size | `src`, `docs`, `test` | [test/structure](../test/structure/README.md) |

@@ -4,6 +4,7 @@
    mermaid stand-in at module level, which must not leak into other tests.
    jsdom resolves no colours, so the theme reader is stubbed where the render
    path is under test; the colour conversion is tested on its own. */
+// Ids: mermaid.theme.redraw
 
 const test = require('node:test');
 const assert = require('node:assert');

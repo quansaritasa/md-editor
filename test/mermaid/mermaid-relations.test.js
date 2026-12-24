@@ -5,6 +5,7 @@
    node --test gives each file its own process. The stand-in's db is shaped
    exactly like mermaid 11's erDb (entity ids, crosswise cardA/cardB), and its
    ids match the real SVG in test/fixtures/mermaid/mermaid-er.svg. */
+// Ids: mermaid.relations.model
 
 const test = require('node:test');
 const assert = require('node:assert');

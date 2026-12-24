@@ -1,6 +1,7 @@
 'use strict';
 
 /* Its own file: configure() installs a mermaid stand-in for the whole process. */
+// Ids: mermaid.render.src
 
 const test = require('node:test');
 const assert = require('node:assert');

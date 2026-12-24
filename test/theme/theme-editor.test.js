@@ -5,6 +5,7 @@
    is verified by opening it; everything that can be wrong silently — a field
    with no target, a colour that formats differently in the preview and in the
    export — is here. */
+// Ids: theme.editor.fields
 
 const test = require('node:test');
 const assert = require('node:assert');

@@ -3,6 +3,7 @@
 const test = require('node:test');
 const assert = require('node:assert');
 const { makePage, stubClipboard, tick } = require('../helpers/dom');
+// Ids: mount.links.resolve, mount.links.web
 
 const MdEditor = require('../../src/index');
 MdEditor.configure({ marked: require('marked'), dompurify: require('../helpers/purify').passthrough });

@@ -3,6 +3,7 @@
 const test = require('node:test');
 const assert = require('node:assert');
 const { makePage } = require('../helpers/dom');
+// Ids: editor.find.literal
 
 const MdEditor = require('../../src/index');
 MdEditor.configure({ marked: require('marked'), dompurify: require('../helpers/purify').passthrough });

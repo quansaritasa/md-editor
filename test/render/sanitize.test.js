@@ -1,6 +1,7 @@
 'use strict';
 
 /* Its own file: configure() writes to module-level state, see mermaid.test.js. */
+// Ids: render.sanitize.default
 
 const test = require('node:test');
 const assert = require('node:assert');

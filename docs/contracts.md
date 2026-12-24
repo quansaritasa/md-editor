@@ -7,6 +7,7 @@ else is internal. Version is `MdEditor.version`.
 
 | Member | Contract |
 |---|---|
+| `version` | The package version string. |
 | `configure({ marked, hljs, mermaid, dompurify })` | Overrides peer lookup. Without it, the globals of the same name are used. |
 | `build(md, options)` | Pure. Returns `{ html, title, meta }`. Throws on an unknown transform name, and when DOMPurify is missing and `sanitize` is not set. |
 | `buildDefaults` | The defaults `build` merges options onto. |

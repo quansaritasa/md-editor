@@ -2,6 +2,7 @@
 
 const test = require('node:test');
 const assert = require('node:assert');
+// Ids: render.callouts.alerts
 
 const MdEditor = require('../../src/index');
 MdEditor.configure({ marked: require('marked'), dompurify: require('../helpers/purify').passthrough });

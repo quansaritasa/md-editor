@@ -1,6 +1,7 @@
 'use strict';
 
 /* Diagram focus — lighting a neighbourhood by click, hop reach, copies. */
+// Ids: mermaid.focus.click
 
 const test = require('node:test');
 const assert = require('node:assert');

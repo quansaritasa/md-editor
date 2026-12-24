@@ -5,6 +5,7 @@
    own colours win are the whole feature, so they are pinned here. The real
    mermaid 11 fixture covers the ids and shape markup; the hand-built SVGs
    cover the tree shapes it does not. */
+// Ids: mermaid.branch.hues
 
 const test = require('node:test');
 const assert = require('node:assert');

@@ -5,6 +5,7 @@
    so a mermaid upgrade that renames its node or edge ids fails here instead of
    silently switching focus off. jsdom does no layout, so geometry (pan, fit,
    the minimap frame) is left to the host's browser smoke tests. */
+// Ids: mermaid.nav.graph
 
 
 const test = require('node:test');

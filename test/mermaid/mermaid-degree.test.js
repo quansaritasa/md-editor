@@ -5,6 +5,7 @@
    pair joined twice is one link, a self-relationship is one, and the threshold
    sits between four and five. The real mermaid 11 fixtures cover the ids; the
    hand-built SVGs cover the shapes a real schema has but the fixtures do not. */
+// Ids: mermaid.degree.partners
 
 const test = require('node:test');
 const assert = require('node:assert');

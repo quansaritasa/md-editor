@@ -3,6 +3,7 @@
 /* Its own file: configure() writes to module-level state that cannot be
    cleared, so a mermaid stand-in installed here would leak into any other test
    sharing the process. node --test gives each file its own. */
+// Ids: mermaid.render.error
 
 const test = require('node:test');
 const assert = require('node:assert');

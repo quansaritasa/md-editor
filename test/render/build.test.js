@@ -4,6 +4,7 @@
    by tools/fixtures.js. Reproducing them byte for byte is what catches drift no
    one meant to introduce; a deliberate change to the pipeline is expected to
    change them, and the diff is the review.
+// Ids: render.build.fixtures
 
    They began as a parity record against Qview's renderer, back when the library
    was being extracted from it. That renderer is gone, so the comparison is too
