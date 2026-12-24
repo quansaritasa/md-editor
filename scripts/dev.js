@@ -9,6 +9,8 @@ const path = require('path');
 
 const ROOT = path.resolve(__dirname, '..');
 const PORT = Number(process.env.PORT) || 8765;
+// Loopback only: the server hands out every file under ROOT, .git/ included.
+const HOST = process.env.HOST || '127.0.0.1';
 const TYPES = {
   '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json',
   '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.map': 'application/json',
@@ -55,4 +57,4 @@ http.createServer(async (req, res) => {
     res.writeHead(e.code === 'ENOENT' || e.code === 'EISDIR' ? 404 : 500, { 'Content-Type': 'text/plain' });
     res.end(String(e.message));
   }
-}).listen(PORT, () => console.log('[dev] http://localhost:' + PORT + '/demo/'));
+}).listen(PORT, HOST, () => console.log('[dev] http://' + HOST + ':' + PORT + '/demo/'));

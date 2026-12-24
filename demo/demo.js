@@ -126,7 +126,7 @@ document.getElementById('dark').addEventListener('change', (e) => theme.setDark(
 document.getElementById('w').addEventListener('input', (e) => theme.setLayout({ width: e.target.value }));
 document.getElementById('f').addEventListener('input', (e) => theme.setLayout({ font: e.target.value }));
 document.getElementById('doc').addEventListener('change', () => show());
-document.getElementById('gv').addEventListener('change', show);
+document.getElementById('gv').addEventListener('change', () => show());
 
 theme.apply();
 show();
