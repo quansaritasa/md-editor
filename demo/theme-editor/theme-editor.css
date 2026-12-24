@@ -40,11 +40,6 @@ body {
 }
 #te-bar .spacer { flex: 1; }
 #te-bar label { display: flex; gap: 6px; align-items: center; font-size: 12px; }
-#te-bar button {
-  border: 1px solid var(--te-line); background: var(--te-btn); color: inherit;
-  border-radius: 4px; cursor: pointer; font-size: 12px; padding: 4px 9px;
-}
-#te-bar button:hover { border-color: var(--te-muted); }
 #te-ver, #te-name, #te-status { font-size: 12px; color: var(--te-muted); }
 #te-status.ok { color: #15803d; }
 
@@ -71,12 +66,6 @@ body.te-resizing { cursor: col-resize; user-select: none; }
 #te-changes h2 { display: flex; align-items: center; gap: 6px; margin-top: 0; }
 #te-nchanges { font-weight: 400; text-transform: none; letter-spacing: 0; }
 #te-copy-log { margin-left: auto; }
-#te-reset, #te-copy-log {
-  width: 22px; height: 22px; padding: 0; line-height: 1; font-size: 15px;
-  border: 1px solid var(--te-line); border-radius: 4px; background: var(--te-btn);
-  color: inherit; cursor: pointer;
-}
-#te-reset:hover, #te-copy-log:hover { border-color: var(--te-muted); }
 #te-log {
   flex: 1 1 auto; min-height: 0; width: 100%; resize: none; margin: 0 0 0 0;
   font: 11px/1.45 ui-monospace, Menlo, monospace; white-space: pre; overflow: auto;

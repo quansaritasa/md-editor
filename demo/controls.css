@@ -1,0 +1,77 @@
+/* Modern control styling shared by the demo and theme editor toolbars. Host chrome only:
+   loaded after host.css, so these rules win over its older button styles. */
+:root {
+  --c-accent: #0f766e; --c-accent-soft: rgba(15, 118, 110, .14);
+  --c-surface: #fff; --c-border: #d5dde8; --c-border-hover: #a9b7ca;
+  --c-text: #1f2937; --c-muted: #64748b; --c-track: #d5dde8;
+  --c-shadow: 0 1px 2px rgba(15, 23, 42, .06);
+  --c-radius: 8px; --c-h: 30px; --bar-h: 50px;
+}
+html.dark {
+  --c-accent: #2dd4bf; --c-accent-soft: rgba(45, 212, 191, .18);
+  --c-surface: #1a2232; --c-border: #2c3a52; --c-border-hover: #46587a;
+  --c-text: #e2e8f0; --c-muted: #94a3b8; --c-track: #2c3a52;
+  --c-shadow: 0 1px 2px rgba(0, 0, 0, .3);
+}
+
+:is(#bar, #te-bar) { height: var(--bar-h); gap: 10px; padding: 0 16px; backdrop-filter: saturate(1.4) blur(8px);
+       background: color-mix(in srgb, #f8fafc 88%, transparent); }
+html.dark :is(#bar, #te-bar) { background: color-mix(in srgb, #131926 88%, transparent); }
+#row { height: calc(100vh - var(--bar-h)); }
+:is(#bar, #te-bar) strong { font-size: 15px; letter-spacing: -.01em; }
+#ver, #te-ver { padding: 2px 8px; border-radius: 999px; background: var(--c-accent-soft); color: var(--c-accent);
+       font-size: 11px; font-weight: 600; }
+#ver:empty, #te-ver:empty { display: none; }
+#te-link { border: 0; padding: 4px 8px; border-radius: 6px; font-weight: 500; transition: background .15s; }
+#te-link:hover { background: var(--c-accent-soft); }
+
+:is(#bar, #te-bar) label { gap: 7px; font-size: 12px; font-weight: 500; color: var(--c-muted); cursor: pointer; }
+
+/* Buttons and selects share one look: soft surface, rounded, focus ring. */
+:is(#bar, #te-bar) select, :is(#bar, #te-bar) button, #outline-actions button {
+  height: var(--c-h); border: 1px solid var(--c-border); border-radius: var(--c-radius);
+  background-color: var(--c-surface); color: var(--c-text); box-shadow: var(--c-shadow);
+  font: 500 12px system-ui, sans-serif; cursor: pointer;
+  transition: border-color .15s, background-color .15s, box-shadow .15s;
+}
+:is(#bar, #te-bar) select:hover, :is(#bar, #te-bar) button:hover, #outline-actions button:hover:not(:disabled) { border-color: var(--c-border-hover); }
+:is(#bar, #te-bar) :focus-visible, #outline-section :focus-visible { outline: none; box-shadow: 0 0 0 3px var(--c-accent-soft); border-color: var(--c-accent); }
+
+:is(#bar, #te-bar) select { appearance: none; padding: 0 28px 0 10px; max-width: 220px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' fill='none' stroke='%2364748b' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1 1l4 4 4-4'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: right 10px center; }
+
+:is(#bar, #te-bar) button { padding: 0 12px; display: inline-flex; align-items: center; gap: 6px; }
+:is(#bar, #te-bar) button:active { transform: translateY(1px); }
+:is(#bar, #te-bar) button[hidden] { display: none; }
+:is(#bar, #te-bar) #save { background: var(--c-accent); border-color: var(--c-accent); color: #fff; }
+html.dark :is(#bar, #te-bar) #save { color: #04211e; }
+:is(#bar, #te-bar) button.dirty { border-color: #e6a817; box-shadow: 0 0 0 3px rgba(230, 168, 23, .2); }
+
+/* Checkboxes become toggle switches. */
+:is(#bar, #te-bar) input[type="checkbox"] {
+  appearance: none; margin: 0; position: relative; width: 32px; height: 18px; flex: none;
+  border-radius: 999px; background: var(--c-track); cursor: pointer; transition: background .2s;
+}
+:is(#bar, #te-bar) input[type="checkbox"]::after {
+  content: ''; position: absolute; top: 2px; left: 2px; width: 14px; height: 14px; border-radius: 50%;
+  background: #fff; box-shadow: 0 1px 2px rgba(0, 0, 0, .25); transition: transform .2s;
+}
+:is(#bar, #te-bar) input[type="checkbox"]:checked { background: var(--c-accent); }
+:is(#bar, #te-bar) input[type="checkbox"]:checked::after { transform: translateX(14px); }
+
+/* Range sliders: thin track, round thumb. */
+:is(#bar, #te-bar) input[type="range"] { appearance: none; width: 96px; height: 4px; margin: 0; border-radius: 999px;
+  background: var(--c-track); cursor: pointer; }
+:is(#bar, #te-bar) input[type="range"]::-webkit-slider-thumb { appearance: none; width: 14px; height: 14px; border-radius: 50%;
+  background: var(--c-accent); border: 2px solid var(--c-surface); box-shadow: 0 0 0 1px var(--c-accent); }
+:is(#bar, #te-bar) input[type="range"]::-moz-range-thumb { width: 12px; height: 12px; border-radius: 50%;
+  background: var(--c-accent); border: 2px solid var(--c-surface); }
+:is(#bar, #te-bar) input[type="range"]:focus-visible { border-color: transparent; }
+
+/* Outline panel buttons: compact square icon buttons. */
+#outline-actions { gap: 4px; }
+#outline-actions button { --c-h: 24px; width: 24px; padding: 0; border-radius: 6px; font-size: 13px; box-shadow: none; }
+#outline-actions button:disabled { cursor: default; }
+#outline-list a { border-radius: 6px; transition: background .12s; }
+#outline-list a.outline-active { background: var(--c-accent-soft); color: var(--c-accent); }

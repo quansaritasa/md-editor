@@ -1,0 +1,49 @@
+/* Theme editor controls in the shared modern style (../controls.css holds the
+   toolbar rules and the --c-* tokens). Loaded last, so it wins over
+   theme-editor.css for the controls it restyles. */
+#te-main { height: calc(100vh - var(--bar-h)); }
+#te-bar strong { white-space: nowrap; }
+
+/* "Open…" is a label for a hidden file input: dress it as a button. */
+#te-bar label[for="te-file"] {
+  height: var(--c-h); padding: 0 12px; border: 1px solid var(--c-border); border-radius: var(--c-radius);
+  background: var(--c-surface); color: var(--c-text); box-shadow: var(--c-shadow);
+  transition: border-color .15s;
+}
+#te-bar label[for="te-file"]:hover { border-color: var(--c-border-hover); }
+#te-bar #te-download { background: var(--c-accent); border-color: var(--c-accent); color: #fff; }
+html.dark #te-bar #te-download { color: #04211e; }
+#te-status.ok { padding: 2px 8px; border-radius: 999px; background: rgba(21, 128, 61, .12); }
+
+/* Changes header icon buttons. */
+#te-reset, #te-copy-log {
+  width: 26px; height: 26px; padding: 0; line-height: 1; font-size: 14px; cursor: pointer;
+  border: 1px solid var(--c-border); border-radius: 6px; background: var(--c-surface); color: var(--c-text);
+  transition: border-color .15s, background-color .15s;
+}
+#te-reset:hover, #te-copy-log:hover { border-color: var(--c-border-hover); }
+#te-log { border-color: var(--c-border); border-radius: var(--c-radius); padding: 8px 10px; background: var(--c-surface); }
+
+/* Theme list. */
+.te-theme { border-radius: var(--c-radius); padding: 6px 10px; transition: background .12s; }
+.te-theme.active { border-color: transparent; background: var(--c-accent-soft); color: var(--c-accent); }
+
+/* Attribute panel inputs. */
+.te-ctl input[type="number"], .te-ctl input[type="text"] {
+  height: 26px; padding: 0 7px; border-color: var(--c-border); border-radius: 6px;
+  background: var(--c-surface); transition: border-color .15s, box-shadow .15s;
+}
+.te-ctl input[type="number"]:hover, .te-ctl input[type="text"]:hover { border-color: var(--c-border-hover); }
+#te-panel :focus-visible, #te-themes :focus-visible, .te-ctl input:focus {
+  outline: none; border-color: var(--c-accent); box-shadow: 0 0 0 3px var(--c-accent-soft);
+}
+.te-ctl input[type="range"] { appearance: none; height: 4px; margin: 0; border-radius: 999px;
+  background: var(--c-track); cursor: pointer; }
+.te-ctl input[type="range"]::-webkit-slider-thumb { appearance: none; width: 14px; height: 14px; border-radius: 50%;
+  background: var(--c-accent); border: 2px solid var(--c-surface); box-shadow: 0 0 0 1px var(--c-accent); }
+.te-ctl input[type="range"]::-moz-range-thumb { width: 12px; height: 12px; border-radius: 50%;
+  background: var(--c-accent); border: 2px solid var(--c-surface); }
+.te-chip { width: 26px; height: 26px; flex-basis: 26px; border-color: var(--c-border); border-radius: 6px; }
+.te-chip > span { border-radius: 5px; }
+.te-row.active { background: var(--c-accent-soft); box-shadow: inset 2px 0 0 var(--c-accent); }
+.te-row.active .te-chip { border-color: var(--c-accent); }
