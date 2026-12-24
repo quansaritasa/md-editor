@@ -116,10 +116,13 @@
 }
 /* The span mermaid wraps the <p> in is the box's one child: it fills the box
    too, so the pill below runs the box's full height and its text sits on the
-   arrow, centred both ways, instead of riding at the top. */
+   arrow, centred both ways, instead of riding at the top. Both stop at the
+   box width plus the pad: a long label mermaid wrapped (its box is two lines
+   tall) wraps here too, rather than running on one line in a two-line pill. */
 .md-editor .mermaid svg:not(.erDiagram) g.edgeLabel foreignObject > div > span {
   display: flex;
   flex: 1 0 auto;
+  max-width: calc(100% + 2 * var(--mermaid-label-pad, 6px));
 }
 .md-editor .mermaid-wrapper .mermaid svg:not(.erDiagram) g.edgeLabel p,
 .md-editor .mermaid-fullscreen-canvas .mermaid svg:not(.erDiagram) g.edgeLabel p {
@@ -127,6 +130,8 @@
   align-items: center;
   justify-content: center;
   flex: 1 0 auto;
+  box-sizing: border-box;
+  max-width: 100%;
   padding: 0 var(--mermaid-label-pad, 6px);
   background-color: inherit;
 }
