@@ -1,8 +1,8 @@
 'use strict';
 
-/* ================= mermaid diagrams + syntax highlighting =================
-   Both peers are optional. A missing one means the step is skipped, not that
-   rendering fails: a host may deliberately ship neither. */
+/* ================= mermaid diagrams =================
+   Mermaid is optional. A missing peer means the step is skipped, not that
+   rendering fails: a host may deliberately ship without it. */
 
 const deps = require('../../deps');
 const zoom = require('./viewer/zoom');
@@ -141,15 +141,4 @@ async function refreshTheme(root, options) {
   return n;
 }
 
-function highlight(root) {
-  const h = deps.hljs();
-  if (!h) return 0;
-  let n = 0;
-  root.querySelectorAll('pre code').forEach((el) => {
-    if (el.classList.contains('language-mermaid')) return;
-    try { h.highlightElement(el); n++; } catch (e) {}
-  });
-  return n;
-}
-
-module.exports = { render, refreshTheme, highlight, INIT, sweepScratch, withErFont };
+module.exports = { render, refreshTheme, INIT, sweepScratch, withErFont };

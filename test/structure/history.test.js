@@ -15,9 +15,14 @@ const BAD = [
   new RegExp(`\\b${MONTH}\\.? +(?:\\d{1,2}\\b|\\d{4}\\b)`, 'i'),
 ];
 
-test('structure and test docs carry no history words or dates', () => {
-  const files = ['docs/structure.md', 'docs/tests.md',
-    ...walk('test').filter((f) => f.endsWith(`${path.sep}README.md`) || f.endsWith('/README.md'))];
+const isReadme = (f) => f === 'README.md' || f.endsWith(`${path.sep}README.md`) || f.endsWith('/README.md');
+
+test('structure, contract, porting and package docs carry no history words or dates', () => {
+  const files = [
+    ...walk('docs').filter((f) => f.endsWith('.md')),
+    ...walk('src').filter(isReadme),
+    ...walk('test').filter(isReadme),
+  ];
   const hits = [];
   for (const f of files) {
     fs.readFileSync(path.join(ROOT, f), 'utf8').split('\n').forEach((line, i) => {
@@ -27,6 +32,6 @@ test('structure and test docs carry no history words or dates', () => {
       }
     });
   }
-  assert.ok(files.length > 2);
+  assert.ok(files.length > 10);
   assert.deepStrictEqual(hits, []);
 });

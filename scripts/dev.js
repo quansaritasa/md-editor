@@ -7,7 +7,7 @@ const http = require('http');
 const fs = require('fs');
 const path = require('path');
 
-const ROOT = path.join(__dirname, '..');
+const ROOT = path.resolve(__dirname, '..');
 const PORT = Number(process.env.PORT) || 8765;
 const TYPES = {
   '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json',
@@ -23,21 +23,36 @@ async function bundle() {
   return r.outputFiles[0].text;
 }
 
+function safePath(url) {
+  const target = url.endsWith('/') ? url + 'index.html' : url;
+  const rel = target.replace(/^\/+/, '');
+  const file = path.resolve(ROOT, rel);
+  if (!file.startsWith(ROOT + path.sep)) return null;
+  return file;
+}
+
 http.createServer(async (req, res) => {
-  const url = decodeURIComponent(req.url.split('?')[0]);
   res.setHeader('Cache-Control', 'no-store');
+  let url;
+  try {
+    url = decodeURIComponent((req.url || '/').split('?')[0]);
+  } catch (e) {
+    res.writeHead(400, { 'Content-Type': 'text/plain' });
+    return res.end('Bad Request');
+  }
+  if (url.includes('\0')) { res.writeHead(400); return res.end('Bad Request'); }
   try {
     if (url === '/dist/md-editor.js') {
       res.writeHead(200, { 'Content-Type': TYPES['.js'] });
       return res.end(await bundle());
     }
-    const file = path.join(ROOT, url.endsWith('/') ? url + 'index.html' : url);
-    if (!file.startsWith(ROOT)) { res.writeHead(403); return res.end(); }
+    const file = safePath(url);
+    if (!file) { res.writeHead(403); return res.end(); }
     const body = fs.readFileSync(file);
     res.writeHead(200, { 'Content-Type': TYPES[path.extname(file)] || 'application/octet-stream' });
     res.end(body);
   } catch (e) {
-    res.writeHead(e.code === 'ENOENT' ? 404 : 500, { 'Content-Type': 'text/plain' });
+    res.writeHead(e.code === 'ENOENT' || e.code === 'EISDIR' ? 404 : 500, { 'Content-Type': 'text/plain' });
     res.end(String(e.message));
   }
 }).listen(PORT, () => console.log('[dev] http://localhost:' + PORT + '/demo/'));

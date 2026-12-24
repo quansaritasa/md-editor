@@ -3,7 +3,7 @@
 const test = require('node:test');
 const assert = require('node:assert');
 const { makePage, stubClipboard, tick } = require('../helpers/dom');
-// Ids: mount.code.copy, mount.code.full
+// Ids: codeblocks.copy.buttons, codeblocks.copy.full, codeblocks.highlight.skip
 
 const MdEditor = require('../../src/index');
 MdEditor.configure({ marked: require('marked'), dompurify: require('../helpers/purify').passthrough });
@@ -78,4 +78,22 @@ test('code is only contenteditable when the host asks for it, from first focus',
   assert.strictEqual(rwCode.getAttribute('contenteditable'), null);
   focus(rwCode);
   assert.strictEqual(rwCode.getAttribute('contenteditable'), 'true');
+});
+
+test('codeBlocks.highlight highlights non-mermaid blocks, skips mermaid, and keeps the mermaid alias', async () => {
+  const p = makePage();
+  const seen = [];
+  const prev = globalThis.hljs;
+  globalThis.hljs = { highlightElement: (el) => { seen.push(el.className); } };
+  try {
+    await MdEditor.mount(p.content, '```js\nconst a = 1;\n```\n\n```mermaid\ngraph TD\n  A-->B\n```\n', {
+      mermaid: false, highlight: false,
+    });
+    assert.strictEqual(MdEditor.features.codeBlocks.highlight(p.content), 1);
+    assert.deepStrictEqual(seen, ['language-js']);
+    assert.strictEqual(MdEditor.features.mermaid.highlight, MdEditor.features.codeBlocks.highlight);
+  } finally {
+    if (prev === undefined) delete globalThis.hljs;
+    else globalThis.hljs = prev;
+  }
 });

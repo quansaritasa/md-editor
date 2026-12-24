@@ -7,12 +7,13 @@ through `src/deps.js`.
 | Layer | Folders and files | Owns | May import |
 |---|---|---|---|
 | Entry | `src/index.js`, `index.d.ts` | The public surface, the `MdEditor` global | Everything below |
-| Mount | `src/mount.js` | Turning HTML into a live element: link binding, path resolution, feature wiring | build, features, render, editor/adapter, deps |
+| Mount | `src/mount.js` | Turning HTML into a live element: link binding, path resolution, feature wiring | build, features, adapter, deps |
 | Build | `src/build.js` | Markdown source to document HTML, pure | render, deps |
-| Features | `src/features/outline`, `src/features/mermaid`, `src/features/codeblocks` | Opt-in behaviour on a mounted document | deps, editor/adapter, other files inside the same feature |
+| Features | `src/features/outline`, `src/features/mermaid`, `src/features/codeblocks` | Opt-in behaviour on a mounted document | deps, adapter, other files inside the same feature |
 | Render | `src/render` | Parsing, transforms, callouts, good-view | deps, files inside render |
-| Editor | `src/editor` | Source editing, host adapter, in-editor find | files inside editor |
+| Editor | `src/editor` | Source editing, in-editor find | adapter, files inside editor |
 | Theme | `src/theme` | Theme and layout state, persistence, measuring | files inside theme |
+| Adapter | `src/adapter.js` | Host I/O contract (paths, external links, inject, save) | nothing |
 | Deps | `src/deps.js` | Lazy lookup of peer dependencies | nothing |
 | Assets | `css/`, `themes/` | Base stylesheet and the 14 scoped themes | nothing |
 

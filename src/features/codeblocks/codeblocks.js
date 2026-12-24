@@ -2,7 +2,7 @@
 
 /* ================= code block Copy / Wrap / Beautify / Copy Full ================= */
 
-const { createAdapter } = require('../../editor/adapter');
+const { createAdapter } = require('../../adapter');
 const deps = require('../../deps');
 const { beautify, kindOf } = require('./beautify');
 
@@ -158,4 +158,15 @@ function bind(root, options) {
   });
 }
 
-module.exports = { bind, syncFullButtons, BIND_DEFAULTS };
+function highlight(root) {
+  const h = deps.hljs();
+  if (!h) return 0;
+  let n = 0;
+  root.querySelectorAll('pre code').forEach((el) => {
+    if (el.classList.contains('language-mermaid')) return;
+    try { h.highlightElement(el); n++; } catch (e) {}
+  });
+  return n;
+}
+
+module.exports = { bind, highlight, syncFullButtons, BIND_DEFAULTS };

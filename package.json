@@ -30,7 +30,7 @@
     "build": "node scripts/build.js",
     "dev": "node scripts/dev.js",
     "prepare": "node scripts/build.js",
-    "test": "node --test"
+    "test": "node --test \"test/**/*.test.js\""
   },
   "peerDependencies": {
     "dompurify": "^3.0.0",

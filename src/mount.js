@@ -5,7 +5,7 @@
    code blocks. The outline and section folding are NOT done here: they need
    panel elements only the host knows about, so the host wires them after. */
 
-const { createAdapter } = require('./editor/adapter');
+const { createAdapter } = require('./adapter');
 const { build } = require('./build');
 const mermaid = require('./features/mermaid/mermaid');
 const codeblocks = require('./features/codeblocks/codeblocks');
@@ -144,7 +144,7 @@ async function mount(root, md, options) {
     await mermaid.render(root, o);
     if (stale()) return doc;
   }
-  if (o.highlight) mermaid.highlight(root);
+  if (o.highlight) codeblocks.highlight(root);
   if (o.codeBlocks) codeblocks.bind(root, Object.assign({ adapter }, o));
 
   return doc;

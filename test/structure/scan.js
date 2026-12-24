@@ -37,16 +37,32 @@ function resolveTarget(fromFile, spec) {
   return null;
 }
 
+// Strip JS line/block comments while leaving quoted strings intact.
+function stripComments(src) {
+  return src.replace(/\/\*[\s\S]*?\*\/|\/\/[^\n]*|'(?:\\.|[^'\\])*'|"(?:\\.|[^"\\])*"/g,
+    (m) => (m[0] === '/' ? ' ' : m));
+}
+
 // Resolved repo-relative targets of relative require('./x') / require('../x').
 function requiresOf(file) {
-  const src = fs.readFileSync(path.join(ROOT, file), 'utf8');
+  const src = stripComments(fs.readFileSync(path.join(ROOT, file), 'utf8'));
   const out = [];
-  const re = /require\(\s*['"](\.{1,2}\/[^'"]*)['"]\s*\)/g;
+  const re = /require\(\s*['"](\.{1,2}(?:\/[^'"]*)?)['"]\s*\)/g;
   let m;
   while ((m = re.exec(src))) {
     const t = resolveTarget(file, m[1]);
     if (t) out.push(t);
   }
+  return out;
+}
+
+// Bare (non-relative) require('pkg') specifiers in file.
+function bareRequiresOf(file) {
+  const src = stripComments(fs.readFileSync(path.join(ROOT, file), 'utf8'));
+  const out = [];
+  const re = /require\(\s*['"]([^.'"][^'"]*)['"]\s*\)/g;
+  let m;
+  while ((m = re.exec(src))) out.push(m[1]);
   return out;
 }
 
@@ -58,4 +74,10 @@ function layerOf(file) {
   return parts[1];
 }
 
-module.exports = { ROOT, walk, codeFiles, requiresOf, layerOf };
+// Feature package name for src/features/<name>/..., else null.
+function featureOf(file) {
+  const parts = file.split(path.sep);
+  return parts[0] === 'src' && parts[1] === 'features' && parts.length > 3 ? parts[2] : null;
+}
+
+module.exports = { ROOT, walk, codeFiles, requiresOf, bareRequiresOf, layerOf, featureOf };

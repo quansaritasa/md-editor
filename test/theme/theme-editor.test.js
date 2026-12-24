@@ -11,7 +11,7 @@ const test = require('node:test');
 const assert = require('node:assert');
 
 const { GROUPS } = require('../../demo/theme-editor/theme-fields');
-const { toHex, buildCss } = require('../../demo/theme-css');
+const { toHex, buildCss } = require('../../demo/theme-editor/theme-css');
 
 const fields = () => GROUPS.flatMap((g) => g.fields.map((f) => ({ g, f })));
 const byKey = (k) => fields().find((x) => x.f.k === k);

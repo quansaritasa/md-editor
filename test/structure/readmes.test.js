@@ -5,7 +5,7 @@ const test = require('node:test');
 const assert = require('node:assert');
 const fs = require('node:fs');
 const path = require('node:path');
-const { ROOT } = require('./scan');
+const { walk, ROOT } = require('./scan');
 
 const testDir = path.join(ROOT, 'test');
 const dirs = fs.readdirSync(testDir, { withFileTypes: true })
@@ -33,6 +33,24 @@ test('README ids appear in their files and every test file has a row', () => {
       if (!fs.readFileSync(p, 'utf8').includes(c[0])) problems.push(`${d}/${file}: id ${c[0]} not named`);
     }
     for (const t of tests) if (!named.has(t)) problems.push(`${d}/${t}: no README row`);
+  }
+  assert.deepStrictEqual(problems, []);
+});
+
+test('every src folder has a README.md and every file it names exists', () => {
+  const srcDirs = new Set(['src']);
+  for (const f of walk('src')) srcDirs.add(path.dirname(f));
+  const problems = [];
+  for (const d of [...srcDirs].sort()) {
+    const readmePath = path.join(ROOT, d, 'README.md');
+    if (!fs.existsSync(readmePath)) { problems.push(`${d}: README.md missing`); continue; }
+    const text = fs.readFileSync(readmePath, 'utf8');
+    for (const m of text.matchAll(/`([^`]+\.js)`/g)) {
+      const ref = m[1];
+      if (ref.startsWith('dist/')) continue;
+      const target = ref.startsWith('test/') ? path.join(ROOT, ref) : path.join(ROOT, d, ref);
+      if (!fs.existsSync(target)) problems.push(`${d}/README.md: ${ref} missing`);
+    }
   }
   assert.deepStrictEqual(problems, []);
 });

@@ -313,6 +313,7 @@ export const features: {
   };
   codeBlocks: {
     bind(root: Element, options?: MountOptions): void;
+    highlight(root: Element): number;
     syncFullButtons(root: Element, adapter: HostAdapter, docPath: string): Promise<boolean>;
     BIND_DEFAULTS: Record<string, any>;
   };

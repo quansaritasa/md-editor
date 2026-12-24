@@ -6,7 +6,7 @@
    affordance — which element is showing, what the Save button says, whether the
    file is editable at all. */
 
-const { createAdapter } = require('./adapter');
+const { createAdapter } = require('../adapter');
 
 const SOURCE_CLASS = 'md-editor-source';
 

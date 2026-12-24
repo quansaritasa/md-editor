@@ -23,7 +23,11 @@ const fs = require('fs');
 const path = require('path');
 
 const MdEditor = require('../src/index');
-MdEditor.configure({ marked: require('marked') });
+// Fixtures snapshot the raw render pipeline (same passthrough as test/render/build.test.js).
+MdEditor.configure({
+  marked: require('marked'),
+  dompurify: { isSupported: true, sanitize: (html) => html },
+});
 
 const WRITE = process.argv.includes('--write');
 const QVIEW = process.argv.slice(2).find((a) => !a.startsWith('--'))
