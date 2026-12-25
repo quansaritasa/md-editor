@@ -2,12 +2,16 @@
 
 /* Small DOM helpers the mermaid zoom, fullscreen and search pieces share. */
 
-function makeBtn(doc, text, action, title) {
+const { iconSvg } = require('./icons');
+
+// `icon` names an SVG in icons.js; the title doubles as the accessible name,
+// since the button has no text of its own.
+function makeBtn(doc, icon, action, title) {
   const b = doc.createElement('button');
   b.className = 'mermaid-zoom-btn';
   b.type = 'button';
-  b.textContent = text;
-  if (title) b.title = title;
+  b.innerHTML = iconSvg(icon);
+  if (title) { b.title = title; b.setAttribute('aria-label', title); }
   b.addEventListener('click', (e) => { e.stopPropagation(); action(); });
   return b;
 }

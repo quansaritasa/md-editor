@@ -166,10 +166,10 @@ function openFullscreen(el, parent) {
   const svg = clone.querySelector('svg');
   const rel = svg && svg.classList.contains('erDiagram')
     ? relations.attach(canvas, focus, view, el.getAttribute('data-mermaid-src')) : null;
-  controls.appendChild(makeBtn(doc, '−', () => view.step(-1)));
-  controls.appendChild(makeBtn(doc, '⊕', () => view.fit()));
+  controls.appendChild(makeBtn(doc, 'minus', () => view.step(-1), 'Zoom out'));
+  controls.appendChild(makeBtn(doc, 'reset', () => view.fit(), 'Fit to screen'));
   controls.appendChild(sh.label);
-  controls.appendChild(makeBtn(doc, '+', () => view.step(1)));
+  controls.appendChild(makeBtn(doc, 'plus', () => view.step(1), 'Zoom in'));
   view.fit();
 
   const unbind = bindPointer(canvas, clone, view, doc.defaultView);

@@ -122,11 +122,11 @@ function setupWrapper(wrap, root, options) {
 
   const controls = doc.createElement('div');
   controls.className = 'mermaid-zoom-controls';
-  controls.appendChild(makeBtn(doc, '−', () => view.zoomCenter(-0.3)));
-  controls.appendChild(makeBtn(doc, '⊕', () => view.reset()));
+  controls.appendChild(makeBtn(doc, 'minus', () => view.zoomCenter(-0.3), 'Zoom out'));
+  controls.appendChild(makeBtn(doc, 'reset', () => view.reset(), 'Reset view'));
   controls.appendChild(label);
-  controls.appendChild(makeBtn(doc, '+', () => view.zoomCenter(0.3)));
-  controls.appendChild(makeBtn(doc, '⛶', () => openFullscreen(el, overlayHost(root, options))));
+  controls.appendChild(makeBtn(doc, 'plus', () => view.zoomCenter(0.3), 'Zoom in'));
+  controls.appendChild(makeBtn(doc, 'fullscreen', () => openFullscreen(el, overlayHost(root, options)), 'Fullscreen'));
   wrap.appendChild(controls);
 
   bindInlineFocus(wrap, el);
