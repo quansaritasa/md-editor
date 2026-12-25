@@ -65,10 +65,11 @@ let lastKey = null;
 // (re)initialised. The host's mermaidConfig wins over the theme's colours.
 function ensureInit(m, overrides, root) {
   const vars = root ? mermaidTheme.themeVars(root) : null;
-  const key = JSON.stringify([vars, overrides || null]);
+  const size = root ? mermaidTheme.labelSize(root) : null;
+  const key = JSON.stringify([vars, size, overrides || null]);
   if (key === lastKey) return false;
   const o = overrides || {};
-  const themeVariables = Object.assign({}, INIT.themeVariables, vars || {}, o.themeVariables || {});
+  const themeVariables = Object.assign({}, INIT.themeVariables, vars || {}, size ? { fontSize: size } : {}, o.themeVariables || {});
   m.initialize(Object.assign({}, INIT, o, mergeLayout(o), { themeVariables }));
   lastKey = key;
   return true;

@@ -66,6 +66,27 @@ function browserResolver(root) {
   };
 }
 
+// The size the page theme shows chart labels at. mermaid sizes every box by
+// measuring its text before the page's CSS applies, so it has to measure at this
+// size: at its own default the boxes come out wider than the text and the labels
+// sit left of centre. Null when it cannot be read (no layout, as in jsdom).
+function labelSize(root) {
+  const doc = root && root.ownerDocument;
+  const win = doc && doc.defaultView;
+  if (!win || !win.getComputedStyle) return null;
+  const box = doc.createElement('div');
+  box.className = 'mermaid-wrapper';
+  box.style.display = 'none';
+  box.innerHTML = '<div class="mermaid"><p></p></div>';
+  root.appendChild(box);
+  try {
+    const size = win.getComputedStyle(box.querySelector('p')).fontSize;
+    return parseFloat(size) > 0 && /px$/.test(size) ? size : null;
+  } finally {
+    box.remove();
+  }
+}
+
 // themeVariables for mermaid, or null when the colours cannot be resolved —
 // mermaid's defaults then stand.
 function themeVars(root, makeResolver) {
@@ -86,4 +107,4 @@ function themeVars(root, makeResolver) {
   }
 }
 
-module.exports = { themeVars, toHex, PALETTE };
+module.exports = { themeVars, labelSize, toHex, PALETTE };

@@ -1,0 +1,12 @@
+# Decisions
+
+Newest first. `dkit` rules = "Deciding alone" in `../dkit/north-star.md`.
+
+- 2026-12-25: `npm test` has 2 Windows-only failures left as is: `layers.test.js` (backslash paths) and `mermaid-swatch.test.js` (CRLF checkout of `css/swatches.css`). Rule: smaller change.
+- 2026-12-25: this log sits at the root, because a repo test bans dates under `docs/`. Rule: follow the repo.
+- 2026-12-25: kept the pre-update stash and a patch backup until the owner has checked the result. Rule: reversible.
+- 2026-12-25: moved the mermaid label-size fix into `mermaid-init.js`, where upstream moved the init code. Rule: follow the repo layout.
+- 2026-12-25: dropped the local label-centering CSS in `base.css`; upstream's `css/mermaid-modern.css` already centres labels. Rule: smaller.
+- 2026-12-25: code chip colours are `#AC3B43E6` on `#FAF7C9`, over upstream's `#BB3841E6` on `#FBF6AE`. Reason: the owner's later, explicit request.
+- 2026-12-25: fast-forwarded local `main` (27 commits) and reapplied the uncommitted edits, so the demo shows the current docs. Rule: reversible and testable.
+- 2026-12-25: md-editor has no `north-star.md`, so used the `dkit` rules. Rule: repo rules first, then the closest sibling.

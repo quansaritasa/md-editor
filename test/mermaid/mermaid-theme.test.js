@@ -91,3 +91,30 @@ test('the palette is fixed, not derived from the page accent', () => {
   assert.strictEqual(tv.primaryTextColor, '#1f2937');
   assert.strictEqual(tv.clusterBkg, undefined, 'subgraph shade left to mermaid');
 });
+
+test('mermaid measures at the label size the page theme shows, and follows a change', async () => {
+  const p = makePage();
+  const m = stubMermaid();
+  MdEditor.configure({ marked: require('marked'), dompurify: require('../helpers/purify').passthrough, mermaid: m });
+  const style = p.document.createElement('style');
+  style.textContent = '.mermaid-wrapper .mermaid p { font-size: 13px !important; }';
+  p.document.head.appendChild(style);
+  await MdEditor.mount(p.content, '```mermaid\ngraph TD\n  A-->B\n```\n', { idSeed: 2 });
+  assert.strictEqual(m.calls.init.at(-1).themeVariables.fontSize, '13px');
+  assert.strictEqual(p.content.querySelectorAll('.mermaid-wrapper').length, 1, 'the probe is gone');
+
+  style.textContent = '.mermaid-wrapper .mermaid p { font-size: 18px !important; }';
+  assert.strictEqual(await mermaid.refreshTheme(p.content), 1, 'a new size redraws');
+  assert.strictEqual(m.calls.init.at(-1).themeVariables.fontSize, '18px');
+});
+
+test('no theme shifts chart labels by a fixed amount', () => {
+  const fs = require('node:fs');
+  const path = require('node:path');
+  const dir = path.join(__dirname, '..', '..', 'themes');
+  for (const f of fs.readdirSync(dir)) {
+    const css = fs.readFileSync(path.join(dir, f), 'utf8');
+    assert.doesNotMatch(css, /\.nodeLabel p\s*\{[^}]*(transform|translate)/, f);
+    assert.doesNotMatch(css, /\.edgeLabel foreignObject\s*\{[^}]*padding/, f);
+  }
+});
