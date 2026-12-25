@@ -10,3 +10,4 @@ Newest first. `dkit` rules = "Deciding alone" in `../dkit/north-star.md`.
 - 2026-12-25: code chip colours are `#AC3B43E6` on `#FAF7C9`, over upstream's `#BB3841E6` on `#FBF6AE`. Reason: the owner's later, explicit request.
 - 2026-12-25: fast-forwarded local `main` (27 commits) and reapplied the uncommitted edits, so the demo shows the current docs. Rule: reversible and testable.
 - 2026-12-25: md-editor has no `north-star.md`, so used the `dkit` rules. Rule: repo rules first, then the closest sibling.
+- 2026-12-25: code chip text is `#AC3B43`, fully opaque, replacing `#AC3B43E6`. Reason: the owner's request.
