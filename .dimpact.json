@@ -1,0 +1,20 @@
+{
+  "rules": [
+    {"match": "test/fixtures/mermaid/", "tests": ["test/mermaid/mermaid-focus.test.js", "test/mermaid/mermaid-degree.test.js", "test/mermaid/mermaid-nav.test.js", "test/mermaid/mermaid-shapes.test.js", "test/mermaid/mermaid-branch.test.js", "test/mermaid/mermaid-swatch.test.js", "test/mermaid/mermaid-relations.test.js"]},
+    {"match": "test/fixtures/(demo|smoke|qview|kv|skill|edge|transforms)/", "tests": ["test/render/build.test.js"]},
+    {"match": "themes/[\\w-]+\\.css", "tests": ["test/theme/theme-inset.test.js", "test/mermaid/mermaid-theme.test.js"]},
+    {"match": "css/mermaid\\.css", "tests": ["test/mermaid/mermaid-nav.test.js", "test/mermaid/mermaid-charts.test.js"]},
+    {"match": "css/swatches\\.css", "tests": ["test/mermaid/mermaid-swatch.test.js"]},
+    {"match": "scripts/build\\.js|package\\.json", "tests": ["test/render/api.test.js"]},
+
+    {"match": "index\\.d\\.ts|docs/contracts\\.md", "tests": ["test/structure/contracts.test.js"]},
+    {"match": "(docs/[\\w-]+|(src|test)/(.+/)?README)\\.md", "tests": ["test/structure/history.test.js"]},
+    {"match": "(src|test)/(.+/)?README\\.md", "tests": ["test/structure/readmes.test.js"]},
+    {"match": "src/.+\\.js$", "tests": ["test/structure/size.test.js", "test/structure/layers.test.js", "test/structure/readmes.test.js"], "direct": true},
+    {"match": "test/.+\\.js$", "tests": ["test/structure/size.test.js", "test/structure/readmes.test.js"], "direct": true}
+  ],
+  "ignore": [
+    "demo/(vendor/|readme/|docs/|[\\w-]+\\.(js|css|html)$|theme-editor/(te-|theme-editor))",
+    "\\.claude/", "\\.github/", "\\.local/", "dist/"
+  ]
+}
