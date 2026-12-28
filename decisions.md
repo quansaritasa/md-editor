@@ -2,6 +2,7 @@
 
 Newest first. `dkit` rules = "Deciding alone" in `../dkit/north-star.md`.
 
+- 2026-12-28: code chips are same-hue swatches: a pale tint of each theme's accent with a deep ink of it (modern, nord, glass, card navy; block teal, blossom rose, book cocoa, claude terracotta, editorial crimson, gruvbox teal-blue, solarized blue, terminal green). catppuccin already matched; eink stays grey. Reason: the owner's explicit request.
 - 2026-12-25: `npm test` has 2 Windows-only failures left as is: `layers.test.js` (backslash paths) and `mermaid-swatch.test.js` (CRLF checkout of `css/swatches.css`). Rule: smaller change.
 - 2026-12-25: this log sits at the root, because a repo test bans dates under `docs/`. Rule: follow the repo.
 - 2026-12-25: kept the pre-update stash and a patch backup until the owner has checked the result. Rule: reversible.
