@@ -40,14 +40,18 @@ LADDER = '''/* Heading ladder, from the theme's own tokens. */
     --h3-ink: color-mix(in srgb, var(--text-secondary) 50%, var(--heading-ink));
 }'''
 
-MONO = 'ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace'
+# A host names its own faces with --md-font (text) and --md-mono (code); unset, the system stacks apply.
+# A theme whose text face is its point (SERIF, Plex) does not read --md-font.
+_MONO = 'ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace'
 SERIF = '"Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, "Times New Roman", serif'
-SANS = '-apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif'
+_SANS = '-apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif'
+MONO = f'var(--md-mono, {_MONO})'
+SANS = f'var(--md-font, {_SANS})'
 # Block names the IBM Plex faces first and falls back to the stacks above, so a
 # machine that has Plex gets the intended type and nobody pays a font request.
-PLEX_SANS = '"IBM Plex Sans", ' + SANS
+PLEX_SANS = '"IBM Plex Sans", ' + _SANS
 PLEX_SERIF = '"IBM Plex Serif", ' + SERIF
-PLEX_MONO = '"IBM Plex Mono", ' + MONO
+PLEX_MONO = f'var(--md-mono, "IBM Plex Mono", {_MONO})'
 
 TOKENS = ['book-bg', 'mermaid-bg', 'mermaid-er-header', 'bg', 'surface', 'text', 'text-secondary', 'border',
           'accent', 'accent-soft', 'table-head-bg', 'table-even-row', 'heading-ink', 'strong-ink', 'link-ink', 'code-bg', 'code-text',

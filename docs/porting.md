@@ -41,6 +41,12 @@ A theme is one stylesheet scoped to `.md-editor`, with a dark variant under
 `--mermaid-bg`, `--link-ink`, `--heading-ink`, `--strong-ink`,
 `--table-head-bg`, `--table-even-row`, and the note and info colour triplets.
 
+Fonts are the host's choice: set `--md-font` (text) and `--md-mono` (code) on
+`.md-editor` or above. Unset, every theme uses its own system stack. `editorial`,
+`eink` and `block` keep their own text face and read only `--md-mono` for code
+(`editorial` also reads `--md-font` for tables and cards); `terminal` sets all text in
+`--md-mono`.
+
 Layout (width, font, code size) must outrank the theme. A theme cannot restyle
 the host app.
 
